@@ -726,3 +726,57 @@ fn test_cfn_parameter_keeps_logical_id() {
         "unexpected output:\n{code}"
     );
 }
+
+const QUOTED_VALUES_TEMPLATE: &str = r#"{
+    "Parameters": {
+        "KeyName": {
+            "Type": "AWS::EC2::KeyPair::KeyName",
+            "Description": "Owner's key, see \"docs\""
+        },
+        "Stage": { "Type": "String" }
+    },
+    "Mappings": {
+        "Names": {
+            "Prod": { "Label": "it's \"prod\"", "Tags": ["a'b", "c\\d"] }
+        }
+    },
+    "Conditions": {
+        "IsOwners": { "Fn::Equals": [{ "Ref": "Stage" }, "owner's"] },
+        "IsFirst": {
+            "Fn::Equals": [{ "Fn::Select": [0, { "Fn::Split": [",", "x'y,z"] }] }, { "Ref": "Stage" }]
+        }
+    },
+    "Resources": {
+        "Bucket": { "Type": "AWS::S3::Bucket", "Condition": "IsOwners" },
+        "Custom": {
+            "Type": "Custom::Thing",
+            "Properties": { "ServiceToken": "arn:aws:lambda:us-east-1:123456789012:function:f", "we'ird": "1" }
+        }
+    },
+    "Outputs": {
+        "Attr": { "Value": { "Fn::GetAtt": ["Custom", "it's"] } }
+    }
+}"#;
+
+#[test]
+fn test_quotes_in_template_strings_are_escaped() {
+    let cfn: CloudformationParseTree = serde_json::from_str(QUOTED_VALUES_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("typescript", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    for expected in [
+        r#"description: 'Owner\'s key, see \"docs\"',"#,
+        r#"'Label': 'it\'s \"prod\"',"#,
+        r#"'Tags': ['a\'b','c\\d'],"#,
+        r#"=== 'owner\'s'"#,
+        r#"cdk.Fn.select(0, 'x\'y,z'.split(','))"#,
+        r#"addPropertyOverride('we\'ird', "#,
+        r#"getAtt('it\'s')"#,
+    ] {
+        assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+    }
+}
