@@ -238,7 +238,7 @@ impl Synthesizer for Typescript {
                         cfn_param.line(format!("default: props.{name}.{to_string},"));
                     };
                     if let Some(v) = &param.description {
-                        cfn_param.line(format!("description: '{v}',"));
+                        cfn_param.line(format!("description: '{}',", v.escape_debug()));
                     };
                     if let Some(v) = &param.no_echo {
                         cfn_param.line(format!("noEcho: {v},"));
@@ -441,6 +441,7 @@ impl Reference {
                     format!(
                         "{var_name}{chain}getAtt('{attribute}').toString()",
                         var_name = camel_case(&self.name),
+                        attribute = attribute.escape_debug(),
                         chain = if *conditional { "?." } else { "." },
                     )
                 } else {
@@ -550,6 +551,7 @@ fn emit_custom_resource(
         if name != "ServiceToken" {
             output.text(format!(
                 "{var_name}{chain}addPropertyOverride('{name}', ",
+                name = name.escape_debug(),
                 chain = if maybe_undefined { "?." } else { "." },
             ));
             emit_resource_ir(context, output, value, Some(");\n"));
@@ -941,7 +943,7 @@ fn synthesize_condition_recursive(val: &ConditionIr, class_type: ClassType) -> S
             format!("({inner})")
         }
         ConditionIr::Str(x) => {
-            format!("'{x}'")
+            format!("'{}'", x.escape_debug())
         }
         ConditionIr::Condition(x) => pretty_name(x),
         ConditionIr::Ref(x) => x.to_typescript(class_type).into(),
@@ -955,11 +957,7 @@ fn synthesize_condition_recursive(val: &ConditionIr, class_type: ClassType) -> S
         }
         ConditionIr::Split(sep, l1) => {
             let str = synthesize_condition_recursive(l1.as_ref(), class_type);
-            format!(
-                "{str}.split('{sep}')",
-                str = str.escape_debug(),
-                sep = sep.escape_debug()
-            )
+            format!("{str}.split('{sep}')", sep = sep.escape_debug())
         }
         ConditionIr::Select(index, l1) => {
             let str = synthesize_condition_recursive(l1.as_ref(), class_type);
@@ -985,6 +983,17 @@ fn emit_inner_mapping(
     inner_mapping: &IndexMap<String, MappingInnerValue, Hasher>,
 ) {
     for (name, value) in inner_mapping {
+        let value = match value {
+            MappingInnerValue::String(s) => format!("'{}'", s.escape_debug()),
+            MappingInnerValue::List(l) => {
+                let items: Vec<String> = l
+                    .iter()
+                    .map(|v| format!("'{}'", v.escape_debug()))
+                    .collect();
+                format!("[{}]", items.join(","))
+            }
+            other => other.to_string(),
+        };
         output.line(format!("'{key}': {value},", key = name.escape_debug()));
     }
 }
