@@ -959,3 +959,93 @@ fn test_condition_ir_split_emits_a_string_literal() {
     );
     assert_eq!(rendered(output), r#""a-b".Split('-')"#);
 }
+
+const REGULAR_RESOURCE_CFN_OPTIONS_TEMPLATE: &str = r#"{
+    "AWSTemplateFormatVersion": "2010-09-09",
+    "Resources": {
+        "Queue": {
+            "Type": "AWS::SQS::Queue",
+            "DeletionPolicy": "RetainExceptOnCreate",
+            "Properties": {
+                "QueueName": "demo"
+            }
+        },
+        "Bucket": {
+            "Type": "AWS::S3::Bucket",
+            "DeletionPolicy": "Delete",
+            "Metadata": {
+                "CostCenter": 1337
+            },
+            "DependsOn": ["Queue"],
+            "Properties": {
+                "BucketName": "demo-bucket"
+            }
+        }
+    }
+}"#;
+
+#[test]
+fn test_regular_resource_cfn_options() {
+    let cfn: CloudformationParseTree =
+        serde_json::from_str(REGULAR_RESOURCE_CFN_OPTIONS_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("csharp", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    assert!(
+        code.contains(
+            "queue.CfnOptions.DeletionPolicy = CfnDeletionPolicy.RETAIN_EXCEPT_ON_CREATE;"
+        ),
+        "queue deletion policy should be on CfnOptions:\n{code}"
+    );
+    assert!(
+        code.contains("bucket.CfnOptions.DeletionPolicy = CfnDeletionPolicy.DELETE;"),
+        "bucket deletion policy should be on CfnOptions:\n{code}"
+    );
+    assert!(
+        code.contains("bucket.CfnOptions.Metadata ="),
+        "bucket metadata should be on CfnOptions:\n{code}"
+    );
+    assert!(
+        code.contains("bucket.AddDependency(queue);"),
+        "bucket should depend on queue:\n{code}"
+    );
+}
+
+const REGULAR_RESOURCE_UPDATE_POLICY_TEMPLATE: &str = r#"{
+    "AWSTemplateFormatVersion": "2010-09-09",
+    "Resources": {
+        "ASG": {
+            "Type": "AWS::AutoScaling::AutoScalingGroup",
+            "UpdatePolicy": {
+                "AutoScalingRollingUpdate": {
+                    "MinInstancesInService": 1
+                }
+            },
+            "Properties": {
+                "MaxSize": "2",
+                "MinSize": "1"
+            }
+        }
+    }
+}"#;
+
+#[test]
+fn test_regular_resource_update_policy() {
+    let cfn: CloudformationParseTree =
+        serde_json::from_str(REGULAR_RESOURCE_UPDATE_POLICY_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("csharp", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    assert!(
+        code.contains("asg.CfnOptions.UpdatePolicy ="),
+        "regular resource update policy should be on CfnOptions:\n{code}"
+    );
+}
