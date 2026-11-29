@@ -55,8 +55,8 @@ class Ec2EncryptionStack extends Stack {
         Boolean hasDatabase = databaseType.equals("mysql");
         Boolean isProduction = environment.equals("prod");
         Boolean usePrivateSecurityGroup = (subnetType.equals("Private1") || subnetType.equals("Private2"));
-        Boolean keyPairProd = !IsProduction;
-        Boolean useEncryption = (IsProduction && HasDatabase);
+        Boolean keyPairProd = !isProduction;
+        Boolean useEncryptionCondition = (isProduction && hasDatabase);
 
         CfnSecurityGroup privateSecurityGroup = CfnSecurityGroup.Builder.create(this, "PrivateSecurityGroup")
                 .groupDescription("Private security group")

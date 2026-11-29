@@ -1024,3 +1024,83 @@ fn test_resource_deletion_policy_snapshot() {
     assert!(code.contains("volume.getCfnOptions().setDeletionPolicy(CfnDeletionPolicy.SNAPSHOT)"));
     assert!(!code.contains("applyRemovalPolicy"));
 }
+
+const PARAMETER_CONDITION_NAME_CLASH_TEMPLATE: &str = r#"{
+    "AWSTemplateFormatVersion": "2010-09-09",
+    "Parameters": {
+        "Env": { "Type": "String", "Default": "dev" },
+        "UseEncryption": {
+            "Type": "String",
+            "AllowedValues": ["true", "false"],
+            "Default": "false"
+        }
+    },
+    "Conditions": {
+        "IsProduction": { "Fn::Equals": [{ "Ref": "Env" }, "prod"] },
+        "UseEncryption": {
+            "Fn::And": [
+                { "Condition": "IsProduction" },
+                { "Fn::Equals": [{ "Ref": "UseEncryption" }, "true"] }
+            ]
+        }
+    },
+    "Resources": {
+        "Bucket": {
+            "Type": "AWS::S3::Bucket",
+            "Condition": "UseEncryption"
+        }
+    }
+}"#;
+
+#[test]
+fn test_parameter_condition_name_clash() {
+    let cfn: CloudformationParseTree =
+        serde_json::from_str(PARAMETER_CONDITION_NAME_CLASH_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("java", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    // The constructor parameter keeps the camelCase name.
+    assert!(
+        code.contains("Boolean useEncryption"),
+        "constructor parameter should stay useEncryption:\n{code}"
+    );
+    // The colliding condition gets a distinct identifier.
+    assert!(
+        code.contains("Boolean useEncryptionCondition ="),
+        "condition should be declared as useEncryptionCondition:\n{code}"
+    );
+    // Nested Condition: IsProduction must use the declared camelCase identifier,
+    // not the raw logical ID (which does not compile).
+    assert!(
+        code.contains("Boolean isProduction ="),
+        "IsProduction should be declared as isProduction:\n{code}"
+    );
+    assert!(
+        !code.contains("IsProduction"),
+        "condition references should not use the raw logical ID:\n{code}"
+    );
+    assert!(
+        code.contains("useEncryptionCondition = (isProduction &&")
+            || code.contains("useEncryptionCondition = (isProduction&&"),
+        "UseEncryption condition should reference isProduction:\n{code}"
+    );
+    // The resource Condition: UseEncryption must use the renamed identifier.
+    assert!(
+        code.contains("useEncryptionCondition ? Optional.of("),
+        "conditional resource should test useEncryptionCondition:\n{code}"
+    );
+    // And there must be only one `Boolean useEncryption` binding — the parameter.
+    let declarations: Vec<_> = code
+        .lines()
+        .filter(|line| line.contains("Boolean useEncryption") && !line.contains("Condition"))
+        .collect();
+    assert_eq!(
+        declarations.len(),
+        1,
+        "useEncryption should be declared only as the constructor parameter:\n{code}"
+    );
+}

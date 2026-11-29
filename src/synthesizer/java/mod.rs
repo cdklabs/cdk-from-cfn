@@ -11,13 +11,95 @@ use crate::ir::CloudformationProgramIr;
 use crate::parser::lookup_table::MappingInnerValue;
 use crate::Error;
 use std::borrow::Cow;
-use std::collections::HashSet;
+use std::cell::RefCell;
+use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::{io, vec};
 use voca_rs::case::{camel_case, pascal_case};
 
 const INDENT: Cow<'static, str> = Cow::Borrowed("    ");
 const DOUBLE_INDENT: Cow<'static, str> = Cow::Borrowed("        ");
+
+thread_local! {
+    /// Condition identifier map for the in-flight `synthesize` call.
+    /// Thread-local so `emit_java` / `emit_reference` can resolve condition
+    /// names without threading the map through every emitter.
+    static CONDITION_IDENTS: RefCell<HashMap<String, String>> = RefCell::new(HashMap::new());
+}
+
+/// Sets `CONDITION_IDENTS` for the duration of a `synthesize` call.
+struct ConditionIdentsGuard;
+
+impl ConditionIdentsGuard {
+    fn new(map: HashMap<String, String>) -> Self {
+        CONDITION_IDENTS.with(|c| *c.borrow_mut() = map);
+        Self
+    }
+}
+
+impl Drop for ConditionIdentsGuard {
+    fn drop(&mut self) {
+        CONDITION_IDENTS.with(|c| c.borrow_mut().clear());
+    }
+}
+
+/// Java identifier for a CloudFormation condition, falling back to camelCase
+/// when no map is installed (unit tests that emit a fragment in isolation).
+fn condition_ident(name: &str) -> String {
+    CONDITION_IDENTS.with(|c| {
+        c.borrow()
+            .get(name)
+            .cloned()
+            .unwrap_or_else(|| camel_case(name))
+    })
+}
+
+/// Choose a unique Java identifier for each condition.
+///
+/// Constructor parameters, mappings, resources and outputs are reserved so a
+/// Parameter and a Condition that share a CloudFormation name (for example
+/// `UseEncryption`) do not both become `useEncryption`. The condition is
+/// renamed to `useEncryptionCondition` (then `useEncryptionCondition2`, …).
+fn condition_idents_for(
+    ir: &CloudformationProgramIr,
+    props: &[JavaConstructorParameter],
+) -> HashMap<String, String> {
+    let mut taken: HashSet<String> = HashSet::new();
+    for reserved in ["scope", "id", "props"] {
+        taken.insert(reserved.to_string());
+    }
+    for prop in props {
+        taken.insert(prop.name.clone());
+    }
+    for mapping in &ir.mappings {
+        taken.insert(camel_case(&mapping.name));
+    }
+    for resource in &ir.resources {
+        taken.insert(name(&resource.name));
+    }
+    for output in &ir.outputs {
+        taken.insert(camel_case(&output.name));
+    }
+
+    let mut map = HashMap::new();
+    for condition in &ir.conditions {
+        let base = camel_case(&condition.name);
+        let ident = if !taken.contains(&base) {
+            base
+        } else {
+            let mut candidate = format!("{base}Condition");
+            let mut n = 2u32;
+            while taken.contains(&candidate) {
+                candidate = format!("{base}Condition{n}");
+                n += 1;
+            }
+            candidate
+        };
+        taken.insert(ident.clone());
+        map.insert(condition.name.clone(), ident);
+    }
+    map
+}
 
 impl ClassType {
     fn base_class_java(&self) -> &'static str {
@@ -336,7 +418,7 @@ impl<'a> Java<'a> {
         let res_name = &resource.name;
 
         if let Some(cond) = &resource.condition {
-            writer.line(format!("Optional<Cfn{class}> {} = {} ? Optional.of(Cfn{class}.Builder.create(this, \"{res_name}\")", name(res_name), camel_case(cond)));
+            writer.line(format!("Optional<Cfn{class}> {} = {} ? Optional.of(Cfn{class}.Builder.create(this, \"{res_name}\")", name(res_name), condition_ident(cond)));
             let properties = writer.indent(DOUBLE_INDENT);
             for (name, prop) in &resource.properties {
                 properties.text(format!(".{}(", camel_case(name)));
@@ -488,7 +570,7 @@ impl<'a> Java<'a> {
             let val = &condition.value;
             writer.line(format!(
                 "Boolean {} = {};",
-                camel_case(name),
+                condition_ident(name),
                 emit_conditions(val.clone(), class_type)
             ));
         }
@@ -562,7 +644,7 @@ impl<'a> Java<'a> {
                     writer.text(format!(
                         "this.{} = {} ? ",
                         camel_case(&output.name),
-                        camel_case(cond)
+                        condition_ident(cond)
                     ));
                     emit_java(output.value.clone(), writer, None, schema, class_type)?;
                     writer.text(" : Optional.empty();\n");
@@ -643,6 +725,7 @@ impl Synthesizer for Java<'_> {
         });
 
         let props = Self::emit_props(&ir);
+        let _condition_idents = ConditionIdentsGuard::new(condition_idents_for(&ir, &props));
         Self::write_output_fields(&ir, &class);
 
         let definitions = Self::write_stack_definitions(&props, &class, class_name, class_type);
@@ -690,7 +773,7 @@ fn emit_conditions(condition: ConditionIr, class_type: ClassType) -> String {
     match condition {
         ConditionIr::Ref(reference) => emit_reference(reference, class_type),
         ConditionIr::Str(str) => format!("{str:?}"),
-        ConditionIr::Condition(x) => camel_case(&x),
+        ConditionIr::Condition(x) => condition_ident(&x),
         ConditionIr::And(list) => {
             let and = get_condition(list, " && ", class_type);
             format!("({and})")
@@ -778,7 +861,7 @@ fn emit_reference(reference: Reference, class_type: ClassType) -> String {
         }
         Origin::PseudoParameter(param) => get_pseudo_param(param, class_type),
         Origin::CfnParameter | Origin::Parameter => camel_case(&name),
-        Origin::Condition => name,
+        Origin::Condition => condition_ident(&name),
     }
 }
 
@@ -879,7 +962,7 @@ fn emit_custom_resource(
     let maybe_undefined = if let Some(cond) = &resource.condition {
         writer.line(format!(
             "Optional<CfnCustomResource> {var_name} = {} ? Optional.of(CfnCustomResource.Builder.create(this, \"{}\")",
-            camel_case(cond),
+            condition_ident(cond),
             resource.name
         ));
         let properties = writer.indent(DOUBLE_INDENT);
