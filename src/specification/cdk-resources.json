@@ -7703,6 +7703,18 @@
         "valueType": {
           "primitive": "string"
         }
+      },
+      "LastModifiedRegion": {
+        "name": "LastModifiedRegion",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "LastModifiedTime": {
+        "name": "LastModifiedTime",
+        "valueType": {
+          "primitive": "string"
+        }
       }
     },
     "properties": {
@@ -7723,6 +7735,12 @@
         "name": "ApplicationType",
         "valueType": {
           "primitive": "string"
+        }
+      },
+      "AuthConfig": {
+        "name": "AuthConfig",
+        "valueType": {
+          "named": "AWS::AppIntegrations::Application.AuthConfig"
         }
       },
       "Description": {
@@ -12625,6 +12643,68 @@
           "primitive": "string"
         },
         "required": true
+      }
+    }
+  },
+  "AWS::Athena::SystemTables": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-athena",
+        "name": "CfnSystemTables"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Athena",
+        "name": "CfnSystemTables"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsathena",
+        "package": "athena",
+        "name": "CfnSystemTables"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.athena",
+        "name": "CfnSystemTables"
+      },
+      "python": {
+        "module": "aws_cdk.aws_athena",
+        "name": "CfnSystemTables"
+      }
+    },
+    "attributes": {
+      "CreatedAt": {
+        "name": "CreatedAt",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "LastModifiedAt": {
+        "name": "LastModifiedAt",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "KmsKeyArn": {
+        "name": "KmsKeyArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "TableName": {
+        "name": "TableName",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Tags": {
+        "name": "Tags",
+        "valueType": {
+          "listOf": {
+            "named": "CfnTag"
+          }
+        }
       }
     }
   },
@@ -19888,6 +19968,12 @@
           "primitive": "string"
         }
       },
+      "DomainOverride": {
+        "name": "DomainOverride",
+        "valueType": {
+          "named": "AWS::BedrockAgentCore::Gateway.DomainOverride"
+        }
+      },
       "ExceptionLevel": {
         "name": "ExceptionLevel",
         "valueType": {
@@ -21638,6 +21724,12 @@
           }
         }
       },
+      "HooksConfiguration": {
+        "name": "HooksConfiguration",
+        "valueType": {
+          "named": "AWS::BedrockAgentCore::Runtime.RuntimeHooksConfiguration"
+        }
+      },
       "LifecycleConfiguration": {
         "name": "LifecycleConfiguration",
         "valueType": {
@@ -21666,6 +21758,14 @@
         "name": "RequestHeaderConfiguration",
         "valueType": {
           "named": "AWS::BedrockAgentCore::Runtime.RequestHeaderConfiguration"
+        }
+      },
+      "ResourceConfigurations": {
+        "name": "ResourceConfigurations",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::BedrockAgentCore::Runtime.ResourceConfiguration"
+          }
         }
       },
       "RoleArn": {
@@ -30492,6 +30592,12 @@
           "primitive": "string"
         }
       },
+      "RecursiveLogging": {
+        "name": "RecursiveLogging",
+        "valueType": {
+          "primitive": "boolean"
+        }
+      },
       "S3BucketName": {
         "name": "S3BucketName",
         "valueType": {
@@ -32088,6 +32194,88 @@
         "valueType": {
           "named": "AWS::CloudWatch::LogAlarm.WarmUpConfiguration"
         }
+      }
+    }
+  },
+  "AWS::CloudWatch::MetricDataQueryDefinition": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudwatch",
+        "name": "CfnMetricDataQueryDefinition"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudWatch",
+        "name": "CfnMetricDataQueryDefinition"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudwatch",
+        "package": "cloud_watch",
+        "name": "CfnMetricDataQueryDefinition"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudwatch",
+        "name": "CfnMetricDataQueryDefinition"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudwatch",
+        "name": "CfnMetricDataQueryDefinition"
+      }
+    },
+    "attributes": {
+      "Arn": {
+        "name": "Arn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "CreatedAt": {
+        "name": "CreatedAt",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Id": {
+        "name": "Id",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "UpdatedAt": {
+        "name": "UpdatedAt",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "Expression": {
+        "name": "Expression",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Path": {
+        "name": "Path",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Tags": {
+        "name": "Tags",
+        "valueType": {
+          "listOf": {
+            "named": "CfnTag"
+          }
+        }
+      },
+      "Type": {
+        "name": "Type",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
       }
     }
   },
@@ -35679,6 +35867,55 @@
       }
     }
   },
+  "AWS::Cognito::UserPoolClientSessionConfigurationAttachment": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cognito",
+        "name": "CfnUserPoolClientSessionConfigurationAttachment"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Cognito",
+        "name": "CfnUserPoolClientSessionConfigurationAttachment"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscognito",
+        "package": "cognito",
+        "name": "CfnUserPoolClientSessionConfigurationAttachment"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cognito",
+        "name": "CfnUserPoolClientSessionConfigurationAttachment"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cognito",
+        "name": "CfnUserPoolClientSessionConfigurationAttachment"
+      }
+    },
+    "attributes": {},
+    "properties": {
+      "ClientId": {
+        "name": "ClientId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "SSOSession": {
+        "name": "SSOSession",
+        "valueType": {
+          "named": "AWS::Cognito::UserPoolClientSessionConfigurationAttachment.SSOSession"
+        },
+        "required": true
+      },
+      "UserPoolId": {
+        "name": "UserPoolId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::Cognito::UserPoolDomain": {
     "construct": {
       "typescript": {
@@ -36127,6 +36364,55 @@
       },
       "UserPoolId": {
         "name": "UserPoolId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::Cognito::UserPoolSessionConfigurationAttachment": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cognito",
+        "name": "CfnUserPoolSessionConfigurationAttachment"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Cognito",
+        "name": "CfnUserPoolSessionConfigurationAttachment"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscognito",
+        "package": "cognito",
+        "name": "CfnUserPoolSessionConfigurationAttachment"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cognito",
+        "name": "CfnUserPoolSessionConfigurationAttachment"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cognito",
+        "name": "CfnUserPoolSessionConfigurationAttachment"
+      }
+    },
+    "attributes": {},
+    "properties": {
+      "TokenSession": {
+        "name": "TokenSession",
+        "valueType": {
+          "named": "AWS::Cognito::UserPoolSessionConfigurationAttachment.TokenSession"
+        },
+        "required": true
+      },
+      "UserPoolId": {
+        "name": "UserPoolId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "UserSessionTracking": {
+        "name": "UserSessionTracking",
         "valueType": {
           "primitive": "string"
         },
@@ -37261,6 +37547,12 @@
         "valueType": {
           "primitive": "string"
         }
+      },
+      "Type": {
+        "name": "Type",
+        "valueType": {
+          "primitive": "string"
+        }
       }
     },
     "properties": {
@@ -37289,6 +37581,18 @@
         "name": "DeliveryS3KeyPrefix",
         "valueType": {
           "primitive": "string"
+        }
+      },
+      "Scope": {
+        "name": "Scope",
+        "valueType": {
+          "named": "AWS::Config::ConformancePack.Scope"
+        }
+      },
+      "Source": {
+        "name": "Source",
+        "valueType": {
+          "named": "AWS::Config::ConformancePack.Source"
         }
       },
       "Tags": {
@@ -40309,6 +40613,12 @@
         "name": "ContactFlowArn",
         "valueType": {
           "primitive": "string"
+        }
+      },
+      "ContactHooks": {
+        "name": "ContactHooks",
+        "valueType": {
+          "named": "AWS::Connect::TaskTemplate.ContactHooks"
         }
       },
       "Defaults": {
@@ -43995,8 +44305,8 @@
       }
     },
     "attributes": {
-      "Id": {
-        "name": "Id",
+      "ReplicationInstanceArn": {
+        "name": "ReplicationInstanceArn",
         "valueType": {
           "primitive": "string"
         }
@@ -44791,6 +45101,14 @@
         "name": "KmsEncryptionKey",
         "valueType": {
           "primitive": "string"
+        }
+      },
+      "MetricGroups": {
+        "name": "MetricGroups",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::DSQL::Cluster.MetricGroup"
+          }
         }
       },
       "MultiRegionProperties": {
@@ -50418,6 +50736,12 @@
         },
         "required": true
       },
+      "Capabilities": {
+        "name": "Capabilities",
+        "valueType": {
+          "named": "AWS::DevOpsAgent::Association.Capabilities"
+        }
+      },
       "Configuration": {
         "name": "Configuration",
         "valueType": {
@@ -55071,6 +55395,201 @@
           "primitive": "string"
         },
         "required": true
+      }
+    }
+  },
+  "AWS::EC2::FcaPolicy": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-ec2",
+        "name": "CfnFcaPolicy"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.EC2",
+        "name": "CfnFcaPolicy"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsec2",
+        "package": "ec2",
+        "name": "CfnFcaPolicy"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.ec2",
+        "name": "CfnFcaPolicy"
+      },
+      "python": {
+        "module": "aws_cdk.aws_ec2",
+        "name": "CfnFcaPolicy"
+      }
+    },
+    "attributes": {
+      "Arn": {
+        "name": "Arn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "FcaPolicyId": {
+        "name": "FcaPolicyId",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "LatestVersion": {
+        "name": "LatestVersion",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "OwnerAccount": {
+        "name": "OwnerAccount",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "PolicyCreatedAt": {
+        "name": "PolicyCreatedAt",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "VersionExpectedEffectiveAt": {
+        "name": "VersionExpectedEffectiveAt",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "Description": {
+        "name": "Description",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "InstanceFcaPolicyDocument": {
+        "name": "InstanceFcaPolicyDocument",
+        "valueType": {
+          "named": "AWS::EC2::FcaPolicy.InstanceFcaPolicyDocument"
+        }
+      },
+      "NatFcaPolicyDocument": {
+        "name": "NatFcaPolicyDocument",
+        "valueType": {
+          "named": "AWS::EC2::FcaPolicy.NatFcaPolicyDocument"
+        }
+      },
+      "NetworkResourceType": {
+        "name": "NetworkResourceType",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "PcxFcaPolicyDocument": {
+        "name": "PcxFcaPolicyDocument",
+        "valueType": {
+          "named": "AWS::EC2::FcaPolicy.PcxFcaPolicyDocument"
+        }
+      },
+      "ShowBackEnabled": {
+        "name": "ShowBackEnabled",
+        "valueType": {
+          "primitive": "boolean"
+        }
+      },
+      "Tags": {
+        "name": "Tags",
+        "valueType": {
+          "listOf": {
+            "named": "CfnTag"
+          }
+        }
+      }
+    }
+  },
+  "AWS::EC2::FcaPolicyAssociation": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-ec2",
+        "name": "CfnFcaPolicyAssociation"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.EC2",
+        "name": "CfnFcaPolicyAssociation"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsec2",
+        "package": "ec2",
+        "name": "CfnFcaPolicyAssociation"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.ec2",
+        "name": "CfnFcaPolicyAssociation"
+      },
+      "python": {
+        "module": "aws_cdk.aws_ec2",
+        "name": "CfnFcaPolicyAssociation"
+      }
+    },
+    "attributes": {
+      "AssociatedAt": {
+        "name": "AssociatedAt",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "AssociationMode": {
+        "name": "AssociationMode",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ExpectedEffectiveAt": {
+        "name": "ExpectedEffectiveAt",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "FcaPolicyAssociationId": {
+        "name": "FcaPolicyAssociationId",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ManagedBy": {
+        "name": "ManagedBy",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "OwnerAccount": {
+        "name": "OwnerAccount",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "FcaPolicyId": {
+        "name": "FcaPolicyId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "NetworkResourceId": {
+        "name": "NetworkResourceId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "NetworkResourceScopeType": {
+        "name": "NetworkResourceScopeType",
+        "valueType": {
+          "primitive": "string"
+        }
       }
     }
   },
@@ -62097,6 +62616,96 @@
       }
     }
   },
+  "AWS::EC2::TransitGatewayNetworkFunctionAttachment": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-ec2",
+        "name": "CfnTransitGatewayNetworkFunctionAttachment"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.EC2",
+        "name": "CfnTransitGatewayNetworkFunctionAttachment"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsec2",
+        "package": "ec2",
+        "name": "CfnTransitGatewayNetworkFunctionAttachment"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.ec2",
+        "name": "CfnTransitGatewayNetworkFunctionAttachment"
+      },
+      "python": {
+        "module": "aws_cdk.aws_ec2",
+        "name": "CfnTransitGatewayNetworkFunctionAttachment"
+      }
+    },
+    "attributes": {
+      "CreationTime": {
+        "name": "CreationTime",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ResourceId": {
+        "name": "ResourceId",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "State": {
+        "name": "State",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "TransitGatewayAttachmentId": {
+        "name": "TransitGatewayAttachmentId",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "AvailabilityZoneIds": {
+        "name": "AvailabilityZoneIds",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "AvailabilityZones": {
+        "name": "AvailabilityZones",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "ServiceName": {
+        "name": "ServiceName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Tags": {
+        "name": "Tags",
+        "valueType": {
+          "listOf": {
+            "named": "CfnTag"
+          }
+        }
+      },
+      "TransitGatewayId": {
+        "name": "TransitGatewayId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::EC2::TransitGatewayPeeringAttachment": {
     "construct": {
       "typescript": {
@@ -62122,8 +62731,32 @@
       }
     },
     "attributes": {
+      "AccepterAllowMultipathResilience": {
+        "name": "AccepterAllowMultipathResilience",
+        "valueType": {
+          "primitive": "boolean"
+        }
+      },
       "CreationTime": {
         "name": "CreationTime",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "MultipathResilienceStatus": {
+        "name": "MultipathResilienceStatus",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "RequesterAllowMultipathResilience": {
+        "name": "RequesterAllowMultipathResilience",
+        "valueType": {
+          "primitive": "boolean"
+        }
+      },
+      "RequesterMultipathResilienceMode": {
+        "name": "RequesterMultipathResilienceMode",
         "valueType": {
           "primitive": "string"
         }
@@ -62160,6 +62793,12 @@
       }
     },
     "properties": {
+      "Options": {
+        "name": "Options",
+        "valueType": {
+          "named": "AWS::EC2::TransitGatewayPeeringAttachment.TransitGatewayPeeringAttachmentOptions"
+        }
+      },
       "PeerAccountId": {
         "name": "PeerAccountId",
         "valueType": {
@@ -63869,6 +64508,14 @@
           "primitive": "string"
         },
         "required": true
+      },
+      "TransitGatewayAttachmentAllowedPrincipals": {
+        "name": "TransitGatewayAttachmentAllowedPrincipals",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
       }
     }
   },
@@ -66869,6 +67516,12 @@
           "primitive": "string"
         }
       },
+      "TrustedExecutionConfiguration": {
+        "name": "TrustedExecutionConfiguration",
+        "valueType": {
+          "named": "AWS::ECS::TaskDefinition.TrustedExecutionConfiguration"
+        }
+      },
       "Volumes": {
         "name": "Volumes",
         "valueType": {
@@ -68391,6 +69044,12 @@
         "name": "TargetRoleArn",
         "valueType": {
           "primitive": "string"
+        }
+      },
+      "WorkloadIdentityConfig": {
+        "name": "WorkloadIdentityConfig",
+        "valueType": {
+          "named": "AWS::EKS::PodIdentityAssociation.WorkloadIdentityConfig"
         }
       }
     }
@@ -79501,7 +80160,79 @@
       "CreateTime": {
         "name": "CreateTime",
         "valueType": {
-          "primitive": "number"
+          "primitive": "string"
+        }
+      },
+      "FederatedCatalog.SyncConfiguration.AssetsSyncConfiguration.ManagedCrawlerDetails": {
+        "name": "FederatedCatalog.SyncConfiguration.AssetsSyncConfiguration.ManagedCrawlerDetails",
+        "valueType": {
+          "named": "AWS::Glue::Catalog.ManagedCrawlerDetails"
+        }
+      },
+      "FederatedCatalog.SyncConfiguration.AssetsSyncConfiguration.ManagedCrawlerDetails.CrawlerArn": {
+        "name": "FederatedCatalog.SyncConfiguration.AssetsSyncConfiguration.ManagedCrawlerDetails.CrawlerArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "FederatedCatalog.SyncConfiguration.AssetsSyncConfiguration.ManagedCrawlerDetails.Error": {
+        "name": "FederatedCatalog.SyncConfiguration.AssetsSyncConfiguration.ManagedCrawlerDetails.Error",
+        "valueType": {
+          "named": "AWS::Glue::Catalog.ErrorDetail"
+        }
+      },
+      "FederatedCatalog.SyncConfiguration.AssetsSyncConfiguration.ManagedCrawlerDetails.Error.ErrorCode": {
+        "name": "FederatedCatalog.SyncConfiguration.AssetsSyncConfiguration.ManagedCrawlerDetails.Error.ErrorCode",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "FederatedCatalog.SyncConfiguration.AssetsSyncConfiguration.ManagedCrawlerDetails.Error.ErrorMessage": {
+        "name": "FederatedCatalog.SyncConfiguration.AssetsSyncConfiguration.ManagedCrawlerDetails.Error.ErrorMessage",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "FederatedCatalog.SyncConfiguration.AssetsSyncConfiguration.ManagedCrawlerDetails.Status": {
+        "name": "FederatedCatalog.SyncConfiguration.AssetsSyncConfiguration.ManagedCrawlerDetails.Status",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "FederatedCatalog.SyncConfiguration.LineageSyncConfiguration.ManagedCrawlerDetails": {
+        "name": "FederatedCatalog.SyncConfiguration.LineageSyncConfiguration.ManagedCrawlerDetails",
+        "valueType": {
+          "named": "AWS::Glue::Catalog.ManagedCrawlerDetails"
+        }
+      },
+      "FederatedCatalog.SyncConfiguration.LineageSyncConfiguration.ManagedCrawlerDetails.CrawlerArn": {
+        "name": "FederatedCatalog.SyncConfiguration.LineageSyncConfiguration.ManagedCrawlerDetails.CrawlerArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "FederatedCatalog.SyncConfiguration.LineageSyncConfiguration.ManagedCrawlerDetails.Error": {
+        "name": "FederatedCatalog.SyncConfiguration.LineageSyncConfiguration.ManagedCrawlerDetails.Error",
+        "valueType": {
+          "named": "AWS::Glue::Catalog.ErrorDetail"
+        }
+      },
+      "FederatedCatalog.SyncConfiguration.LineageSyncConfiguration.ManagedCrawlerDetails.Error.ErrorCode": {
+        "name": "FederatedCatalog.SyncConfiguration.LineageSyncConfiguration.ManagedCrawlerDetails.Error.ErrorCode",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "FederatedCatalog.SyncConfiguration.LineageSyncConfiguration.ManagedCrawlerDetails.Error.ErrorMessage": {
+        "name": "FederatedCatalog.SyncConfiguration.LineageSyncConfiguration.ManagedCrawlerDetails.Error.ErrorMessage",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "FederatedCatalog.SyncConfiguration.LineageSyncConfiguration.ManagedCrawlerDetails.Status": {
+        "name": "FederatedCatalog.SyncConfiguration.LineageSyncConfiguration.ManagedCrawlerDetails.Status",
+        "valueType": {
+          "primitive": "string"
         }
       },
       "ResourceArn": {
@@ -79513,7 +80244,7 @@
       "UpdateTime": {
         "name": "UpdateTime",
         "valueType": {
-          "primitive": "number"
+          "primitive": "string"
         }
       }
     },
@@ -98365,6 +99096,158 @@
       }
     }
   },
+  "AWS::KinesisAnalyticsV2::Snapshot": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-kinesisanalyticsv2",
+        "name": "CfnSnapshot"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.KinesisAnalyticsV2",
+        "name": "CfnSnapshot"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awskinesisanalyticsv2",
+        "package": "kinesis_analytics_v2",
+        "name": "CfnSnapshot"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.kinesisanalyticsv2",
+        "name": "CfnSnapshot"
+      },
+      "python": {
+        "module": "aws_cdk.aws_kinesisanalyticsv2",
+        "name": "CfnSnapshot"
+      }
+    },
+    "attributes": {
+      "RuntimeEnvironment": {
+        "name": "RuntimeEnvironment",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SnapshotArn": {
+        "name": "SnapshotArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SnapshotCreationTimestamp": {
+        "name": "SnapshotCreationTimestamp",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SnapshotInitiator": {
+        "name": "SnapshotInitiator",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SnapshotInitiatorOperation": {
+        "name": "SnapshotInitiatorOperation",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SnapshotSizeInBytes": {
+        "name": "SnapshotSizeInBytes",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "SnapshotSourceDescription": {
+        "name": "SnapshotSourceDescription",
+        "valueType": {
+          "named": "AWS::KinesisAnalyticsV2::Snapshot.SnapshotSourceDescription"
+        }
+      },
+      "SnapshotSourceDescription.S3PrefixLocation.BucketARN": {
+        "name": "SnapshotSourceDescription.S3PrefixLocation.BucketARN",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SnapshotSourceDescription.S3PrefixLocation.KeyPrefix": {
+        "name": "SnapshotSourceDescription.S3PrefixLocation.KeyPrefix",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SnapshotSourceDescription.SourceApplicationDescription.ApplicationCreationTimestamp": {
+        "name": "SnapshotSourceDescription.SourceApplicationDescription.ApplicationCreationTimestamp",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SnapshotSourceDescription.SourceApplicationDescription.ApplicationName": {
+        "name": "SnapshotSourceDescription.SourceApplicationDescription.ApplicationName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SnapshotSourceDescription.SourceApplicationDescription.ApplicationVersionId": {
+        "name": "SnapshotSourceDescription.SourceApplicationDescription.ApplicationVersionId",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "SnapshotStatus": {
+        "name": "SnapshotStatus",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "ApplicationName": {
+        "name": "ApplicationName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ImportSourceConfiguration": {
+        "name": "ImportSourceConfiguration",
+        "valueType": {
+          "named": "AWS::KinesisAnalyticsV2::Snapshot.ImportSourceConfiguration"
+        }
+      },
+      "SnapshotDescription": {
+        "name": "SnapshotDescription",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SnapshotEncryptionConfigurationDescription": {
+        "name": "SnapshotEncryptionConfigurationDescription",
+        "valueType": {
+          "named": "AWS::KinesisAnalyticsV2::Snapshot.SnapshotEncryptionConfigurationDescription"
+        }
+      },
+      "SnapshotFormat": {
+        "name": "SnapshotFormat",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SnapshotName": {
+        "name": "SnapshotName",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Tags": {
+        "name": "Tags",
+        "valueType": {
+          "listOf": {
+            "named": "CfnTag"
+          }
+        }
+      }
+    }
+  },
   "AWS::KinesisFirehose::DeliveryStream": {
     "construct": {
       "typescript": {
@@ -99731,6 +100614,12 @@
       }
     },
     "properties": {
+      "AcceleratorConfig": {
+        "name": "AcceleratorConfig",
+        "valueType": {
+          "named": "AWS::Lambda::Function.AcceleratorConfig"
+        }
+      },
       "Architectures": {
         "name": "Architectures",
         "valueType": {
@@ -99881,6 +100770,12 @@
         "name": "Runtime",
         "valueType": {
           "primitive": "string"
+        }
+      },
+      "RuntimeConfig": {
+        "name": "RuntimeConfig",
+        "valueType": {
+          "named": "AWS::Lambda::Function.RuntimeConfig"
         }
       },
       "RuntimeManagementConfig": {
@@ -100454,6 +101349,289 @@
       },
       "ResourceArn": {
         "name": "ResourceArn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::Lambda::Runtime": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-lambda",
+        "name": "CfnRuntime"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Lambda",
+        "name": "CfnRuntime"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awslambda",
+        "package": "lambda",
+        "name": "CfnRuntime"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.lambda",
+        "name": "CfnRuntime"
+      },
+      "python": {
+        "module": "aws_cdk.aws_lambda",
+        "name": "CfnRuntime"
+      }
+    },
+    "attributes": {
+      "Arn": {
+        "name": "Arn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Created": {
+        "name": "Created",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "LastModified": {
+        "name": "LastModified",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "State": {
+        "name": "State",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "Description": {
+        "name": "Description",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "LicenseInfo": {
+        "name": "LicenseInfo",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Name": {
+        "name": "Name",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "ReleaseLifecycle": {
+        "name": "ReleaseLifecycle",
+        "valueType": {
+          "named": "AWS::Lambda::Runtime.ReleaseLifecycle"
+        }
+      },
+      "Tags": {
+        "name": "Tags",
+        "valueType": {
+          "listOf": {
+            "named": "CfnTag"
+          }
+        }
+      }
+    }
+  },
+  "AWS::Lambda::RuntimeAlias": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-lambda",
+        "name": "CfnRuntimeAlias"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Lambda",
+        "name": "CfnRuntimeAlias"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awslambda",
+        "package": "lambda",
+        "name": "CfnRuntimeAlias"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.lambda",
+        "name": "CfnRuntimeAlias"
+      },
+      "python": {
+        "module": "aws_cdk.aws_lambda",
+        "name": "CfnRuntimeAlias"
+      }
+    },
+    "attributes": {
+      "Arn": {
+        "name": "Arn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Compatibility": {
+        "name": "Compatibility",
+        "valueType": {
+          "named": "AWS::Lambda::RuntimeAlias.Compatibility"
+        }
+      },
+      "Created": {
+        "name": "Created",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "LastModified": {
+        "name": "LastModified",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "RuntimeVersionArn": {
+        "name": "RuntimeVersionArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "State": {
+        "name": "State",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "Description": {
+        "name": "Description",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Name": {
+        "name": "Name",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "ReleaseLifecycle": {
+        "name": "ReleaseLifecycle",
+        "valueType": {
+          "named": "AWS::Lambda::RuntimeAlias.ReleaseLifecycle"
+        }
+      },
+      "RuntimeName": {
+        "name": "RuntimeName",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "RuntimeVersion": {
+        "name": "RuntimeVersion",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::Lambda::RuntimeVersion": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-lambda",
+        "name": "CfnRuntimeVersion"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Lambda",
+        "name": "CfnRuntimeVersion"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awslambda",
+        "package": "lambda",
+        "name": "CfnRuntimeVersion"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.lambda",
+        "name": "CfnRuntimeVersion"
+      },
+      "python": {
+        "module": "aws_cdk.aws_lambda",
+        "name": "CfnRuntimeVersion"
+      }
+    },
+    "attributes": {
+      "Arn": {
+        "name": "Arn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Compatibility": {
+        "name": "Compatibility",
+        "valueType": {
+          "named": "AWS::Lambda::RuntimeVersion.Compatibility"
+        }
+      },
+      "Created": {
+        "name": "Created",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "LastModified": {
+        "name": "LastModified",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Platforms": {
+        "name": "Platforms",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::Lambda::RuntimeVersion.Platform"
+          }
+        }
+      },
+      "ResolvedUri": {
+        "name": "ResolvedUri",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "State": {
+        "name": "State",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "ImageUri": {
+        "name": "ImageUri",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Name": {
+        "name": "Name",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "ReleaseNotes": {
+        "name": "ReleaseNotes",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "RuntimeName": {
+        "name": "RuntimeName",
         "valueType": {
           "primitive": "string"
         },
@@ -108329,6 +109507,12 @@
           "named": "AWS::MWAAServerless::Workflow.EncryptionConfiguration"
         }
       },
+      "Environment": {
+        "name": "Environment",
+        "valueType": {
+          "named": "AWS::MWAAServerless::Workflow.Environment"
+        }
+      },
       "LoggingConfiguration": {
         "name": "LoggingConfiguration",
         "valueType": {
@@ -109353,6 +110537,24 @@
           "primitive": "string"
         }
       },
+      "Source.RtmpPushDetails": {
+        "name": "Source.RtmpPushDetails",
+        "valueType": {
+          "named": "AWS::MediaConnect::Flow.RtmpPushDetails"
+        }
+      },
+      "Source.RtmpPushDetails.ApplicationName": {
+        "name": "Source.RtmpPushDetails.ApplicationName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Source.RtmpPushDetails.StreamName": {
+        "name": "Source.RtmpPushDetails.StreamName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
       "Source.SourceArn": {
         "name": "Source.SourceArn",
         "valueType": {
@@ -109793,6 +110995,12 @@
           "named": "AWS::MediaConnect::FlowOutput.FlowTransitEncryption"
         }
       },
+      "RtmpPushSettings": {
+        "name": "RtmpPushSettings",
+        "valueType": {
+          "named": "AWS::MediaConnect::FlowOutput.RtmpPushSettings"
+        }
+      },
       "SmoothingLatency": {
         "name": "SmoothingLatency",
         "valueType": {
@@ -109848,6 +111056,24 @@
     "attributes": {
       "IngestIp": {
         "name": "IngestIp",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "RtmpPushDetails": {
+        "name": "RtmpPushDetails",
+        "valueType": {
+          "named": "AWS::MediaConnect::FlowSource.RtmpPushDetails"
+        }
+      },
+      "RtmpPushDetails.ApplicationName": {
+        "name": "RtmpPushDetails.ApplicationName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "RtmpPushDetails.StreamName": {
+        "name": "RtmpPushDetails.StreamName",
         "valueType": {
           "primitive": "string"
         }
@@ -109933,6 +111159,12 @@
         "name": "Protocol",
         "valueType": {
           "primitive": "string"
+        }
+      },
+      "RtmpPushSettings": {
+        "name": "RtmpPushSettings",
+        "valueType": {
+          "named": "AWS::MediaConnect::FlowSource.RtmpPushSettings"
         }
       },
       "SenderControlPort": {
@@ -110218,6 +111450,48 @@
       },
       "State": {
         "name": "State",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "StreamDetails": {
+        "name": "StreamDetails",
+        "valueType": {
+          "named": "AWS::MediaConnect::RouterInput.RouterInputStreamDetails"
+        }
+      },
+      "StreamDetails.Failover.SourceIndexOneStreamDetails.RtmpPush.ApplicationName": {
+        "name": "StreamDetails.Failover.SourceIndexOneStreamDetails.RtmpPush.ApplicationName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "StreamDetails.Failover.SourceIndexOneStreamDetails.RtmpPush.StreamName": {
+        "name": "StreamDetails.Failover.SourceIndexOneStreamDetails.RtmpPush.StreamName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "StreamDetails.Failover.SourceIndexZeroStreamDetails.RtmpPush.ApplicationName": {
+        "name": "StreamDetails.Failover.SourceIndexZeroStreamDetails.RtmpPush.ApplicationName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "StreamDetails.Failover.SourceIndexZeroStreamDetails.RtmpPush.StreamName": {
+        "name": "StreamDetails.Failover.SourceIndexZeroStreamDetails.RtmpPush.StreamName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "StreamDetails.Standard.RtmpPush.ApplicationName": {
+        "name": "StreamDetails.Standard.RtmpPush.ApplicationName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "StreamDetails.Standard.RtmpPush.StreamName": {
+        "name": "StreamDetails.Standard.RtmpPush.StreamName",
         "valueType": {
           "primitive": "string"
         }
@@ -117027,6 +118301,95 @@
       }
     }
   },
+  "AWS::NetworkFlowMonitor::PerformanceMonitor": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-networkflowmonitor",
+        "name": "CfnPerformanceMonitor"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.NetworkFlowMonitor",
+        "name": "CfnPerformanceMonitor"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsnetworkflowmonitor",
+        "package": "network_flow_monitor",
+        "name": "CfnPerformanceMonitor"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.networkflowmonitor",
+        "name": "CfnPerformanceMonitor"
+      },
+      "python": {
+        "module": "aws_cdk.aws_networkflowmonitor",
+        "name": "CfnPerformanceMonitor"
+      }
+    },
+    "attributes": {
+      "Arn": {
+        "name": "Arn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "CreatedAt": {
+        "name": "CreatedAt",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ModifiedAt": {
+        "name": "ModifiedAt",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "MonitorStatus": {
+        "name": "MonitorStatus",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "MonitorType": {
+        "name": "MonitorType",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "MonitorName": {
+        "name": "MonitorName",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "ScopeArn": {
+        "name": "ScopeArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Tags": {
+        "name": "Tags",
+        "valueType": {
+          "listOf": {
+            "named": "CfnTag"
+          }
+        }
+      },
+      "Targets": {
+        "name": "Targets",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::NetworkFlowMonitor::PerformanceMonitor.PerformanceMonitorTarget"
+          }
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::NetworkFlowMonitor::Scope": {
     "construct": {
       "typescript": {
@@ -117526,6 +118889,134 @@
             "named": "CfnTag"
           }
         }
+      }
+    }
+  },
+  "AWS::NetworkManager::ContextStore": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-networkmanager",
+        "name": "CfnContextStore"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.NetworkManager",
+        "name": "CfnContextStore"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsnetworkmanager",
+        "package": "network_manager",
+        "name": "CfnContextStore"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.networkmanager",
+        "name": "CfnContextStore"
+      },
+      "python": {
+        "module": "aws_cdk.aws_networkmanager",
+        "name": "CfnContextStore"
+      }
+    },
+    "attributes": {
+      "ContextStoreArn": {
+        "name": "ContextStoreArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ContextStoreId": {
+        "name": "ContextStoreId",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "CreatedAt": {
+        "name": "CreatedAt",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "State": {
+        "name": "State",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "Description": {
+        "name": "Description",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "GlobalNetworkId": {
+        "name": "GlobalNetworkId",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Tags": {
+        "name": "Tags",
+        "valueType": {
+          "listOf": {
+            "named": "CfnTag"
+          }
+        }
+      }
+    }
+  },
+  "AWS::NetworkManager::ContextStoreAssociation": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-networkmanager",
+        "name": "CfnContextStoreAssociation"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.NetworkManager",
+        "name": "CfnContextStoreAssociation"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsnetworkmanager",
+        "package": "network_manager",
+        "name": "CfnContextStoreAssociation"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.networkmanager",
+        "name": "CfnContextStoreAssociation"
+      },
+      "python": {
+        "module": "aws_cdk.aws_networkmanager",
+        "name": "CfnContextStoreAssociation"
+      }
+    },
+    "attributes": {
+      "CreatedAt": {
+        "name": "CreatedAt",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "State": {
+        "name": "State",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "ContextStoreId": {
+        "name": "ContextStoreId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "ResourceArn": {
+        "name": "ResourceArn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
       }
     }
   },
@@ -143714,6 +145205,12 @@
       }
     },
     "properties": {
+      "CrlDpRevocationEnabled": {
+        "name": "CrlDpRevocationEnabled",
+        "valueType": {
+          "primitive": "boolean"
+        }
+      },
       "Enabled": {
         "name": "Enabled",
         "valueType": {
@@ -143942,6 +145439,68 @@
         "valueType": {
           "listOf": {
             "named": "AWS::Route53::HealthCheck.HealthCheckTag"
+          }
+        }
+      }
+    }
+  },
+  "AWS::Route53::HealthCheckSource": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-route53",
+        "name": "CfnHealthCheckSource"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Route53",
+        "name": "CfnHealthCheckSource"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsroute53",
+        "package": "route53",
+        "name": "CfnHealthCheckSource"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.route53",
+        "name": "CfnHealthCheckSource"
+      },
+      "python": {
+        "module": "aws_cdk.aws_route53",
+        "name": "CfnHealthCheckSource"
+      }
+    },
+    "attributes": {
+      "Arn": {
+        "name": "Arn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "HealthCheckSourceId": {
+        "name": "HealthCheckSourceId",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "HealthCheckSourceStatus": {
+        "name": "HealthCheckSourceStatus",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "HealthCheckSourceConfig": {
+        "name": "HealthCheckSourceConfig",
+        "valueType": {
+          "named": "AWS::Route53::HealthCheckSource.HealthCheckSourceConfig"
+        },
+        "required": true
+      },
+      "Tags": {
+        "name": "Tags",
+        "valueType": {
+          "listOf": {
+            "named": "CfnTag"
           }
         }
       }
@@ -144336,6 +145895,61 @@
       }
     }
   },
+  "AWS::Route53::RecordSetProtection": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-route53",
+        "name": "CfnRecordSetProtection"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Route53",
+        "name": "CfnRecordSetProtection"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsroute53",
+        "package": "route53",
+        "name": "CfnRecordSetProtection"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.route53",
+        "name": "CfnRecordSetProtection"
+      },
+      "python": {
+        "module": "aws_cdk.aws_route53",
+        "name": "CfnRecordSetProtection"
+      }
+    },
+    "attributes": {},
+    "properties": {
+      "Comment": {
+        "name": "Comment",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "HostedZoneId": {
+        "name": "HostedZoneId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "RecordName": {
+        "name": "RecordName",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "RecordType": {
+        "name": "RecordType",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::Route53::TrafficPolicy": {
     "construct": {
       "typescript": {
@@ -144558,11 +146172,16 @@
         "name": "Cidr",
         "valueType": {
           "primitive": "string"
-        },
-        "required": true
+        }
       },
       "ClientToken": {
         "name": "ClientToken",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "CoreNetworkEndpointId": {
+        "name": "CoreNetworkEndpointId",
         "valueType": {
           "primitive": "string"
         }
@@ -144592,6 +146211,12 @@
           "primitive": "string"
         },
         "required": true
+      },
+      "Segment": {
+        "name": "Segment",
+        "valueType": {
+          "primitive": "string"
+        }
       },
       "Tags": {
         "name": "Tags",
@@ -145189,6 +146814,12 @@
       },
       "ObservabilityRegion": {
         "name": "ObservabilityRegion",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "PublicIpStatus": {
+        "name": "PublicIpStatus",
         "valueType": {
           "primitive": "string"
         }
@@ -149264,6 +150895,12 @@
         "name": "EncryptionConfiguration",
         "valueType": {
           "named": "AWS::S3Tables::TableBucket.EncryptionConfiguration"
+        }
+      },
+      "LoggingConfiguration": {
+        "name": "LoggingConfiguration",
+        "valueType": {
+          "named": "AWS::S3Tables::TableBucket.LoggingConfiguration"
         }
       },
       "MetricsConfiguration": {
@@ -153360,6 +154997,84 @@
       }
     }
   },
+  "AWS::SSM::DefaultHostManagementConfiguration": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-ssm",
+        "name": "CfnDefaultHostManagementConfiguration"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.SSM",
+        "name": "CfnDefaultHostManagementConfiguration"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsssm",
+        "package": "ssm",
+        "name": "CfnDefaultHostManagementConfiguration"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.ssm",
+        "name": "CfnDefaultHostManagementConfiguration"
+      },
+      "python": {
+        "module": "aws_cdk.aws_ssm",
+        "name": "CfnDefaultHostManagementConfiguration"
+      }
+    },
+    "attributes": {
+      "LastModifiedDate": {
+        "name": "LastModifiedDate",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "LastModifiedUser": {
+        "name": "LastModifiedUser",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "RoleArn": {
+        "name": "RoleArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SettingArn": {
+        "name": "SettingArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SettingId": {
+        "name": "SettingId",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Status": {
+        "name": "Status",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "CustomerManagedRoleArn": {
+        "name": "CustomerManagedRoleArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "PermissionModel": {
+        "name": "PermissionModel",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::SSM::Document": {
     "construct": {
       "typescript": {
@@ -155438,6 +157153,77 @@
       }
     }
   },
+  "AWS::SSO::TrustedTokenIssuer": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-sso",
+        "name": "CfnTrustedTokenIssuer"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.SSO",
+        "name": "CfnTrustedTokenIssuer"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awssso",
+        "package": "sso",
+        "name": "CfnTrustedTokenIssuer"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.sso",
+        "name": "CfnTrustedTokenIssuer"
+      },
+      "python": {
+        "module": "aws_cdk.aws_sso",
+        "name": "CfnTrustedTokenIssuer"
+      }
+    },
+    "attributes": {
+      "TrustedTokenIssuerArn": {
+        "name": "TrustedTokenIssuerArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "InstanceArn": {
+        "name": "InstanceArn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Name": {
+        "name": "Name",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Tags": {
+        "name": "Tags",
+        "valueType": {
+          "listOf": {
+            "named": "CfnTag"
+          }
+        }
+      },
+      "TrustedTokenIssuerConfiguration": {
+        "name": "TrustedTokenIssuerConfiguration",
+        "valueType": {
+          "named": "AWS::SSO::TrustedTokenIssuer.TrustedTokenIssuerConfiguration"
+        },
+        "required": true
+      },
+      "TrustedTokenIssuerType": {
+        "name": "TrustedTokenIssuerType",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::SageMaker::AIWorkloadConfig": {
     "construct": {
       "typescript": {
@@ -157190,6 +158976,99 @@
           "primitive": "string"
         },
         "required": true
+      }
+    }
+  },
+  "AWS::SageMaker::Extension": {
+    "construct": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-sagemaker",
+        "name": "CfnExtension"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.SageMaker",
+        "name": "CfnExtension"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awssagemaker",
+        "package": "sage_maker",
+        "name": "CfnExtension"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.sagemaker",
+        "name": "CfnExtension"
+      },
+      "python": {
+        "module": "aws_cdk.aws_sagemaker",
+        "name": "CfnExtension"
+      }
+    },
+    "attributes": {
+      "CreationTime": {
+        "name": "CreationTime",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ExtensionArn": {
+        "name": "ExtensionArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "LastModifiedTime": {
+        "name": "LastModifiedTime",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "NodeSummary": {
+        "name": "NodeSummary",
+        "valueType": {
+          "named": "AWS::SageMaker::Extension.ExtensionNodeSummary"
+        }
+      },
+      "Status": {
+        "name": "Status",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    },
+    "properties": {
+      "ClusterArn": {
+        "name": "ClusterArn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "ConfigurationValues": {
+        "name": "ConfigurationValues",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ExtensionName": {
+        "name": "ExtensionName",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "ExtensionVersion": {
+        "name": "ExtensionVersion",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Tags": {
+        "name": "Tags",
+        "valueType": {
+          "listOf": {
+            "named": "CfnTag"
+          }
+        }
       }
     }
   },
@@ -164280,14 +166159,7 @@
         "name": "CfnAcceptedPortfolioShare"
       }
     },
-    "attributes": {
-      "Id": {
-        "name": "Id",
-        "valueType": {
-          "primitive": "string"
-        }
-      }
-    },
+    "attributes": {},
     "properties": {
       "AcceptLanguage": {
         "name": "AcceptLanguage",
@@ -175338,6 +177210,12 @@
         "name": "Description",
         "valueType": {
           "primitive": "string"
+        }
+      },
+      "InferenceConfiguration": {
+        "name": "InferenceConfiguration",
+        "valueType": {
+          "named": "AWS::Wisdom::AIPrompt.AIPromptInferenceConfiguration"
         }
       },
       "ModelId": {
