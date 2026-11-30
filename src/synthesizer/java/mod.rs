@@ -83,8 +83,12 @@ impl<'a> Java<'a> {
         match mapping {
             MappingInnerValue::Number(num) => output.text(format!("{num}")),
             MappingInnerValue::Bool(bool) => output.text(if *bool { "true" } else { "false" }),
-            MappingInnerValue::String(str) => output.text(format!("{str:?}")),
+            MappingInnerValue::String(str) => {
+                output.text(format!("\"{}\"", escape_java_string(str)))
+            }
             MappingInnerValue::List(items) => {
+                let items: Vec<String> =
+                    items.iter().map(|item| escape_java_string(item)).collect();
                 output.text(format!("Arrays.asList(\"{}\")", items.join("\", \"")))
             }
             MappingInnerValue::Float(num) => output.text(format!("{num}")),
@@ -104,7 +108,11 @@ impl<'a> Java<'a> {
             ));
             for (key1, inner_mapping) in &mapping.map {
                 for (key2, value) in inner_mapping {
-                    map.text(format!("{name}.setValue(\"{key1}\", \"{key2}\", "));
+                    map.text(format!(
+                        "{name}.setValue(\"{}\", \"{}\", ",
+                        escape_java_string(key1),
+                        escape_java_string(key2)
+                    ));
                     Self::emit_mappings(value, map);
                     map.text(");\n");
                 }
@@ -307,7 +315,7 @@ impl<'a> Java<'a> {
                         trailing_newline: false,
                     });
                     prop_details.line(format!(".type(\"{}\")", prop.constructor_type));
-                    prop_details.line(format!(".defaultValue(\"{v}\")"));
+                    prop_details.line(format!(".defaultValue(\"{}\")", escape_java_string(v)));
                     if let Some(v) = &prop.description {
                         prop_details.line(format!(".description(\"{}\")", escape_java_string(v)));
                     }
@@ -362,8 +370,11 @@ impl<'a> Java<'a> {
                     prop.name, prop.name, prop.name
                 )),
                 Some(v) => writer.line(format!(
-                    "{} = Optional.ofNullable({}).isPresent() ? {}\n{DOUBLE_INDENT}: \"{v}\";",
-                    prop.name, prop.name, prop.name
+                    "{} = Optional.ofNullable({}).isPresent() ? {}\n{DOUBLE_INDENT}: \"{}\";",
+                    prop.name,
+                    prop.name,
+                    prop.name,
+                    escape_java_string(v)
                 )),
             }
         }
@@ -478,7 +489,10 @@ impl<'a> Java<'a> {
             match metadata {
                 ResourceIr::Object(_, entries) => {
                     for (name, value) in entries {
-                        writer.text(format!("{res_name}.addMetadata(\"{name}\", "));
+                        writer.text(format!(
+                            "{res_name}.addMetadata(\"{}\", ",
+                            escape_java_string(name)
+                        ));
                         emit_java(value.clone(), writer, None, schema, class_type)?;
                         writer.text(format!("){trailer}"));
                     }
@@ -626,10 +640,10 @@ impl<'a> Java<'a> {
                     output_writer
                 }
             };
-            if output.description.is_some() {
+            if let Some(description) = &output.description {
                 output_writer.line(format!(
                     ".description(\"{}\")",
-                    output.description.clone().unwrap()
+                    escape_java_string(description)
                 ))
             }
             if output.export.is_some() {
@@ -765,7 +779,10 @@ fn emit_conditions(condition: ConditionIr, class_type: ClassType) -> String {
         }
         ConditionIr::Split(sep, l1) => {
             let str = emit_conditions(l1.as_ref().clone(), class_type);
-            format!("Arrays.asList({str}.split(\"{sep}\"))")
+            format!(
+                "Arrays.asList({str}.split(\"{}\"))",
+                escape_java_string(&sep)
+            )
         }
         ConditionIr::Select(index, str) => {
             format!(
@@ -798,12 +815,17 @@ fn emit_reference(reference: Reference, class_type: ClassType) -> String {
         } => {
             if is_custom_resource && conditional {
                 format!(
-                    "Optional.of({}.isPresent() ? {}.get().getAtt(\"{attribute}\").toString()\n{DOUBLE_INDENT}: Optional.empty())",
+                    "Optional.of({}.isPresent() ? {}.get().getAtt(\"{}\").toString()\n{DOUBLE_INDENT}: Optional.empty())",
                     camel_case(&name),
                     camel_case(&name),
+                    escape_java_string(&attribute),
                 )
             } else if is_custom_resource {
-                format!("{}.getAtt(\"{attribute}\").toString()", camel_case(&name),)
+                format!(
+                    "{}.getAtt(\"{}\").toString()",
+                    camel_case(&name),
+                    escape_java_string(&attribute)
+                )
             } else if conditional {
                 format!(
                     "Optional.of({}.isPresent() ? {}.get().getAttr{}()\n{DOUBLE_INDENT}: Optional.empty())",
@@ -972,7 +994,10 @@ fn emit_custom_resource(
     // Emit custom properties via addPropertyOverride (excluding ServiceToken which is in constructor)
     for (prop_name, value) in &resource.properties {
         if prop_name != "ServiceToken" {
-            writer.text(format!("{res_name}.addPropertyOverride(\"{prop_name}\", "));
+            writer.text(format!(
+                "{res_name}.addPropertyOverride(\"{}\", ",
+                escape_java_string(prop_name)
+            ));
             emit_java(value.clone(), writer, None, schema, class_type)?;
             writer.text(format!("){trailer}"));
         }
@@ -983,7 +1008,10 @@ fn emit_custom_resource(
         match metadata {
             ResourceIr::Object(_, entries) => {
                 for (meta_name, value) in entries {
-                    writer.text(format!("{res_name}.addMetadata(\"{meta_name}\", "));
+                    writer.text(format!(
+                        "{res_name}.addMetadata(\"{}\", ",
+                        escape_java_string(meta_name)
+                    ));
                     emit_java(value.clone(), writer, None, schema, class_type)?;
                     writer.text(format!("){trailer}"));
                 }
@@ -1115,7 +1143,7 @@ fn emit_java(
                 output.text("Map.of(");
                 let mut map = entries.iter().peekable();
                 while let Some((key, value)) = map.next() {
-                    output.text(format!("\"{key}\", "));
+                    output.text(format!("\"{}\", ", escape_java_string(key)));
                     emit_java(value.clone(), output, class, schema, class_type)?;
                     if map.peek().is_some() {
                         output.text(",\n");
@@ -1188,7 +1216,7 @@ fn emit_java(
         ResourceIr::Join(sep, list) => {
             let items = output.indent_with_options(IndentOptions {
                 indent: DOUBLE_INDENT,
-                leading: Some(format!("String.join(\"{sep}\",", sep = sep.escape_debug()).into()),
+                leading: Some(format!("String.join(\"{}\",", escape_java_string(&sep)).into()),
                 trailing: Some(")".into()),
                 trailing_newline: false,
             });
@@ -1225,18 +1253,12 @@ fn emit_java(
                 Ok(())
             }
         },
-        ResourceIr::Split(separator, resource) => match resource.as_ref() {
-            ResourceIr::String(str) => {
-                output.text(format!("{str}.split(\"{separator}\")"));
-                Ok(())
-            }
-            other => {
-                output.text(format!("Fn.split({separator}, "));
-                emit_java(other.clone(), output, class, schema, class_type)?;
-                output.text(")");
-                Ok(())
-            }
-        },
+        ResourceIr::Split(separator, resource) => {
+            output.text(format!("Fn.split(\"{}\", ", escape_java_string(&separator)));
+            emit_java(*resource, output, class, schema, class_type)?;
+            output.text(")");
+            Ok(())
+        }
         ResourceIr::Sub(parts) => {
             let mut part = parts.iter().peekable();
             while let Some(p) = part.next() {
