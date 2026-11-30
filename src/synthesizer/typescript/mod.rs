@@ -104,7 +104,7 @@ impl Synthesizer for Typescript {
         for param in &ir.constructor.inputs {
             let comment = iface_props.tsdoc();
             if let Some(description) = &param.description {
-                comment.line(description.to_owned());
+                comment.line(escape_tsdoc(description));
             }
             let question_mark_token = match &param.default_value {
                 None => "",
@@ -113,7 +113,7 @@ impl Synthesizer for Typescript {
                         "Number" => value.clone(),
                         _ => format!("'{}'", value.escape_debug()),
                     };
-                    comment.line(format!("@default {value}"));
+                    comment.line(format!("@default {}", escape_tsdoc(&value)));
                     "?"
                 }
             };
@@ -134,7 +134,7 @@ impl Synthesizer for Typescript {
 
         if let Some(description) = &ir.description {
             let comment = code.tsdoc();
-            comment.line(description.to_owned());
+            comment.line(escape_tsdoc(description));
         }
         let class = code.indent_with_options(IndentOptions {
             indent: INDENT,
@@ -152,7 +152,7 @@ impl Synthesizer for Typescript {
             for op in &ir.outputs {
                 if let Some(description) = &op.description {
                     let comment = class.tsdoc();
-                    comment.line(description.to_owned());
+                    comment.line(escape_tsdoc(description));
                 }
                 // NOTE: the property type can be inferred by the compiler...
                 class.line(format!(
@@ -1079,6 +1079,11 @@ fn pretty_name(name: &str) -> String {
     }
 
     camel_case(&end_str)
+}
+
+/// Escapes text for the inside of a `/** ... */` doc comment.
+fn escape_tsdoc(text: &str) -> String {
+    text.replace("*/", "*\\/")
 }
 
 trait TypescriptCodeBuffer {
