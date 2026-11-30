@@ -145,26 +145,26 @@ impl Synthesizer for Python {
                     if let Some(v) = &param.default_value {
                         cfn_param.line(format!(
                             "default = str(kwargs.get('{name}', '{}')),",
-                            v.escape_debug()
+                            escape_str(v)
                         ));
                     } else {
                         cfn_param.line(format!("default = str(kwargs.get('{name}')),"));
                     };
                     if let Some(v) = &param.description {
-                        cfn_param.line(format!("description = '{v}',"));
+                        cfn_param.line(format!("description = '{}',", escape_str(v)));
                     };
                     if let Some(values) = &param.allowed_values {
                         let values: Vec<String> = values
                             .iter()
-                            .map(|v| format!("'{}'", v.escape_debug()))
+                            .map(|v| format!("'{}'", escape_str(v)))
                             .collect();
                         cfn_param.line(format!("allowed_values = [{}],", values.join(", ")));
                     }
                     if let Some(v) = &param.allowed_pattern {
-                        cfn_param.line(format!("allowed_pattern = '{}',", v.escape_debug()));
+                        cfn_param.line(format!("allowed_pattern = '{}',", escape_str(v)));
                     }
                     if let Some(v) = &param.constraint_description {
-                        cfn_param.line(format!("constraint_description = '{}',", v.escape_debug()));
+                        cfn_param.line(format!("constraint_description = '{}',", escape_str(v)));
                     }
                     for (key, value) in [
                         ("min_length", &param.min_length),
@@ -184,13 +184,13 @@ impl Synthesizer for Python {
                         None => "".to_owned(),
                         Some(value) => {
                             let value = match param.constructor_type.as_str() {
-                                "String" => format!("'{}'", value.escape_debug()),
+                                "String" => format!("'{}'", escape_str(value)),
                                 "List<Number>" => format!("[{value}]"),
                                 "CommaDelimitedList" => format!(
                                     "[{}]",
                                     value
                                         .split(',')
-                                        .map(|v| format!("'{}'", v.escape_debug()))
+                                        .map(|v| format!("'{}'", escape_str(v)))
                                         .collect::<Vec<String>>()
                                         .join(",")
                                 ),
@@ -298,7 +298,7 @@ fn emit_cfn_output(
 
     output.line(format!("key = '{}',", op.name));
     if let Some(description) = &op.description {
-        output.line(format!("description = '{}',", description.escape_debug()));
+        output.line(format!("description = '{}',", escape_str(description)));
     }
     if let Some(export) = &op.export {
         output.text("export_name = ");
@@ -410,7 +410,7 @@ fn emit_mappings(output: &CodeBuffer, ir: &CloudformationProgramIr) {
         if ir.has_deploy_time_lookup(&mapping.name) {
             output.line(format!(
                 "{var}CfnMapping = cdk.CfnMapping(self, '{name}', mapping={var})",
-                name = mapping.name.escape_debug(),
+                name = escape_str(&mapping.name),
                 var = camel_case(&mapping.name)
             ));
         }
@@ -421,7 +421,7 @@ fn emit_mapping_instruction(output: Rc<CodeBuffer>, mapping_instruction: &Mappin
     for (name, inner_mapping) in &mapping_instruction.map {
         let output = output.indent_with_options(IndentOptions {
             indent: INDENT,
-            leading: Some(format!("'{}': {{", name.escape_debug()).into()),
+            leading: Some(format!("'{}': {{", escape_str(name)).into()),
             trailing: Some("},".into()),
             trailing_newline: true,
         });
@@ -434,10 +434,10 @@ fn emit_inner_mapping(output: Rc<CodeBuffer>, inner_mapping: &IndexMap<String, M
         match value {
             MappingInnerValue::Bool(_) => output.line(format!(
                 "'{key}': {value},",
-                key = name.escape_debug(),
+                key = escape_str(name),
                 value = capitalize(&value.to_string())
             )),
-            _ => output.line(format!("'{key}': {value},", key = name.escape_debug())),
+            _ => output.line(format!("'{key}': {value},", key = escape_str(name))),
         }
     }
 }
@@ -503,8 +503,8 @@ fn synthesize_condition_recursive(val: &ConditionIr, class_type: ClassType) -> S
             let str = synthesize_condition_recursive(l1.as_ref(), class_type);
             format!(
                 "{str}.split('{sep}')",
-                str = str.escape_debug(),
-                sep = sep.escape_debug()
+                str = escape_str(&str),
+                sep = escape_str(sep)
             )
         }
         ConditionIr::Select(index, l1) => {
@@ -585,7 +585,7 @@ fn emit_custom_resource(
     let maybe_undefined = if let Some(cond) = &reference.condition {
         output.line(format!(
             "{var_name} = cdk.CfnCustomResource(self, '{}',",
-            reference.name.escape_debug()
+            escape_str(&reference.name)
         ));
 
         let props_output = output.indent(INDENT);
@@ -600,7 +600,7 @@ fn emit_custom_resource(
     } else {
         output.line(format!(
             "{var_name} = cdk.CfnCustomResource(self, '{}',",
-            reference.name.escape_debug()
+            escape_str(&reference.name)
         ));
 
         let props_output = output.indent(INDENT);
@@ -670,7 +670,7 @@ fn emit_resource(
     let maybe_undefined = if let Some(cond) = &reference.condition {
         output.line(format!(
             "{var_name} = {service}.Cfn{rtype}(self, '{}',",
-            reference.name.escape_debug(),
+            escape_str(&reference.name),
             rtype = reference.resource_type.type_name()
         ));
 
@@ -684,7 +684,7 @@ fn emit_resource(
     } else {
         output.line(format!(
             "{var_name} = {service}.Cfn{rtype}(self, '{}',",
-            reference.name.escape_debug(),
+            escape_str(&reference.name),
             rtype = reference.resource_type.type_name()
         ));
 
@@ -789,7 +789,7 @@ fn emit_resource_ir(
         ResourceIr::Bool(bool) => output.text(capitalize(&bool.to_string())),
         ResourceIr::Double(float) => output.text(format!("{float}")),
         ResourceIr::Number(int) => output.text(int.to_string()),
-        ResourceIr::String(str) => output.text(format!("'{}'", str.escape_debug())),
+        ResourceIr::String(str) => output.text(format!("'{}'", escape_str(str))),
 
         // Collection values
         ResourceIr::Array(_, array) => {
@@ -827,7 +827,7 @@ fn emit_resource_ir(
         ResourceIr::Base64(base64) => match base64.as_ref() {
             ResourceIr::String(b64) => {
                 context.import_base64();
-                output.text(format!("base64.b64decode('{}')", b64.escape_debug()))
+                output.text(format!("base64.b64decode('{}')", escape_str(b64)))
             }
             other => {
                 output.text("cdk.Fn.base64(");
@@ -862,7 +862,7 @@ fn emit_resource_ir(
         ResourceIr::Join(sep, list) => {
             let items = output.indent_with_options(IndentOptions {
                 indent: INDENT,
-                leading: Some(format!("'{sep}'.join([", sep = sep.escape_debug()).into()),
+                leading: Some(format!("'{sep}'.join([", sep = escape_str(sep)).into()),
                 trailing: Some("])".into()),
                 trailing_newline: false,
             });
@@ -902,11 +902,11 @@ fn emit_resource_ir(
         },
         ResourceIr::Split(sep, str) => match str.as_ref() {
             ResourceIr::String(str) => {
-                output.text(format!("'{str}'", str = str.escape_debug()));
-                output.text(format!(".split('{sep}')", sep = sep.escape_debug()))
+                output.text(format!("'{str}'", str = escape_str(str)));
+                output.text(format!(".split('{sep}')", sep = escape_str(sep)))
             }
             other => {
-                output.text(format!("cdk.Fn.split('{sep}', ", sep = sep.escape_debug()));
+                output.text(format!("cdk.Fn.split('{sep}', ", sep = escape_str(sep)));
                 emit_resource_ir(context, output, other, None);
                 output.text(")")
             }
@@ -934,6 +934,30 @@ fn emit_resource_ir(
     if let Some(trailer) = trailer {
         output.text(trailer.to_owned())
     }
+}
+
+/// Escapes text for the inside of a single-quoted Python string literal.
+///
+/// Rust's `escape_debug` emits `\u{XXXX}` for non-printable characters, which is
+/// not valid Python, so those are rewritten as `\xXX`, `\uXXXX` or `\UXXXXXXXX`.
+fn escape_str(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for c in text.chars() {
+        let escaped = c.escape_debug().to_string();
+        if c == '\0' {
+            // `\0` followed by a digit would be parsed as an octal escape.
+            out.push_str("\\x00");
+        } else if escaped.starts_with("\\u{") {
+            match c as u32 {
+                n if n <= 0xff => out.push_str(&format!("\\x{n:02x}")),
+                n if n <= 0xffff => out.push_str(&format!("\\u{n:04x}")),
+                n => out.push_str(&format!("\\U{n:08x}")),
+            }
+        } else {
+            out.push_str(&escaped);
+        }
+    }
+    out
 }
 
 /// Escapes text for the inside of a triple-quoted Python f-string. Every `"` is
