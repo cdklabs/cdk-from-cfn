@@ -1047,7 +1047,12 @@ const PARAMETER_CONDITION_NAME_CLASH_TEMPLATE: &str = r#"{
     "Resources": {
         "Bucket": {
             "Type": "AWS::S3::Bucket",
-            "Condition": "UseEncryption"
+            "Condition": "UseEncryption",
+            "Properties": {
+                "BucketName": {
+                    "Fn::If": ["UseEncryption", "encrypted-bucket", "plain-bucket"]
+                }
+            }
         }
     }
 }"#;
@@ -1093,6 +1098,15 @@ fn test_parameter_condition_name_clash() {
         code.contains("useEncryptionCondition ? Optional.of("),
         "conditional resource should test useEncryptionCondition:\n{code}"
     );
+    // Fn::If must use the same condition identifier, not the parameter.
+    assert!(
+        code.contains("useEncryptionCondition ? \"encrypted-bucket\""),
+        "Fn::If should test useEncryptionCondition:\n{code}"
+    );
+    assert!(
+        !code.contains("useEncryption ? \"encrypted-bucket\""),
+        "Fn::If must not test the colliding parameter name:\n{code}"
+    );
     // And there must be only one `Boolean useEncryption` binding — the parameter.
     let declarations: Vec<_> = code
         .lines()
@@ -1103,4 +1117,57 @@ fn test_parameter_condition_name_clash() {
         1,
         "useEncryption should be declared only as the constructor parameter:\n{code}"
     );
+}
+
+const PARAMETER_CONSTRAINTS_TEMPLATE: &str = r#"{
+    "Parameters": {
+        "KeyName": {
+            "Type": "AWS::EC2::KeyPair::KeyName",
+            "Default": "my-key",
+            "AllowedValues": ["it's", "other"],
+            "AllowedPattern": "^[\\w'\"-]+$",
+            "ConstraintDescription": "don't use \"quotes\"",
+            "MinLength": "1",
+            "MaxLength": "255"
+        },
+        "Port": {
+            "Type": "Number",
+            "NoEcho": "true",
+            "Default": "5432",
+            "MinValue": "01024",
+            "MaxValue": "4294967294"
+        }
+    },
+    "Resources": {
+        "Instance": {
+            "Type": "AWS::EC2::Instance",
+            "Properties": {
+                "KeyName": { "Ref": "KeyName" }
+            }
+        }
+    }
+}"#;
+
+#[test]
+fn test_cfn_parameter_keeps_constraints() {
+    let cfn: CloudformationParseTree =
+        serde_json::from_str(PARAMETER_CONSTRAINTS_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("java", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    for expected in [
+        ".allowedValues(Arrays.asList(\"it's\", \"other\"))",
+        ".allowedPattern(\"^[\\\\w'\\\"-]+$\")",
+        ".constraintDescription(\"don't use \\\"quotes\\\"\")",
+        ".minLength(1)",
+        ".maxLength(255)",
+        ".minValue(1024)",
+        ".maxValue(4294967294D)",
+    ] {
+        assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+    }
 }
