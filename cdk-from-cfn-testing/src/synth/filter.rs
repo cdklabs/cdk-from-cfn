@@ -177,10 +177,6 @@ impl SkipSynthList {
     const I626_GO_COMPILATION: Issue =
         Issue::new(626, "Go is an approximation at best. It does not compile");
     const I1022_CSHARP_MISSING_OUTPUTS: Issue = Issue::new(1022, "missing outputs section");
-    const I1023_CSHARP_MISSING_CFN_OPTIONS: Issue = Issue::new(
-        1023,
-        "missing cfn options: metadata, dependencies, update policy, and deletion policy",
-    );
     const I1026_JAVA_MAPPING_CASING: Issue =
         Issue::new(1026, "mapping key casing - camelCase instead of PascalCase");
     const I1027_CSHARP_LAMBDA_SPACING: Issue =
@@ -212,19 +208,11 @@ impl SkipSynthList {
             ],
             TestName::Cloudwatch => vec![skip!(Language::GOLANG, Self::I626_GO_COMPILATION)],
             TestName::Config => vec![
-                skip!(
-                    Language::CSHARP,
-                    Self::I1022_CSHARP_MISSING_OUTPUTS,
-                    Self::I1023_CSHARP_MISSING_CFN_OPTIONS
-                ),
+                skip!(Language::CSHARP, Self::I1022_CSHARP_MISSING_OUTPUTS),
                 skip!(Language::GOLANG, Self::I626_GO_COMPILATION),
             ],
             TestName::DocumentDb => vec![
-                skip!(
-                    Language::CSHARP,
-                    Self::I1022_CSHARP_MISSING_OUTPUTS,
-                    Self::I1023_CSHARP_MISSING_CFN_OPTIONS
-                ),
+                skip!(Language::CSHARP, Self::I1022_CSHARP_MISSING_OUTPUTS),
                 skip!(Language::GOLANG, Self::I626_GO_COMPILATION),
             ],
             TestName::Ec2 => vec![skip!(Language::GOLANG, Self::I626_GO_COMPILATION)],
@@ -255,7 +243,7 @@ impl SkipSynthList {
                 vec![skip!(Language::CSHARP, Self::I1027_CSHARP_LAMBDA_SPACING)]
             }
             TestName::Simple => vec![
-                skip!(Language::CSHARP, Self::I1023_CSHARP_MISSING_CFN_OPTIONS),
+                skip!(Language::CSHARP, Self::I1022_CSHARP_MISSING_OUTPUTS),
                 skip!(Language::JAVA, Self::I1026_JAVA_MAPPING_CASING),
                 skip!(Language::GOLANG, Self::I626_GO_COMPILATION),
             ],
