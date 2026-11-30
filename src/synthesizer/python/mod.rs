@@ -483,7 +483,7 @@ fn synthesize_condition_recursive(val: &ConditionIr, class_type: ClassType) -> S
             format!("({inner})")
         }
         ConditionIr::Str(x) => {
-            format!("'{x}'")
+            format!("'{}'", escape_str(x))
         }
         ConditionIr::Condition(x) => snake_case(x),
         ConditionIr::Ref(x) => match x.origin {
@@ -501,11 +501,8 @@ fn synthesize_condition_recursive(val: &ConditionIr, class_type: ClassType) -> S
         }
         ConditionIr::Split(sep, l1) => {
             let str = synthesize_condition_recursive(l1.as_ref(), class_type);
-            format!(
-                "{str}.split('{sep}')",
-                str = escape_str(&str),
-                sep = escape_str(sep)
-            )
+            // `str` is already generated Python, so only the separator is escaped.
+            format!("{str}.split('{sep}')", sep = escape_str(sep))
         }
         ConditionIr::Select(index, l1) => {
             let str = synthesize_condition_recursive(l1.as_ref(), class_type);

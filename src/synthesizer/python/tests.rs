@@ -961,3 +961,39 @@ fn test_parameter_description_is_escaped() {
         "got:\n{code}"
     );
 }
+
+const CONDITION_STRINGS_TEMPLATE: &str = r#"{
+    "Parameters": {
+        "Names": { "Type": "String" }
+    },
+    "Conditions": {
+        "IsQuoted": {
+            "Fn::Equals": [
+                { "Fn::Select": ["0", { "Fn::Split": [",", { "Ref": "Names" }] }] },
+                "it's"
+            ]
+        }
+    },
+    "Resources": {
+        "Queue": {
+            "Type": "AWS::SQS::Queue",
+            "Condition": "IsQuoted"
+        }
+    }
+}"#;
+
+#[test]
+fn test_condition_strings_are_escaped_but_generated_code_is_not() {
+    let cfn: CloudformationParseTree = serde_json::from_str(CONDITION_STRINGS_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("python", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    // The split operand is already Python (`props['names']`), so its quotes must stay as they are.
+    assert!(code.contains("props['names'].split(',')"), "got:\n{code}");
+    // A literal in a condition is escaped like any other string literal.
+    assert!(code.contains(r"== 'it\'s'"), "got:\n{code}");
+}
