@@ -138,6 +138,95 @@ fn test_resource_ir_sub_escapes_double_quotes() {
     );
 }
 
+const QUOTED_VALUES_TEMPLATE: &str = r#"{
+    "Parameters": {
+        "KeyName": {
+            "Type": "AWS::EC2::KeyPair::KeyName",
+            "Default": "the \"default\" key"
+        },
+        "DataPath": { "Type": "String", "Default": "C:\\data" },
+        "Stage": { "Type": "String" }
+    },
+    "Mappings": {
+        "Names": {
+            "Prod\"1": { "Label": "it's\u00a0\"prod\"", "Tags": ["a\"b", "c\\d"] }
+        }
+    },
+    "Conditions": {
+        "IsProd": { "Fn::Equals": [{ "Ref": "Stage" }, "prod"] },
+        "IsFirst": {
+            "Fn::Equals": [{ "Fn::Select": [0, { "Fn::Split": ["\"", "x\"y"] }] }, { "Ref": "Stage" }]
+        }
+    },
+    "Resources": {
+        "Bucket": {
+            "Type": "AWS::S3::Bucket",
+            "Condition": "IsProd",
+            "Metadata": { "we\"ird": "1" }
+        },
+        "Queue": {
+            "Type": "AWS::SQS::Queue",
+            "Properties": {
+                "QueueName": { "Fn::Join": ["\u00a0", ["a", "b"]] },
+                "RedrivePolicy": { "max\"Receive": 3 },
+                "Tags": [{ "Key": "Name", "Value": { "Fn::Select": [1, { "Fn::Split": ["-", "my-queue"] }] } }]
+            }
+        },
+        "Custom": {
+            "Type": "Custom::Thing",
+            "Metadata": { "me\"ta": "1" },
+            "Properties": {
+                "ServiceToken": "arn:aws:lambda:us-east-1:123456789012:function:f",
+                "we\"ird": "1",
+                "Parts": { "Fn::Split": ["\\", { "Ref": "Stage" }] }
+            }
+        },
+        "ProdCustom": {
+            "Type": "Custom::Thing",
+            "Condition": "IsProd",
+            "Properties": { "ServiceToken": "arn:aws:lambda:us-east-1:123456789012:function:f" }
+        }
+    },
+    "Outputs": {
+        "Attr": {
+            "Value": { "Fn::GetAtt": ["Custom", "it\"s"] },
+            "Description": "The \"Custom\" thing\nin C:\\x"
+        },
+        "ProdAttr": { "Value": { "Fn::GetAtt": ["ProdCustom", "it\"s"] } }
+    }
+}"#;
+
+#[test]
+fn test_quotes_in_template_strings_are_escaped() {
+    let cfn: CloudformationParseTree = serde_json::from_str(QUOTED_VALUES_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("java", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    for expected in [
+        r#".defaultValue("the \"default\" key")"#,
+        r#": "C:\\data";"#,
+        "names.setValue(\"Prod\\\"1\", \"Label\", \"it's\u{a0}\\\"prod\\\"\");",
+        r#"names.setValue("Prod\"1", "Tags", Arrays.asList("a\"b", "c\\d"));"#,
+        r#"Fn.select(0, Arrays.asList("x\"y".split("\"")))"#,
+        r#"_bucket.addMetadata("we\"ird", "1")"#,
+        "String.join(\"\u{a0}\",",
+        r#"Map.of("max\"Receive", 3)"#,
+        r#"Fn.select(1, Fn.split("-", "my-queue"))"#,
+        r#"custom.addPropertyOverride("we\"ird", "1");"#,
+        r#"custom.addPropertyOverride("Parts", Fn.split("\\", stage));"#,
+        r#"custom.addMetadata("me\"ta", "1");"#,
+        r#"custom.getAtt("it\"s")"#,
+        r#"prodCustom.get().getAtt("it\"s")"#,
+        r#".description("The \"Custom\" thing\nin C:\\x")"#,
+    ] {
+        assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+    }
+}
+
 #[test]
 fn test_tag_value_resource_ir_bool() {
     let output = CodeBuffer::default();

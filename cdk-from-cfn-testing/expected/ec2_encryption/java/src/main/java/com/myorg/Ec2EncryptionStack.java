@@ -72,7 +72,7 @@ class Ec2EncryptionStack extends Stack {
                 .tags(Arrays.asList(
                         CfnTag.builder()
                                 .key("Name")
-                                .value(Fn.select(1, My-EC2-Instance.split("-")))
+                                .value(Fn.select(1, Fn.split("-", "My-EC2-Instance")))
                                 .build()))
                 .securityGroups(Arrays.asList(
                         usePrivateSecurityGroup ? privateSecurityGroup.getRef()
