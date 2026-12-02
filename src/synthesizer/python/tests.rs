@@ -1021,5 +1021,8 @@ fn test_mapping_values_are_escaped() {
 
     assert!(code.contains(r"'v': 'it\'s',"), "got:\n{code}");
     assert!(code.contains(r"'path': 'c:\temp',"), "got:\n{code}");
-    assert!(code.contains(r"'list': ['a\'b','c:\temp'],"), "got:\n{code}");
+    assert!(
+        code.contains(r"'list': ['a\'b','c:\temp'],"),
+        "got:\n{code}"
+    );
 }
