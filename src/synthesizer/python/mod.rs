@@ -437,6 +437,22 @@ fn emit_inner_mapping(output: Rc<CodeBuffer>, inner_mapping: &IndexMap<String, M
                 key = escape_str(name),
                 value = capitalize(&value.to_string())
             )),
+            MappingInnerValue::String(s) => output.line(format!(
+                "'{key}': '{value}',",
+                key = escape_str(name),
+                value = escape_str(s)
+            )),
+            MappingInnerValue::List(items) => {
+                let items: Vec<String> = items
+                    .iter()
+                    .map(|item| format!("'{}'", escape_str(item)))
+                    .collect();
+                output.line(format!(
+                    "'{key}': [{items}],",
+                    key = escape_str(name),
+                    items = items.join(",")
+                ))
+            }
             _ => output.line(format!("'{key}': {value},", key = escape_str(name))),
         }
     }

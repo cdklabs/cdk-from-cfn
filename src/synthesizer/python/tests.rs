@@ -997,3 +997,29 @@ fn test_condition_strings_are_escaped_but_generated_code_is_not() {
     // A literal in a condition is escaped like any other string literal.
     assert!(code.contains(r"== 'it\'s'"), "got:\n{code}");
 }
+
+const MAPPING_STRINGS_TEMPLATE: &str = r#"{
+    "Mappings": {
+        "Quoted": {
+            "k": { "v": "it's", "path": "c:\temp", "list": ["a'b", "c:\temp"] }
+        }
+    },
+    "Resources": {
+        "Queue": { "Type": "AWS::SQS::Queue" }
+    }
+}"#;
+
+#[test]
+fn test_mapping_values_are_escaped() {
+    let cfn: CloudformationParseTree = serde_json::from_str(MAPPING_STRINGS_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("python", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    assert!(code.contains(r"'v': 'it\'s',"), "got:\n{code}");
+    assert!(code.contains(r"'path': 'c:\temp',"), "got:\n{code}");
+    assert!(code.contains(r"'list': ['a\'b','c:\temp'],"), "got:\n{code}");
+}
