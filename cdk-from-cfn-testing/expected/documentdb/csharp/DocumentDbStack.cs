@@ -86,12 +86,14 @@ namespace DocumentDbStack
                 MasterUserPassword = props.MasterPassword,
                 EngineVersion = "4.0.0",
             });
+            dbCluster.CfnOptions.DeletionPolicy = CfnDeletionPolicy.DELETE;
             var dbInstance = new CfnDBInstance(this, "DBInstance", new CfnDBInstanceProps
             {
                 DbClusterIdentifier = dbCluster.Ref,
                 DbInstanceIdentifier = props.DbInstanceName,
                 DbInstanceClass = props.DbInstanceClass,
             });
+            dbInstance.AddDependency(dbCluster);
 
             // Outputs
             ClusterId = dbCluster.Ref;

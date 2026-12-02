@@ -385,10 +385,10 @@ impl Synthesizer for CSharp<'_> {
                 emit_custom_resource(&ctor, resource, self.schema, class_type)?;
             } else {
                 let class = resource.resource_type.type_name();
+                let var_name = camel_case(&resource.name);
                 let resource_constructor = ctor.indent_with_options(IndentOptions {
                     indent: INDENT,
-                    leading: Some(format!("var {var_name} = new Cfn{class}(this, \"{construct_id}\", new Cfn{class}Props\n{{", 
-                        var_name = camel_case(&resource.name),
+                    leading: Some(format!("var {var_name} = new Cfn{class}(this, \"{construct_id}\", new Cfn{class}Props\n{{",
                         construct_id = resource.name,
                     ).into()),
                     trailing: Some("});".into()),
@@ -400,6 +400,7 @@ impl Synthesizer for CSharp<'_> {
                     resource_constructor.text(",");
                     resource_constructor.newline();
                 }
+                emit_cfn_options(&ctor, &var_name, resource, self.schema, class_type)?;
             }
         }
 
@@ -471,28 +472,39 @@ fn emit_custom_resource(
         }
     }
 
-    // Handle DeletionPolicy
+    emit_cfn_options(output, &var_name, resource, schema, class_type)?;
+
+    Ok(())
+}
+
+/// Deletion policy, metadata, update policy and DependsOn for a C# L1 resource.
+/// Shared by regular resources and custom resources; previously only the
+/// custom-resource path emitted these `CfnOptions` assignments.
+fn emit_cfn_options(
+    output: &CodeBuffer,
+    var_name: &str,
+    resource: &ResourceInstruction,
+    schema: &Schema,
+    class_type: ClassType,
+) -> Result<(), Error> {
     if let Some(deletion_policy) = &resource.deletion_policy {
         output.line(format!(
             "{var_name}.CfnOptions.DeletionPolicy = CfnDeletionPolicy.{deletion_policy};"
         ));
     }
 
-    // Handle Metadata
     if let Some(metadata) = &resource.metadata {
         output.text(format!("{var_name}.CfnOptions.Metadata = "));
         metadata.emit_csharp(output, schema, class_type)?;
         output.line(";");
     }
 
-    // Handle UpdatePolicy
     if let Some(update_policy) = &resource.update_policy {
-        output.text(format!("{var_name}.CfnOptions.UpdatePolicy = "));
+        output.text(format!("{var_name}.AddOverride(\"UpdatePolicy\", "));
         update_policy.emit_csharp(output, schema, class_type)?;
-        output.line(";");
+        output.line(");");
     }
 
-    // Handle DependsOn
     for dependency in &resource.dependencies {
         output.line(format!(
             "{var_name}.AddDependency({});",
