@@ -117,6 +117,7 @@ namespace GroundStationStack
             {
                 BucketName = props.GroundStationS3DataDeliveryBucketName,
             });
+            groundStationS3DataDeliveryBucket.CfnOptions.DeletionPolicy = CfnDeletionPolicy.RETAIN;
             var groundStationS3DataDeliveryRole = new CfnRole(this, "GroundStationS3DataDeliveryRole", new CfnRoleProps
             {
                 AssumeRolePolicyDocument = new Dictionary<string, object>
@@ -269,6 +270,7 @@ namespace GroundStationStack
                     instanceRole.Ref,
                 },
             });
+            generalInstanceProfile.AddDependency(instanceRole);
             var groundStationS3DataDeliveryIamPolicy = new CfnPolicy(this, "GroundStationS3DataDeliveryIamPolicy", new CfnPolicyProps
             {
                 PolicyDocument = new Dictionary<string, object>
@@ -520,6 +522,8 @@ namespace GroundStationStack
                 },
                 UserData = Fn.Base64($"#!/bin/bash\n\nexec > >(tee /var/log/user-data.log|logger -t user-data -s 2>/dev/console) 2>&1\necho `date +'%F %R:%S'` \"INFO: Logging Setup\" >&2\n\necho \"Setting instance hostname\"\nexport INSTANCE=$(curl -s http://169.254.169.254/latest/meta-data/instance-id)\nexport HOSTNAME=$(aws ec2 describe-tags --filters \"Name=resource-id,Values=$INSTANCE\" \"Name=key,Values=Name\" --region={Region} --output=text |cut -f5)\necho $HOSTNAME > /etc/hostname\nhostname $HOSTNAME\n\necho \"Installing RT-STPS pre-reqs\"\nyum update -y && yum install -y wget java python3\n\nGROUND_STATION_DIR=\"/opt/aws/groundstation\"\nGROUND_STATION_BIN_DIR=\"$GROUND_STATION_DIR/bin\"\nPROCESS_SCRIPT=\"$GROUND_STATION_BIN_DIR/rt-stps-process.sh\"\n\necho \"Creating $GROUND_STATION_BIN_DIR\"\nmkdir -p \"$GROUND_STATION_BIN_DIR\"\n\necho \"Getting Assets from S3\"\naws s3 cp --region {Region} \"s3://{props.SoftwareS3Bucket}/software/RT-STPS/rt-stps-process.sh\" \"$PROCESS_SCRIPT\"\nchmod +x \"$PROCESS_SCRIPT\"\nchown ec2-user:ec2-user \"$PROCESS_SCRIPT\"\n\necho \"Adding call to $PROCESS_SCRIPT into /etc/rc.local\"\necho \"TIMESTR=\\$(date '+%Y%m%d-%H%M')\" >> /etc/rc.local\necho \"$PROCESS_SCRIPT {props.SatelliteName} {props.SoftwareS3Bucket} {props.GroundStationS3DataDeliveryBucketName} 2>&1 | tee $GROUND_STATION_BIN_DIR/data-capture_\\$TIMESTR.log\" >> /etc/rc.local\nchmod +x /etc/rc.d/rc.local\n\necho \"Creating /opt/aws/groundstation/bin/getSNSTopic.sh\"\necho \"export SNS_TOPIC={snsTopic.Ref}\" > /opt/aws/groundstation/bin/getSNSTopic.sh\nchmod +x /opt/aws/groundstation/bin/getSNSTopic.sh\n\necho \"Sending completion SNS notification\"\nexport MESSAGE=\"GroundStation setup is complete for Satellite: {props.SatelliteName}.  The RT-STPS processor EC2 instance is all setup and ready to go! It will be automatically started after data from a satellite pass has been deposited in your S3 bucket.  Data will be processed using RT-STPS, then copied to the following S3 Bucket: {props.GroundStationS3DataDeliveryBucketName}.  A summary of the contact will be emailed to {props.NotificationEmail}. The EC2 instance will now be stopped.\"\naws sns publish --topic-arn {snsTopic.Ref} --message \"$MESSAGE\" --region {Region}\n\necho \"Shutting down the EC2 instance\"\nshutdown -h now\n\nexit 0\n" as string),
             });
+            receiverInstance.AddDependency(instanceSecurityGroup);
+            receiverInstance.AddDependency(generalInstanceProfile);
             var s3RecordingConfig = new CfnConfig(this, "S3RecordingConfig", new CfnConfigProps
             {
                 Name = "JPSS1 Recording Config",
@@ -537,6 +541,8 @@ namespace GroundStationStack
                     },
                 },
             });
+            s3RecordingConfig.AddDependency(groundStationS3DataDeliveryBucket);
+            s3RecordingConfig.AddDependency(groundStationS3DataDeliveryIamPolicy);
             var groundStationS3ddLambdaRolePolicy = new CfnManagedPolicy(this, "GroundStationS3ddLambdaRolePolicy", new CfnManagedPolicyProps
             {
                 PolicyDocument = new Dictionary<string, object>

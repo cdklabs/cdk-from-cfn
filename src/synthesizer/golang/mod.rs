@@ -37,9 +37,14 @@ impl ClassType {
 
     fn add_transform_call_golang(&self, transform: &str) -> String {
         match self {
-            ClassType::Stack => format!("stack.AddTransform(jsii.String(\"{transform}\"))"),
+            ClassType::Stack => {
+                format!("stack.AddTransform(jsii.String({}))", go_string(transform))
+            }
             ClassType::Construct => {
-                format!("cdk.Stack_Of(construct).AddTransform(jsii.String(\"{transform}\"))")
+                format!(
+                    "cdk.Stack_Of(construct).AddTransform(jsii.String({}))",
+                    go_string(transform)
+                )
             }
         }
     }
@@ -185,13 +190,14 @@ impl Synthesizer for Golang<'_> {
                 let inner_map = map.indent_with_options(IndentOptions {
                     indent: INDENT,
                     leading: Some(
-                        format!("jsii.String({key:?}): map[*string]{leaf_type}{{").into(),
+                        format!("jsii.String({}): map[*string]{leaf_type}{{", go_string(key))
+                            .into(),
                     ),
                     trailing: Some("},".into()),
                     trailing_newline: true,
                 });
                 for (key, value) in inner {
-                    inner_map.text(format!("jsii.String({key:?}): "));
+                    inner_map.text(format!("jsii.String({}): ", go_string(key)));
                     match value {
                         MappingInnerValue::Bool(bool) => {
                             inner_map.text(format!("jsii.Bool({bool})"))
@@ -203,7 +209,7 @@ impl Synthesizer for Golang<'_> {
                             inner_map.text(format!("jsii.Number({num})"))
                         }
                         MappingInnerValue::String(str) => {
-                            inner_map.text(format!("jsii.String({str:?})"))
+                            inner_map.text(format!("jsii.String({})", go_string(str)))
                         }
                         MappingInnerValue::List(items) => {
                             let list = inner_map.indent_with_options(IndentOptions {
@@ -213,7 +219,7 @@ impl Synthesizer for Golang<'_> {
                                 trailing_newline: false,
                             });
                             for item in items {
-                                list.line(format!("jsii.String({item:?}),"));
+                                list.line(format!("jsii.String({}),", go_string(item)));
                             }
                         }
                     }
@@ -253,8 +259,8 @@ impl Synthesizer for Golang<'_> {
             };
             let var = golang_identifier(&mapping.name, IdentifierKind::Unexported);
             ctor.line(format!(
-                "{var}CfnMapping := cdk.NewCfnMapping({scope_var}, jsii.String({:?}), nil)",
-                mapping.name
+                "{var}CfnMapping := cdk.NewCfnMapping({scope_var}, jsii.String({}), nil)",
+                go_string(&mapping.name)
             ));
             let outer = ctor.indent_with_options(IndentOptions {
                 indent: INDENT,
@@ -331,7 +337,7 @@ impl Synthesizer for Golang<'_> {
                         ClassType::Construct => "construct",
                     };
                     params.line(format!("{scope_var},"));
-                    params.line(format!("jsii.String({:?}),", resource.name));
+                    params.line(format!("jsii.String({}),", go_string(&resource.name)));
                     let props = params.indent_with_options(IndentOptions {
                         indent: INDENT,
                         leading: Some(format!("&{ns}.Cfn{class}Props{{").into()),
@@ -369,9 +375,12 @@ impl Synthesizer for Golang<'_> {
                     trailing: Some("})".into()),
                     trailing_newline: true,
                 });
-                props.line(format!("Key: jsii.String({name:?}),", name = output.name));
+                props.line(format!("Key: jsii.String({}),", go_string(&output.name)));
                 if let Some(description) = &output.description {
-                    props.line(format!("Description: jsii.String({description:?}),"));
+                    props.line(format!(
+                        "Description: jsii.String({}),",
+                        go_string(description)
+                    ));
                 }
                 props.text("ExportName: ");
                 export.emit_golang(context, &props, Some(","))?;
@@ -429,11 +438,11 @@ impl Synthesizer for Golang<'_> {
             }
         }
         for param in &ir.constructor.inputs {
-            if param.default_value.is_some() {
+            if let Some(default_value) = &param.default_value {
                 main_block.indent(INDENT).line(format!(
-                    "{}: \"{}\",",
+                    "{}: {},",
                     golang_identifier(&param.name, IdentifierKind::Exported),
-                    param.default_value.clone().unwrap()
+                    go_string(default_value)
                 ));
             }
         }
@@ -514,8 +523,8 @@ fn emit_custom_resource(
         indent: INDENT,
         leading: Some(
             format!(
-                "{var_name} := cdk.NewCfnCustomResource({scope_var}, jsii.String({:?}), &cdk.CfnCustomResourceProps{{",
-                resource.name
+                "{var_name} := cdk.NewCfnCustomResource({scope_var}, jsii.String({}), &cdk.CfnCustomResourceProps{{",
+                go_string(&resource.name)
             )
             .into(),
         ),
@@ -534,7 +543,8 @@ fn emit_custom_resource(
     if resource_type_name != CFN_CUSTOM_RESOURCE {
         let custom_type = format!("Custom::{resource_type_name}");
         output.line(format!(
-            "{var_name}.AddOverride(jsii.String(\"Type\"), jsii.String({custom_type:?}))"
+            "{var_name}.AddOverride(jsii.String(\"Type\"), jsii.String({}))",
+            go_string(&custom_type)
         ));
     }
 
@@ -542,7 +552,8 @@ fn emit_custom_resource(
     for (name, value) in &resource.properties {
         if name != "ServiceToken" {
             output.text(format!(
-                "{var_name}.AddPropertyOverride(jsii.String({name:?}), "
+                "{var_name}.AddPropertyOverride(jsii.String({}), ",
+                go_string(name)
             ));
             value.emit_golang(context, output, None)?;
             output.line(")");
@@ -837,7 +848,7 @@ impl GolangEmitter for ConditionIr {
     ) -> Result<(), Error> {
         match self {
             Self::Ref(reference) => reference.emit_golang(context, output, None)?,
-            Self::Str(str) => output.text(format!("jsii.String({str:?})")),
+            Self::Str(str) => output.text(format!("jsii.String({})", go_string(str))),
             Self::Condition(x) => output.text(golang_identifier(x, IdentifierKind::Unexported)),
 
             Self::And(list) => {
@@ -877,7 +888,7 @@ impl GolangEmitter for ConditionIr {
                 output.text("]");
             }
             ConditionIr::Split(sep, str) => {
-                output.text(format!("cdk.Fn_Split(jsii.String({sep:?}), "));
+                output.text(format!("cdk.Fn_Split(jsii.String({}), ", go_string(sep)));
                 str.emit_golang(context, output, None)?;
                 output.text(")");
             }
@@ -909,7 +920,7 @@ impl GolangEmitter for ResourceIr {
             Self::Bool(bool) => output.text(format!("jsii.Bool({bool})")),
             Self::Double(double) => output.text(format!("jsii.Number({double})")),
             Self::Number(number) => output.text(format!("jsii.Number({number})")),
-            Self::String(text) => output.text(format!("jsii.String({text:?})")),
+            Self::String(text) => output.text(format!("jsii.String({})", go_string(text))),
 
             // Composites
             Self::Array(structure, array) => {
@@ -1002,7 +1013,7 @@ impl GolangEmitter for ResourceIr {
                             name = golang_identifier(name, IdentifierKind::Exported)
                         ));
                     } else if structure_is_map {
-                        props.text(format!("\"{name}\": "));
+                        props.text(format!("{}: ", go_string(name)));
                     } else {
                         props.text(format!(
                             "{name}: ",
@@ -1030,7 +1041,7 @@ impl GolangEmitter for ResourceIr {
                         output.text(format!("jsii.String(\"{mask}\")"));
                     }
                     ResourceIr::String(mask) => {
-                        output.text(format!("jsii.String({mask:?})"));
+                        output.text(format!("jsii.String({})", go_string(mask)));
                     }
                     mask => {
                         context.import_fmt();
@@ -1071,7 +1082,9 @@ impl GolangEmitter for ResourceIr {
             Self::Join(sep, list) => {
                 let items = output.indent_with_options(IndentOptions {
                     indent: INDENT,
-                    leading: Some(format!("cdk.Fn_Join(jsii.String({sep:?}), &[]*string{{").into()),
+                    leading: Some(
+                        format!("cdk.Fn_Join(jsii.String({}), &[]*string{{", go_string(sep)).into(),
+                    ),
                     trailing: Some("})".into()),
                     trailing_newline: false,
                 });
@@ -1110,7 +1123,7 @@ impl GolangEmitter for ResourceIr {
                 }
             },
             Self::Split(sep, str) => {
-                output.text(format!("cdk.Fn_Split(jsii.String({sep:?}), "));
+                output.text(format!("cdk.Fn_Split(jsii.String({}), ", go_string(sep)));
                 str.emit_golang(context, output, None)?;
                 output.text(")");
             }
@@ -1121,12 +1134,13 @@ impl GolangEmitter for ResourceIr {
                         ResourceIr::Bool(val) => val.to_string(),
                         ResourceIr::Double(val) => val.to_string(),
                         ResourceIr::Number(val) => val.to_string(),
-                        ResourceIr::String(val) => val.clone(),
+                        // A literal % would be read as a verb by Sprintf
+                        ResourceIr::String(val) => val.replace('%', "%%"),
                         _ => "%v".into(),
                     })
                     .collect::<String>();
                 context.import_fmt();
-                output.text(format!("jsii.String(fmt.Sprintf({pattern:?}"));
+                output.text(format!("jsii.String(fmt.Sprintf({}", go_string(&pattern)));
                 for part in parts {
                     match part {
                         ResourceIr::Bool(_)
@@ -1202,7 +1216,8 @@ impl GolangEmitter for Reference {
             } => {
                 if *is_custom_resource {
                     output.text(format!(
-                        "{name}.GetAtt(jsii.String(\"{attribute}\")).ToString()",
+                        "{name}.GetAtt(jsii.String({attribute})).ToString()",
+                        attribute = go_string(attribute),
                         name = golang_identifier(&self.name, IdentifierKind::Unexported),
                     ))
                 } else {
@@ -1265,6 +1280,32 @@ fn golang_identifier(text: &str, kind: IdentifierKind) -> String {
         IdentifierKind::ModuleName => snake_case(&text_string),
         IdentifierKind::Unexported => camel_case(&text_string),
     }
+}
+
+/// Writes `text` as a Go `"..."` string literal.
+///
+/// Unlike `{:?}`, this only produces escape sequences that Go understands
+/// (`{:?}` writes `\u{..}` for some characters, which Go rejects).
+fn go_string(text: &str) -> String {
+    let mut literal = String::with_capacity(text.len() + 2);
+    literal.push('"');
+    for c in text.chars() {
+        match c {
+            '\\' => literal.push_str("\\\\"),
+            '"' => literal.push_str("\\\""),
+            '\n' => literal.push_str("\\n"),
+            '\r' => literal.push_str("\\r"),
+            '\t' => literal.push_str("\\t"),
+            // Go rejects a BOM after the start of the file, and NUL and other
+            // control characters are invisible in the source
+            c if c.is_control() || c == '\u{feff}' => {
+                literal.push_str(&format!("\\u{:04x}", c as u32))
+            }
+            c => literal.push(c),
+        }
+    }
+    literal.push('"');
+    literal
 }
 
 #[cfg(test)]

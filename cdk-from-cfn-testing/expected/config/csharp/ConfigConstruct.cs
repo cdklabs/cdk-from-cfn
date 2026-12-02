@@ -310,6 +310,8 @@ namespace ConfigConstruct
                     SourceIdentifier = volumeAutoEnableIoComplianceCheck.AttrArn,
                 },
             });
+            configRuleForVolumeAutoEnableIo.AddDependency(configPermissionToCallLambda);
+            configRuleForVolumeAutoEnableIo.AddDependency(configRecorder);
             var configRuleForVolumeTags = new CfnConfigRule(this, "ConfigRuleForVolumeTags", new CfnConfigRuleProps
             {
                 InputParameters = new Dictionary<string, object>
@@ -329,6 +331,7 @@ namespace ConfigConstruct
                     SourceIdentifier = "REQUIRED_TAGS",
                 },
             });
+            configRuleForVolumeTags.AddDependency(configRecorder);
 
             // Outputs
             ConfigRuleForVolumeTagsArn = configRuleForVolumeTags.AttrArn;

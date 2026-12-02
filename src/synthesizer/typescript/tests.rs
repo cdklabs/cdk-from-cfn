@@ -781,6 +781,42 @@ fn test_quotes_in_template_strings_are_escaped() {
     }
 }
 
+const COMMENT_END_TEMPLATE: &str = r#"{
+    "Description": "Runs the */5 job",
+    "Parameters": {
+        "Schedule": {
+            "Type": "String",
+            "Default": "*/5 * * * *",
+            "Description": "Cron expression, e.g. */5 * * * *"
+        }
+    },
+    "Resources": { "Queue": { "Type": "AWS::SQS::Queue" } },
+    "Outputs": {
+        "QueueArn": { "Value": { "Fn::GetAtt": ["Queue", "Arn"] }, "Description": "ARN */ of the queue" }
+    }
+}"#;
+
+#[test]
+fn test_comment_end_in_descriptions_is_escaped() {
+    let cfn: CloudformationParseTree = serde_json::from_str(COMMENT_END_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("typescript", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    for expected in [
+        r#"   * Cron expression, e.g. *\/5 * * * *"#,
+        r#"   * @default '*\/5 * * * *'"#,
+        r#" * Runs the *\/5 job"#,
+        r#"   * ARN *\/ of the queue"#,
+        r#"schedule: props.schedule ?? '*/5 * * * *',"#,
+    ] {
+        assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+    }
+}
+
 const PARAMETER_CONSTRAINTS_TEMPLATE: &str = r#"{
     "Parameters": {
         "KeyName": {

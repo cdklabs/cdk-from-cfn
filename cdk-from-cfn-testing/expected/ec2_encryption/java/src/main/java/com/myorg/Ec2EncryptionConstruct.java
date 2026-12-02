@@ -51,8 +51,8 @@ class Ec2EncryptionConstruct extends Construct {
         Boolean hasDatabase = databaseType.equals("mysql");
         Boolean isProduction = environment.equals("prod");
         Boolean usePrivateSecurityGroup = (subnetType.equals("Private1") || subnetType.equals("Private2"));
-        Boolean keyPairProd = !IsProduction;
-        Boolean useEncryption = (IsProduction && HasDatabase);
+        Boolean keyPairProd = !isProduction;
+        Boolean useEncryptionCondition = (isProduction && hasDatabase);
 
         CfnSecurityGroup privateSecurityGroup = CfnSecurityGroup.Builder.create(this, "PrivateSecurityGroup")
                 .groupDescription("Private security group")
@@ -68,7 +68,7 @@ class Ec2EncryptionConstruct extends Construct {
                 .tags(Arrays.asList(
                         CfnTag.builder()
                                 .key("Name")
-                                .value(Fn.select(1, My-EC2-Instance.split("-")))
+                                .value(Fn.select(1, Fn.split("-", "My-EC2-Instance")))
                                 .build()))
                 .securityGroups(Arrays.asList(
                         usePrivateSecurityGroup ? privateSecurityGroup.getRef()

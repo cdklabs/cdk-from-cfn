@@ -138,6 +138,95 @@ fn test_resource_ir_sub_escapes_double_quotes() {
     );
 }
 
+const QUOTED_VALUES_TEMPLATE: &str = r#"{
+    "Parameters": {
+        "KeyName": {
+            "Type": "AWS::EC2::KeyPair::KeyName",
+            "Default": "the \"default\" key"
+        },
+        "DataPath": { "Type": "String", "Default": "C:\\data" },
+        "Stage": { "Type": "String" }
+    },
+    "Mappings": {
+        "Names": {
+            "Prod\"1": { "Label": "it's\u00a0\"prod\"", "Tags": ["a\"b", "c\\d"] }
+        }
+    },
+    "Conditions": {
+        "IsProd": { "Fn::Equals": [{ "Ref": "Stage" }, "prod"] },
+        "IsFirst": {
+            "Fn::Equals": [{ "Fn::Select": [0, { "Fn::Split": ["\"", "x\"y"] }] }, { "Ref": "Stage" }]
+        }
+    },
+    "Resources": {
+        "Bucket": {
+            "Type": "AWS::S3::Bucket",
+            "Condition": "IsProd",
+            "Metadata": { "we\"ird": "1" }
+        },
+        "Queue": {
+            "Type": "AWS::SQS::Queue",
+            "Properties": {
+                "QueueName": { "Fn::Join": ["\u00a0", ["a", "b"]] },
+                "RedrivePolicy": { "max\"Receive": 3 },
+                "Tags": [{ "Key": "Name", "Value": { "Fn::Select": [1, { "Fn::Split": ["-", "my-queue"] }] } }]
+            }
+        },
+        "Custom": {
+            "Type": "Custom::Thing",
+            "Metadata": { "me\"ta": "1" },
+            "Properties": {
+                "ServiceToken": "arn:aws:lambda:us-east-1:123456789012:function:f",
+                "we\"ird": "1",
+                "Parts": { "Fn::Split": ["\\", { "Ref": "Stage" }] }
+            }
+        },
+        "ProdCustom": {
+            "Type": "Custom::Thing",
+            "Condition": "IsProd",
+            "Properties": { "ServiceToken": "arn:aws:lambda:us-east-1:123456789012:function:f" }
+        }
+    },
+    "Outputs": {
+        "Attr": {
+            "Value": { "Fn::GetAtt": ["Custom", "it\"s"] },
+            "Description": "The \"Custom\" thing\nin C:\\x"
+        },
+        "ProdAttr": { "Value": { "Fn::GetAtt": ["ProdCustom", "it\"s"] } }
+    }
+}"#;
+
+#[test]
+fn test_quotes_in_template_strings_are_escaped() {
+    let cfn: CloudformationParseTree = serde_json::from_str(QUOTED_VALUES_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("java", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    for expected in [
+        r#".defaultValue("the \"default\" key")"#,
+        r#": "C:\\data";"#,
+        "names.setValue(\"Prod\\\"1\", \"Label\", \"it's\u{a0}\\\"prod\\\"\");",
+        r#"names.setValue("Prod\"1", "Tags", Arrays.asList("a\"b", "c\\d"));"#,
+        r#"Fn.select(0, Arrays.asList("x\"y".split("\"")))"#,
+        r#"_bucket.addMetadata("we\"ird", "1")"#,
+        "String.join(\"\u{a0}\",",
+        r#"Map.of("max\"Receive", 3)"#,
+        r#"Fn.select(1, Fn.split("-", "my-queue"))"#,
+        r#"custom.addPropertyOverride("we\"ird", "1");"#,
+        r#"custom.addPropertyOverride("Parts", Fn.split("\\", stage));"#,
+        r#"custom.addMetadata("me\"ta", "1");"#,
+        r#"custom.getAtt("it\"s")"#,
+        r#"prodCustom.get().getAtt("it\"s")"#,
+        r#".description("The \"Custom\" thing\nin C:\\x")"#,
+    ] {
+        assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+    }
+}
+
 #[test]
 fn test_tag_value_resource_ir_bool() {
     let output = CodeBuffer::default();
@@ -1025,6 +1114,100 @@ fn test_resource_deletion_policy_snapshot() {
     assert!(!code.contains("applyRemovalPolicy"));
 }
 
+const PARAMETER_CONDITION_NAME_CLASH_TEMPLATE: &str = r#"{
+    "AWSTemplateFormatVersion": "2010-09-09",
+    "Parameters": {
+        "Env": { "Type": "String", "Default": "dev" },
+        "UseEncryption": {
+            "Type": "String",
+            "AllowedValues": ["true", "false"],
+            "Default": "false"
+        }
+    },
+    "Conditions": {
+        "IsProduction": { "Fn::Equals": [{ "Ref": "Env" }, "prod"] },
+        "UseEncryption": {
+            "Fn::And": [
+                { "Condition": "IsProduction" },
+                { "Fn::Equals": [{ "Ref": "UseEncryption" }, "true"] }
+            ]
+        }
+    },
+    "Resources": {
+        "Bucket": {
+            "Type": "AWS::S3::Bucket",
+            "Condition": "UseEncryption",
+            "Properties": {
+                "BucketName": {
+                    "Fn::If": ["UseEncryption", "encrypted-bucket", "plain-bucket"]
+                }
+            }
+        }
+    }
+}"#;
+
+#[test]
+fn test_parameter_condition_name_clash() {
+    let cfn: CloudformationParseTree =
+        serde_json::from_str(PARAMETER_CONDITION_NAME_CLASH_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("java", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    // The constructor parameter keeps the camelCase name.
+    assert!(
+        code.contains("Boolean useEncryption"),
+        "constructor parameter should stay useEncryption:\n{code}"
+    );
+    // The colliding condition gets a distinct identifier.
+    assert!(
+        code.contains("Boolean useEncryptionCondition ="),
+        "condition should be declared as useEncryptionCondition:\n{code}"
+    );
+    // Nested Condition: IsProduction must use the declared camelCase identifier,
+    // not the raw logical ID (which does not compile).
+    assert!(
+        code.contains("Boolean isProduction ="),
+        "IsProduction should be declared as isProduction:\n{code}"
+    );
+    assert!(
+        !code.contains("IsProduction"),
+        "condition references should not use the raw logical ID:\n{code}"
+    );
+    assert!(
+        code.contains("useEncryptionCondition = (isProduction &&")
+            || code.contains("useEncryptionCondition = (isProduction&&"),
+        "UseEncryption condition should reference isProduction:\n{code}"
+    );
+    // The resource Condition: UseEncryption must use the renamed identifier.
+    assert!(
+        code.contains("useEncryptionCondition ? Optional.of("),
+        "conditional resource should test useEncryptionCondition:\n{code}"
+    );
+    // Fn::If must use the same condition identifier, not the parameter.
+    assert!(
+        code.contains("useEncryptionCondition ? \"encrypted-bucket\""),
+        "Fn::If should test useEncryptionCondition:\n{code}"
+    );
+    assert!(
+        !code.contains("useEncryption ? \"encrypted-bucket\""),
+        "Fn::If must not test the colliding parameter name:\n{code}"
+    );
+    // And there must be only one `Boolean useEncryption` binding — the parameter.
+    let declarations: Vec<_> = code
+        .lines()
+        .filter(|line| line.contains("Boolean useEncryption") && !line.contains("Condition"))
+        .collect();
+    assert_eq!(
+        declarations.len(),
+        1,
+        "useEncryption should be declared only as the constructor parameter:\n{code}"
+    );
+}
+
 const PARAMETER_CONSTRAINTS_TEMPLATE: &str = r#"{
     "Parameters": {
         "KeyName": {
@@ -1066,9 +1249,9 @@ fn test_cfn_parameter_keeps_constraints() {
     let code = String::from_utf8(output).unwrap();
 
     for expected in [
-        ".allowedValues(Arrays.asList(\"it\'s\", \"other\"))",
-        ".allowedPattern(\"^[\\\\w\'\\\"-]+$\")",
-        ".constraintDescription(\"don\'t use \\\"quotes\\\"\")",
+        ".allowedValues(Arrays.asList(\"it's\", \"other\"))",
+        ".allowedPattern(\"^[\\\\w'\\\"-]+$\")",
+        ".constraintDescription(\"don't use \\\"quotes\\\"\")",
         ".minLength(1)",
         ".maxLength(255)",
         ".minValue(1024)",
