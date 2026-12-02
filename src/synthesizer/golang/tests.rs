@@ -588,3 +588,55 @@ fn test_cfn_custom_resource_no_type_override() {
     assert!(!code.contains("AddOverride(jsii.String(\"Type\"),"));
     assert!(!code.contains("awscloudformation"));
 }
+
+const SPECIAL_CHARACTERS_TEMPLATE: &str = r#"{
+    "Parameters": {
+        "Stage": { "Type": "String", "Default": "it's \"dev\"" }
+    },
+    "Mappings": {
+        "Names": { "Prod": { "Label": "a\u00a0b", "Null": "a\u0000b" } }
+    },
+    "Resources": {
+        "Fn": {
+            "Type": "AWS::Lambda::Function",
+            "Properties": {
+                "Code": { "ZipFile": "x" },
+                "Handler": "index.handler",
+                "Role": "arn",
+                "Runtime": "python3.12",
+                "Environment": { "Variables": { "MY\"VAR": "x" } },
+                "Description": { "Fn::Sub": "100% of ${AWS::Region}" },
+                "FunctionName": { "Fn::FindInMap": ["Names", "Prod", "Label"] }
+            }
+        },
+        "Custom": {
+            "Type": "Custom::Thing",
+            "Properties": { "ServiceToken": "arn" }
+        }
+    },
+    "Outputs": {
+        "Attr": { "Value": { "Fn::GetAtt": ["Custom", "it\"s"] } }
+    }
+}"#;
+
+#[test]
+fn test_special_characters_in_template_strings() {
+    let cfn: CloudformationParseTree = serde_json::from_str(SPECIAL_CHARACTERS_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("go", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    for expected in [
+        r#"Stage: "it's \"dev\"","#,
+        "jsii.String(\"a\u{a0}b\")",
+        r#"jsii.String("a\u0000b")"#,
+        r#""MY\"VAR": "#,
+        r#"fmt.Sprintf("100%% of %v""#,
+        r#"GetAtt(jsii.String("it\"s"))"#,
+    ] {
+        assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+    }
+}
