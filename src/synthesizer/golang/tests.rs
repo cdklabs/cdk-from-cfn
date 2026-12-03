@@ -589,6 +589,83 @@ fn test_cfn_custom_resource_no_type_override() {
     assert!(!code.contains("awscloudformation"));
 }
 
+const MAPPING_LOOKUP_TEMPLATE: &str = r#"{
+    "Parameters": {
+        "Env": { "Type": "String", "Default": "prod" },
+        "Replicas": { "Type": "Number", "Default": "2" },
+        "UseCache": { "Type": "String", "AllowedValues": ["true", "false"], "Default": "true" }
+    },
+    "Mappings": {
+        "Sizes": {
+            "prod": { "Queue": "large" },
+            "dev": { "Queue": "small" },
+            "2": { "Queue": "medium" }
+        },
+        "Limits": {
+            "prod": { "Max": 1000000 }
+        }
+    },
+    "Conditions": {
+        "IsProd": { "Fn::Equals": [{ "Ref": "Env" }, "prod"] },
+        "IsLarge": { "Fn::Equals": [{ "Fn::FindInMap": ["Sizes", "prod", "Queue"] }, "large"] },
+        "HasTwo": { "Fn::Equals": [{ "Ref": "Replicas" }, "2"] },
+        "IsMillion": { "Fn::Equals": [{ "Fn::FindInMap": ["Limits", "prod", "Max"] }, "1000000"] },
+        "CacheOn": { "Fn::Equals": [{ "Ref": "UseCache" }, "true"] },
+        "NotProd": { "Fn::Not": [{ "Fn::Equals": [{ "Ref": "Env" }, "prod"] }] },
+        "Either": { "Fn::And": [{ "Condition": "IsProd" }, { "Fn::Or": [{ "Condition": "HasTwo" }, { "Condition": "CacheOn" }] }] }
+    },
+    "Resources": {
+        "Queue": {
+            "Type": "AWS::SQS::Queue",
+            "Properties": {
+                "QueueName": { "Fn::FindInMap": ["Sizes", "prod", "Queue"] }
+            }
+        }
+    },
+    "Outputs": {
+        "EnvSize": { "Value": { "Fn::FindInMap": ["Sizes", { "Ref": "Env" }, "Queue"] } },
+        "ReplicasSize": { "Value": { "Fn::FindInMap": ["Sizes", { "Ref": "Replicas" }, "Queue"] } },
+        "RegionSize": { "Value": { "Fn::FindInMap": ["Sizes", { "Ref": "AWS::Region" }, "Queue"] } }
+    }
+}"#;
+
+#[test]
+fn test_mapping_lookups_and_conditions_compare_values() {
+    let cfn: CloudformationParseTree = serde_json::from_str(MAPPING_LOOKUP_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("go", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    // Go compares pointers by address, so a map keyed by `*string` never finds
+    // `jsii.String("prod")`, and `props.Env == jsii.String("prod")` is always false.
+    // Fn::Equals compares the values as strings, like CloudFormation does.
+    for expected in [
+        "sizes := map[string]map[string]*string{",
+        r#""prod": map[string]*string{"#,
+        r#""Queue": jsii.String("large"),"#,
+        r#"QueueName: sizes["prod"]["Queue"],"#,
+        r#"sizes[*props.Env]["Queue"]"#,
+        "sizesCfnMapping.SetValue(jsii.String(topLevelKey), jsii.String(secondLevelKey), value)",
+        r#"sizesCfnMapping.FindInMap(stack.Region(), jsii.String("Queue"), nil)"#,
+        r#"isProd := *props.Env == "prod""#,
+        r#"isLarge := *sizes["prod"]["Queue"] == "large""#,
+        r#"sizes[cfnString(props.Replicas)]["Queue"]"#,
+        r#"hasTwo := cfnString(props.Replicas) == "2""#,
+        r#"isMillion := cfnString(limits["prod"]["Max"]) == "1000000""#,
+        r#"cacheOn := cfnString(props.UseCache) == "true""#,
+        r#"notProd := !(*props.Env == "prod")"#,
+        "either := (isProd && (hasTwo || cacheOn))",
+        "\t\"fmt\"",
+        "func cfnString(value interface{}) string {",
+    ] {
+        assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+    }
+    assert!(!code.contains("*string]"), "pointer-keyed map in:\n{code}");
+}
+
 const SPECIAL_CHARACTERS_TEMPLATE: &str = r#"{
     "Parameters": {
         "Stage": { "Type": "String", "Default": "it's \"dev\"" }

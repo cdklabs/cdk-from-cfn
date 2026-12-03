@@ -14,6 +14,7 @@ use crate::ir::CloudformationProgramIr;
 use crate::parser::lookup_table::MappingInnerValue;
 use crate::Error;
 use std::borrow::Cow;
+use std::collections::HashMap;
 use std::io;
 use std::rc::Rc;
 use voca_rs::case::{camel_case, pascal_case, snake_case};
@@ -52,6 +53,7 @@ impl ClassType {
 
 const INDENT: Cow<'static, str> = Cow::Borrowed("\t");
 const TERNARY: &str = "ifCondition";
+const CFN_STRING: &str = "cfnString";
 
 pub struct Golang<'a> {
     schema: &'a Schema,
@@ -157,6 +159,11 @@ impl Synthesizer for Golang<'_> {
             let ternary = code.section(false);
             GoContext::new(self.schema, fmt, time, blank, ternary, class_type)
         };
+        for param in &ir.constructor.inputs {
+            context
+                .parameter_types
+                .insert(param.logical_id.clone(), param.constructor_type.clone());
+        }
 
         for mapping in &ir.mappings {
             let leaf_type = match mapping.output_type() {
@@ -168,6 +175,9 @@ impl Synthesizer for Golang<'_> {
                     MappingInnerValue::List(_) => "[]*string",
                 },
             };
+            context
+                .mapping_types
+                .insert(mapping.name.clone(), leaf_type);
 
             let used = ir.uses_map_table(&mapping.name);
             if !used {
@@ -178,7 +188,7 @@ impl Synthesizer for Golang<'_> {
                 indent: INDENT,
                 leading: Some(
                     format!(
-                        "{} := map[*string]map[*string]{leaf_type}{{",
+                        "{} := map[string]map[string]{leaf_type}{{",
                         golang_identifier(&mapping.name, IdentifierKind::Unexported)
                     )
                     .into(),
@@ -189,15 +199,12 @@ impl Synthesizer for Golang<'_> {
             for (key, inner) in &mapping.map {
                 let inner_map = map.indent_with_options(IndentOptions {
                     indent: INDENT,
-                    leading: Some(
-                        format!("jsii.String({}): map[*string]{leaf_type}{{", go_string(key))
-                            .into(),
-                    ),
+                    leading: Some(format!("{}: map[string]{leaf_type}{{", go_string(key)).into()),
                     trailing: Some("},".into()),
                     trailing_newline: true,
                 });
                 for (key, value) in inner {
-                    inner_map.text(format!("jsii.String({}): ", go_string(key)));
+                    inner_map.text(format!("{}: ", go_string(key)));
                     match value {
                         MappingInnerValue::Bool(bool) => {
                             inner_map.text(format!("jsii.Bool({bool})"))
@@ -276,7 +283,7 @@ impl Synthesizer for Golang<'_> {
                     trailing_newline: true,
                 })
                 .line(format!(
-                    "{var}CfnMapping.SetValue(topLevelKey, secondLevelKey, value)"
+                    "{var}CfnMapping.SetValue(jsii.String(topLevelKey), jsii.String(secondLevelKey), value)"
                 ));
             ctor.newline();
         }
@@ -600,15 +607,21 @@ struct GoContext<'a> {
     fmt: Rc<CodeBuffer>,
     time: Rc<CodeBuffer>,
     blank: Rc<CodeBuffer>,
+    /// Helper functions (`ifCondition`, `cfnString`), written after the class.
     ternary: Rc<CodeBuffer>,
     has_fmt: bool,
     has_time: bool,
     has_blank: bool,
     has_ternary: bool,
+    has_cfn_string: bool,
     class_type: ClassType,
+    /// The CloudFormation type of each parameter, by logical id.
+    parameter_types: HashMap<String, String>,
+    /// The Go type of the values in each mapping table, by mapping name.
+    mapping_types: HashMap<String, &'static str>,
 }
 impl<'a> GoContext<'a> {
-    const fn new(
+    fn new(
         schema: &'a Schema,
         fmt: Rc<CodeBuffer>,
         time: Rc<CodeBuffer>,
@@ -626,7 +639,10 @@ impl<'a> GoContext<'a> {
             has_time: false,
             has_blank: false,
             has_ternary: false,
+            has_cfn_string: false,
             class_type,
+            parameter_types: HashMap::new(),
+            mapping_types: HashMap::new(),
         }
     }
 
@@ -656,6 +672,47 @@ impl<'a> GoContext<'a> {
         }
         self.blank.newline();
         self.has_blank = true;
+    }
+
+    fn insert_cfn_string(&mut self) {
+        if self.has_cfn_string {
+            return;
+        }
+        self.import_fmt();
+
+        self.ternary.newline();
+        let comment = self.ternary.indent("/// ".into());
+        comment.line("cfnString returns a value as the string that CloudFormation compares");
+        comment.line("in Fn::Equals and uses as a mapping key, such as \"42\" for 42.");
+        let block = self.ternary.indent_with_options(IndentOptions {
+            indent: INDENT,
+            leading: Some(format!("func {CFN_STRING}(value interface{{}}) string {{").into()),
+            trailing: Some("}".into()),
+            trailing_newline: true,
+        });
+        block.line("switch v := value.(type) {");
+        block.line("case *string:");
+        block.indent(INDENT).line("return *v");
+        block.line("case *bool:");
+        block.indent(INDENT).line("return fmt.Sprint(*v)");
+        block.line("case *float64:");
+        block
+            .indent(INDENT)
+            .line(format!("return {CFN_STRING}(*v)"));
+        block.line("case float64:");
+        block
+            .indent(INDENT)
+            .indent_with_options(IndentOptions {
+                indent: INDENT,
+                leading: Some("if v == float64(int64(v)) {".into()),
+                trailing: Some("}".into()),
+                trailing_newline: true,
+            })
+            .line("return fmt.Sprint(int64(v)) // 1000000, not 1e+06");
+        block.line("}");
+        block.line("return fmt.Sprint(value)");
+
+        self.has_cfn_string = true;
     }
 
     fn insert_ternary(&mut self) {
@@ -852,39 +909,49 @@ impl GolangEmitter for ConditionIr {
             Self::Condition(x) => output.text(golang_identifier(x, IdentifierKind::Unexported)),
 
             Self::And(list) => {
+                output.text("(");
                 for (idx, cond) in list.iter().enumerate() {
                     if idx > 0 {
                         output.text(" && ");
                     }
                     cond.emit_golang(context, output, None)?;
                 }
+                output.text(")");
             }
             Self::Or(list) => {
+                output.text("(");
                 for (idx, cond) in list.iter().enumerate() {
                     if idx > 0 {
                         output.text(" || ");
                     }
                     cond.emit_golang(context, output, None)?;
                 }
+                output.text(")");
             }
 
             Self::Not(cond) => {
-                output.text("!");
-                cond.emit_golang(context, output, None)?;
+                if let Self::Equals(..) = cond.as_ref() {
+                    output.text("!(");
+                    cond.emit_golang(context, output, None)?;
+                    output.text(")");
+                } else {
+                    output.text("!");
+                    cond.emit_golang(context, output, None)?;
+                }
             }
 
             Self::Equals(lhs, rhs) => {
-                lhs.emit_golang(context, output, None)?;
+                lhs.emit_golang_value(context, output)?;
                 output.text(" == ");
-                rhs.emit_golang(context, output, None)?
+                rhs.emit_golang_value(context, output)?
             }
 
             Self::Map(map, tlk, slk) => {
                 output.text(golang_identifier(map, IdentifierKind::Unexported));
                 output.text("[");
-                tlk.emit_golang(context, output, None)?;
+                tlk.emit_golang_value(context, output)?;
                 output.text("][");
-                slk.emit_golang(context, output, None)?;
+                slk.emit_golang_value(context, output)?;
                 output.text("]");
             }
             ConditionIr::Split(sep, str) => {
@@ -900,6 +967,83 @@ impl GolangEmitter for ConditionIr {
         }
         if let Some(trailer) = trailer {
             output.text(trailer.to_owned());
+        }
+        Ok(())
+    }
+}
+
+impl ConditionIr {
+    /// Emits this operand of `Fn::Equals`, or key of `Fn::FindInMap`, as a Go
+    /// `string`, so that it is compared by value. Go compares pointers by
+    /// address, so `jsii.String("a") == jsii.String("a")` is false.
+    fn emit_golang_value(&self, context: &mut GoContext, output: &CodeBuffer) -> Result<(), Error> {
+        match self {
+            Self::Str(str) => output.text(go_string(str)),
+            Self::Ref(reference) if reference.is_parameter() => {
+                reference.emit_golang_value(context, output)?
+            }
+            Self::Map(map, ..) => match context.mapping_types.get(map).copied() {
+                Some("*string") => {
+                    output.text("*");
+                    self.emit_golang(context, output, None)?;
+                }
+                Some("*bool" | "*float64" | "interface{}") => {
+                    context.insert_cfn_string();
+                    output.text(format!("{CFN_STRING}("));
+                    self.emit_golang(context, output, None)?;
+                    output.text(")");
+                }
+                // Lists can't be compared with a string.
+                _ => self.emit_golang(context, output, None)?,
+            },
+            _ => {
+                output.text("*");
+                self.emit_golang(context, output, None)?;
+            }
+        }
+        Ok(())
+    }
+}
+
+impl ResourceIr {
+    /// Emits a key of a synth-time `Fn::FindInMap` as a Go `string`. Only
+    /// literal strings and parameters are looked up at synth time (see
+    /// `ResourceIr::is_deploy_time_lookup`).
+    fn emit_golang_value(&self, context: &mut GoContext, output: &CodeBuffer) -> Result<(), Error> {
+        match self {
+            Self::String(text) => output.text(go_string(text)),
+            Self::Ref(reference) if reference.is_parameter() => {
+                reference.emit_golang_value(context, output)?
+            }
+            _ => {
+                output.text("*");
+                self.emit_golang(context, output, None)?;
+            }
+        }
+        Ok(())
+    }
+}
+
+impl Reference {
+    fn is_parameter(&self) -> bool {
+        matches!(self.origin, Origin::Parameter | Origin::CfnParameter)
+    }
+
+    /// Emits a parameter's value as a Go `string`. String parameters are
+    /// `*string` and Number parameters `*float64` in the props struct; other
+    /// types are `interface{}`.
+    fn emit_golang_value(&self, context: &mut GoContext, output: &CodeBuffer) -> Result<(), Error> {
+        match context.parameter_types.get(&self.name).map(String::as_str) {
+            Some("String") | None => {
+                output.text("*");
+                self.emit_golang(context, output, None)?;
+            }
+            Some(_) => {
+                context.insert_cfn_string();
+                output.text(format!("{CFN_STRING}("));
+                self.emit_golang(context, output, None)?;
+                output.text(")");
+            }
         }
         Ok(())
     }
@@ -1107,9 +1251,9 @@ impl GolangEmitter for ResourceIr {
                     "{table}[",
                     table = golang_identifier(table, IdentifierKind::Unexported)
                 ));
-                tlk.emit_golang(context, output, None)?;
+                tlk.emit_golang_value(context, output)?;
                 output.text("][");
-                slk.emit_golang(context, output, None)?;
+                slk.emit_golang_value(context, output)?;
                 output.text("]");
             }
             Self::Select(idx, list) => match list.as_ref() {

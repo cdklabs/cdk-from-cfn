@@ -31,25 +31,25 @@ type SimpleStack struct {
 
 func NewSimpleStack(scope constructs.Construct, id string, props *SimpleStackProps) *SimpleStack {
 	/*
-	booleans := map[*string]map[*string]*bool{
-		jsii.String("True"): map[*string]*bool{
-			jsii.String("true"): jsii.Bool(true),
+	booleans := map[string]map[string]*bool{
+		"True": map[string]*bool{
+			"true": jsii.Bool(true),
 		},
-		jsii.String("False"): map[*string]*bool{
-			jsii.String("false"): jsii.Bool(false),
+		"False": map[string]*bool{
+			"false": jsii.Bool(false),
 		},
 	}
 	*/
 
 	/*
-	lists := map[*string]map[*string][]*string{
-		jsii.String("Candidates"): map[*string][]*string{
-			jsii.String("Empty"): []*string{
+	lists := map[string]map[string][]*string{
+		"Candidates": map[string][]*string{
+			"Empty": []*string{
 			},
-			jsii.String("Singleton"): []*string{
+			"Singleton": []*string{
 				jsii.String("One"),
 			},
-			jsii.String("Pair"): []*string{
+			"Pair": []*string{
 				jsii.String("One"),
 				jsii.String("Two"),
 			},
@@ -58,36 +58,36 @@ func NewSimpleStack(scope constructs.Construct, id string, props *SimpleStackPro
 	*/
 
 	/*
-	numbers := map[*string]map[*string]*float64{
-		jsii.String("Prime"): map[*string]*float64{
-			jsii.String("Eleven"): jsii.Number(11),
-			jsii.String("Thirteen"): jsii.Number(13),
-			jsii.String("Seventeen"): jsii.Number(17),
+	numbers := map[string]map[string]*float64{
+		"Prime": map[string]*float64{
+			"Eleven": jsii.Number(11),
+			"Thirteen": jsii.Number(13),
+			"Seventeen": jsii.Number(17),
 		},
 	}
 	*/
 
-	strings := map[*string]map[*string]*string{
-		jsii.String("Foos"): map[*string]*string{
-			jsii.String("Foo1"): jsii.String("Foo1"),
-			jsii.String("Foo2"): jsii.String("Foo2"),
+	strings := map[string]map[string]*string{
+		"Foos": map[string]*string{
+			"Foo1": jsii.String("Foo1"),
+			"Foo2": jsii.String("Foo2"),
 		},
-		jsii.String("Bars"): map[*string]*string{
-			jsii.String("Bar"): jsii.String("Bar"),
+		"Bars": map[string]*string{
+			"Bar": jsii.String("Bar"),
 		},
 	}
 
-	table := map[*string]map[*string]interface{}{
-		jsii.String("Values"): map[*string]interface{}{
-			jsii.String("Boolean"): jsii.Bool(true),
-			jsii.String("Float"): jsii.Number(3.14),
-			jsii.String("List"): []*string{
+	table := map[string]map[string]interface{}{
+		"Values": map[string]interface{}{
+			"Boolean": jsii.Bool(true),
+			"Float": jsii.Number(3.14),
+			"List": []*string{
 				jsii.String("1"),
 				jsii.String("2"),
 				jsii.String("3"),
 			},
-			jsii.String("Number"): jsii.Number(42),
-			jsii.String("String"): jsii.String("Baz"),
+			"Number": jsii.Number(42),
+			"String": jsii.String("Baz"),
 		},
 	}
 
@@ -97,9 +97,9 @@ func NewSimpleStack(scope constructs.Construct, id string, props *SimpleStackPro
 	}
 	stack := cdk.NewStack(scope, &id, &sprops)
 
-	isUs := cdk.Fn_Select(jsii.Number(0), cdk.Fn_Split(jsii.String("-"), stack.Region())) == jsii.String("us")
+	isUs := *cdk.Fn_Select(jsii.Number(0), cdk.Fn_Split(jsii.String("-"), stack.Region())) == "us"
 
-	isUsEast1 := stack.Region() == jsii.String("us-east-1")
+	isUsEast1 := *stack.Region() == "us-east-1"
 
 	isLargeRegion := isUsEast1
 
@@ -112,7 +112,7 @@ func NewSimpleStack(scope constructs.Construct, id string, props *SimpleStackPro
 			KmsMasterKeyId: cdk.Fn_ImportValue(jsii.String("Shared-KmsKeyArn")),
 			QueueName: cdk.Fn_Join(jsii.String("-"), &[]*string{
 				stack.StackName(),
-				strings[jsii.String("Bars")][jsii.String("Bar")],
+				strings["Bars"]["Bar"],
 				cdk.Fn_Select(jsii.Number(1), cdk.Fn_GetAzs(stack.Region())),
 			}),
 			RedrivePolicy: nil,
@@ -139,7 +139,7 @@ func NewSimpleStack(scope constructs.Construct, id string, props *SimpleStackPro
 					Key: jsii.String("FancyTag"),
 					Value: ifCondition(
 						isUsEast1,
-						cdk.Fn_Base64(table[jsii.String("Values")][jsii.String("String")]),
+						cdk.Fn_Base64(table["Values"]["String"]),
 						cdk.Fn_Base64(jsii.String("8CiMvAo=")),
 					),
 				},

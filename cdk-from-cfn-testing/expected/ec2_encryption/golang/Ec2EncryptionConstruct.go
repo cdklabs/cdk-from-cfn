@@ -22,21 +22,21 @@ type Ec2EncryptionConstruct struct {
 }
 
 func NewEc2EncryptionConstruct(scope constructs.Construct, id string, props *Ec2EncryptionConstructProps) *Ec2EncryptionConstruct {
-	regionToAmi := map[*string]map[*string]*string{
-		jsii.String("us-east-1"): map[*string]*string{
-			jsii.String("AMI"): jsii.String("ami-0c02fb55956c7d316"),
+	regionToAmi := map[string]map[string]*string{
+		"us-east-1": map[string]*string{
+			"AMI": jsii.String("ami-0c02fb55956c7d316"),
 		},
-		jsii.String("us-west-2"): map[*string]*string{
-			jsii.String("AMI"): jsii.String("ami-008fe2fc65df48dac"),
+		"us-west-2": map[string]*string{
+			"AMI": jsii.String("ami-008fe2fc65df48dac"),
 		},
-		jsii.String("eu-west-1"): map[*string]*string{
-			jsii.String("AMI"): jsii.String("ami-0c9c942bd7bf113a2"),
+		"eu-west-1": map[string]*string{
+			"AMI": jsii.String("ami-0c9c942bd7bf113a2"),
 		},
-		jsii.String("ap-southeast-1"): map[*string]*string{
-			jsii.String("AMI"): jsii.String("ami-0c802847a7dd848c0"),
+		"ap-southeast-1": map[string]*string{
+			"AMI": jsii.String("ami-0c802847a7dd848c0"),
 		},
-		jsii.String("us-east-2"): map[*string]*string{
-			jsii.String("AMI"): jsii.String("ami-0900fe555666598a2"),
+		"us-east-2": map[string]*string{
+			"AMI": jsii.String("ami-0900fe555666598a2"),
 		},
 	}
 
@@ -45,19 +45,19 @@ func NewEc2EncryptionConstruct(scope constructs.Construct, id string, props *Ec2
 	regionToAmiCfnMapping := cdk.NewCfnMapping(construct, jsii.String("RegionToAMI"), nil)
 	for topLevelKey, values := range regionToAmi {
 		for secondLevelKey, value := range values {
-			regionToAmiCfnMapping.SetValue(topLevelKey, secondLevelKey, value)
+			regionToAmiCfnMapping.SetValue(jsii.String(topLevelKey), jsii.String(secondLevelKey), value)
 		}
 	}
 
-	hasDatabase := props.DatabaseType == jsii.String("mysql")
+	hasDatabase := *props.DatabaseType == "mysql"
 
-	isProduction := props.Environment == jsii.String("prod")
+	isProduction := *props.Environment == "prod"
 
-	usePrivateSecurityGroup := props.SubnetType == jsii.String("Private1") || props.SubnetType == jsii.String("Private2")
+	usePrivateSecurityGroup := (*props.SubnetType == "Private1" || *props.SubnetType == "Private2")
 
 	keyPairProd := !isProduction
 
-	useEncryption := isProduction && hasDatabase
+	useEncryption := (isProduction && hasDatabase)
 
 	privateSecurityGroup := ec2.NewCfnSecurityGroup(
 		construct,

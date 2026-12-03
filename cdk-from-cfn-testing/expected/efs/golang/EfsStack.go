@@ -34,242 +34,242 @@ type EfsStack struct {
 
 func NewEfsStack(scope constructs.Construct, id string, props *EfsStackProps) *EfsStack {
 	/*
-	awsInstanceType2Arch := map[*string]map[*string]*string{
-		jsii.String("t1.micro"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+	awsInstanceType2Arch := map[string]map[string]*string{
+		"t1.micro": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("t2.nano"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"t2.nano": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("t2.micro"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"t2.micro": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("t2.small"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"t2.small": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("t2.medium"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"t2.medium": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("t2.large"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"t2.large": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m1.small"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m1.small": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m1.medium"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m1.medium": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m1.large"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m1.large": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m1.xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m1.xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m2.xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m2.xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m2.2xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m2.2xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m2.4xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m2.4xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m3.medium"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m3.medium": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m3.large"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m3.large": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m3.xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m3.xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m3.2xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m3.2xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m4.large"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m4.large": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m4.xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m4.xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m4.2xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m4.2xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m4.4xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m4.4xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("m4.10xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"m4.10xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("c1.medium"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"c1.medium": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("c1.xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"c1.xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("c3.large"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"c3.large": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("c3.xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"c3.xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("c3.2xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"c3.2xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("c3.4xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"c3.4xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("c3.8xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"c3.8xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("c4.large"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"c4.large": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("c4.xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"c4.xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("c4.2xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"c4.2xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("c4.4xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"c4.4xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("c4.8xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"c4.8xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("g2.2xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVMG2"),
+		"g2.2xlarge": map[string]*string{
+			"Arch": jsii.String("HVMG2"),
 		},
-		jsii.String("g2.8xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVMG2"),
+		"g2.8xlarge": map[string]*string{
+			"Arch": jsii.String("HVMG2"),
 		},
-		jsii.String("r3.large"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"r3.large": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("r3.xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"r3.xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("r3.2xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"r3.2xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("r3.4xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"r3.4xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("r3.8xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"r3.8xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("i2.xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"i2.xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("i2.2xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"i2.2xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("i2.4xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"i2.4xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("i2.8xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"i2.8xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("d2.xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"d2.xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("d2.2xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"d2.2xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("d2.4xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"d2.4xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("d2.8xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"d2.8xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("hi1.4xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"hi1.4xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("hs1.8xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"hs1.8xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("cr1.8xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"cr1.8xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
-		jsii.String("cc2.8xlarge"): map[*string]*string{
-			jsii.String("Arch"): jsii.String("HVM64"),
+		"cc2.8xlarge": map[string]*string{
+			"Arch": jsii.String("HVM64"),
 		},
 	}
 	*/
 
 	/*
-	awsRegionArch2Ami := map[*string]map[*string]*string{
-		jsii.String("us-east-1"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-0ff8a91507f77f867"),
-			jsii.String("HVMG2"): jsii.String("ami-0a584ac55a7631c0c"),
+	awsRegionArch2Ami := map[string]map[string]*string{
+		"us-east-1": map[string]*string{
+			"HVM64": jsii.String("ami-0ff8a91507f77f867"),
+			"HVMG2": jsii.String("ami-0a584ac55a7631c0c"),
 		},
-		jsii.String("us-west-2"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-a0cfeed8"),
-			jsii.String("HVMG2"): jsii.String("ami-0e09505bc235aa82d"),
+		"us-west-2": map[string]*string{
+			"HVM64": jsii.String("ami-a0cfeed8"),
+			"HVMG2": jsii.String("ami-0e09505bc235aa82d"),
 		},
-		jsii.String("us-west-1"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-0bdb828fd58c52235"),
-			jsii.String("HVMG2"): jsii.String("ami-066ee5fd4a9ef77f1"),
+		"us-west-1": map[string]*string{
+			"HVM64": jsii.String("ami-0bdb828fd58c52235"),
+			"HVMG2": jsii.String("ami-066ee5fd4a9ef77f1"),
 		},
-		jsii.String("eu-west-1"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-047bb4163c506cd98"),
-			jsii.String("HVMG2"): jsii.String("ami-0a7c483d527806435"),
+		"eu-west-1": map[string]*string{
+			"HVM64": jsii.String("ami-047bb4163c506cd98"),
+			"HVMG2": jsii.String("ami-0a7c483d527806435"),
 		},
-		jsii.String("eu-west-2"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-f976839e"),
-			jsii.String("HVMG2"): jsii.String("NOT_SUPPORTED"),
+		"eu-west-2": map[string]*string{
+			"HVM64": jsii.String("ami-f976839e"),
+			"HVMG2": jsii.String("NOT_SUPPORTED"),
 		},
-		jsii.String("eu-west-3"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-0ebc281c20e89ba4b"),
-			jsii.String("HVMG2"): jsii.String("NOT_SUPPORTED"),
+		"eu-west-3": map[string]*string{
+			"HVM64": jsii.String("ami-0ebc281c20e89ba4b"),
+			"HVMG2": jsii.String("NOT_SUPPORTED"),
 		},
-		jsii.String("eu-central-1"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-0233214e13e500f77"),
-			jsii.String("HVMG2"): jsii.String("ami-06223d46a6d0661c7"),
+		"eu-central-1": map[string]*string{
+			"HVM64": jsii.String("ami-0233214e13e500f77"),
+			"HVMG2": jsii.String("ami-06223d46a6d0661c7"),
 		},
-		jsii.String("ap-northeast-1"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-06cd52961ce9f0d85"),
-			jsii.String("HVMG2"): jsii.String("ami-053cdd503598e4a9d"),
+		"ap-northeast-1": map[string]*string{
+			"HVM64": jsii.String("ami-06cd52961ce9f0d85"),
+			"HVMG2": jsii.String("ami-053cdd503598e4a9d"),
 		},
-		jsii.String("ap-northeast-2"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-0a10b2721688ce9d2"),
-			jsii.String("HVMG2"): jsii.String("NOT_SUPPORTED"),
+		"ap-northeast-2": map[string]*string{
+			"HVM64": jsii.String("ami-0a10b2721688ce9d2"),
+			"HVMG2": jsii.String("NOT_SUPPORTED"),
 		},
-		jsii.String("ap-northeast-3"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-0d98120a9fb693f07"),
-			jsii.String("HVMG2"): jsii.String("NOT_SUPPORTED"),
+		"ap-northeast-3": map[string]*string{
+			"HVM64": jsii.String("ami-0d98120a9fb693f07"),
+			"HVMG2": jsii.String("NOT_SUPPORTED"),
 		},
-		jsii.String("ap-southeast-1"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-08569b978cc4dfa10"),
-			jsii.String("HVMG2"): jsii.String("ami-0be9df32ae9f92309"),
+		"ap-southeast-1": map[string]*string{
+			"HVM64": jsii.String("ami-08569b978cc4dfa10"),
+			"HVMG2": jsii.String("ami-0be9df32ae9f92309"),
 		},
-		jsii.String("ap-southeast-2"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-09b42976632b27e9b"),
-			jsii.String("HVMG2"): jsii.String("ami-0a9ce9fecc3d1daf8"),
+		"ap-southeast-2": map[string]*string{
+			"HVM64": jsii.String("ami-09b42976632b27e9b"),
+			"HVMG2": jsii.String("ami-0a9ce9fecc3d1daf8"),
 		},
-		jsii.String("ap-south-1"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-0912f71e06545ad88"),
-			jsii.String("HVMG2"): jsii.String("ami-097b15e89dbdcfcf4"),
+		"ap-south-1": map[string]*string{
+			"HVM64": jsii.String("ami-0912f71e06545ad88"),
+			"HVMG2": jsii.String("ami-097b15e89dbdcfcf4"),
 		},
-		jsii.String("us-east-2"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-0b59bfac6be064b78"),
-			jsii.String("HVMG2"): jsii.String("NOT_SUPPORTED"),
+		"us-east-2": map[string]*string{
+			"HVM64": jsii.String("ami-0b59bfac6be064b78"),
+			"HVMG2": jsii.String("NOT_SUPPORTED"),
 		},
-		jsii.String("ca-central-1"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-0b18956f"),
-			jsii.String("HVMG2"): jsii.String("NOT_SUPPORTED"),
+		"ca-central-1": map[string]*string{
+			"HVM64": jsii.String("ami-0b18956f"),
+			"HVMG2": jsii.String("NOT_SUPPORTED"),
 		},
-		jsii.String("sa-east-1"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-07b14488da8ea02a0"),
-			jsii.String("HVMG2"): jsii.String("NOT_SUPPORTED"),
+		"sa-east-1": map[string]*string{
+			"HVM64": jsii.String("ami-07b14488da8ea02a0"),
+			"HVMG2": jsii.String("NOT_SUPPORTED"),
 		},
-		jsii.String("cn-north-1"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-0a4eaf6c4454eda75"),
-			jsii.String("HVMG2"): jsii.String("NOT_SUPPORTED"),
+		"cn-north-1": map[string]*string{
+			"HVM64": jsii.String("ami-0a4eaf6c4454eda75"),
+			"HVMG2": jsii.String("NOT_SUPPORTED"),
 		},
-		jsii.String("cn-northwest-1"): map[*string]*string{
-			jsii.String("HVM64"): jsii.String("ami-6b6a7d09"),
-			jsii.String("HVMG2"): jsii.String("NOT_SUPPORTED"),
+		"cn-northwest-1": map[string]*string{
+			"HVM64": jsii.String("ami-6b6a7d09"),
+			"HVMG2": jsii.String("NOT_SUPPORTED"),
 		},
 	}
 	*/

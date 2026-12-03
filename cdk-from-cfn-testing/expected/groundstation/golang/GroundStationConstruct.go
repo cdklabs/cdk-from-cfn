@@ -41,42 +41,42 @@ type GroundStationConstruct struct {
 }
 
 func NewGroundStationConstruct(scope constructs.Construct, id string, props *GroundStationConstructProps) *GroundStationConstruct {
-	amiMap := map[*string]map[*string]*string{
-		jsii.String("eu-north-1"): map[*string]*string{
-			jsii.String("ami"): jsii.String("ami-0abb1aa57ecf6a060"),
+	amiMap := map[string]map[string]*string{
+		"eu-north-1": map[string]*string{
+			"ami": jsii.String("ami-0abb1aa57ecf6a060"),
 		},
-		jsii.String("eu-west-1"): map[*string]*string{
-			jsii.String("ami"): jsii.String("ami-082af980f9f5514f8"),
+		"eu-west-1": map[string]*string{
+			"ami": jsii.String("ami-082af980f9f5514f8"),
 		},
-		jsii.String("me-south-1"): map[*string]*string{
-			jsii.String("ami"): jsii.String("ami-0687a5f8dac57444e"),
+		"me-south-1": map[string]*string{
+			"ami": jsii.String("ami-0687a5f8dac57444e"),
 		},
-		jsii.String("us-east-1"): map[*string]*string{
-			jsii.String("ami"): jsii.String("ami-03c7d01cf4dedc891"),
+		"us-east-1": map[string]*string{
+			"ami": jsii.String("ami-03c7d01cf4dedc891"),
 		},
-		jsii.String("us-east-2"): map[*string]*string{
-			jsii.String("ami"): jsii.String("ami-06d5c50c30a35fb88"),
+		"us-east-2": map[string]*string{
+			"ami": jsii.String("ami-06d5c50c30a35fb88"),
 		},
-		jsii.String("us-west-2"): map[*string]*string{
-			jsii.String("ami"): jsii.String("ami-0ac64ad8517166fb1"),
+		"us-west-2": map[string]*string{
+			"ami": jsii.String("ami-0ac64ad8517166fb1"),
 		},
-		jsii.String("ap-southeast-2"): map[*string]*string{
-			jsii.String("ami"): jsii.String("ami-0074f30ddebf60493"),
+		"ap-southeast-2": map[string]*string{
+			"ami": jsii.String("ami-0074f30ddebf60493"),
 		},
-		jsii.String("af-south-1"): map[*string]*string{
-			jsii.String("ami"): jsii.String("ami-0764fb4fffa117039"),
+		"af-south-1": map[string]*string{
+			"ami": jsii.String("ami-0764fb4fffa117039"),
 		},
-		jsii.String("ap-northeast-2"): map[*string]*string{
-			jsii.String("ami"): jsii.String("ami-03db74b70e1da9c56"),
+		"ap-northeast-2": map[string]*string{
+			"ami": jsii.String("ami-03db74b70e1da9c56"),
 		},
-		jsii.String("ap-southeast-1"): map[*string]*string{
-			jsii.String("ami"): jsii.String("ami-0b3a4110c36b9a5f0"),
+		"ap-southeast-1": map[string]*string{
+			"ami": jsii.String("ami-0b3a4110c36b9a5f0"),
 		},
-		jsii.String("eu-central-1"): map[*string]*string{
-			jsii.String("ami"): jsii.String("ami-0adbcf08fdd664fed"),
+		"eu-central-1": map[string]*string{
+			"ami": jsii.String("ami-0adbcf08fdd664fed"),
 		},
-		jsii.String("sa-east-1"): map[*string]*string{
-			jsii.String("ami"): jsii.String("ami-0c5cdf1548242305d"),
+		"sa-east-1": map[string]*string{
+			"ami": jsii.String("ami-0c5cdf1548242305d"),
 		},
 	}
 
@@ -85,7 +85,7 @@ func NewGroundStationConstruct(scope constructs.Construct, id string, props *Gro
 	amiMapCfnMapping := cdk.NewCfnMapping(construct, jsii.String("AmiMap"), nil)
 	for topLevelKey, values := range amiMap {
 		for secondLevelKey, value := range values {
-			amiMapCfnMapping.SetValue(topLevelKey, secondLevelKey, value)
+			amiMapCfnMapping.SetValue(jsii.String(topLevelKey), jsii.String(secondLevelKey), value)
 		}
 	}
 
