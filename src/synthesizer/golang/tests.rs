@@ -281,7 +281,7 @@ fn test_class_type_construct_mode() {
     let code = String::from_utf8(output).unwrap();
 
     assert!(
-        !code.contains("cdk.StackProps"),
+        !props_struct(&code, "TestConstructProps").contains("cdk.StackProps"),
         "Props should NOT embed cdk.StackProps"
     );
     assert!(
@@ -377,6 +377,13 @@ fn test_class_type_from_str_invalid() {
     );
 }
 
+/// Returns the body of the Go struct named `name`.
+fn props_struct<'a>(code: &'a str, name: &str) -> &'a str {
+    let start = code.find(&format!("type {name} struct {{")).unwrap();
+    let end = start + code[start..].find("\n}").unwrap();
+    &code[start..end]
+}
+
 const TEMPLATE_WITH_PARAMS: &str = r#"{
     "AWSTemplateFormatVersion": "2010-09-09",
     "Parameters": {
@@ -417,7 +424,7 @@ fn test_construct_mode_with_props() {
 
     // Should NOT have StackProps
     assert!(
-        !code.contains("cdk.StackProps"),
+        !props_struct(&code, "TestConstructProps").contains("cdk.StackProps"),
         "Construct mode should NOT have StackProps"
     );
 
@@ -484,6 +491,72 @@ fn test_stack_mode_with_props() {
         code.contains("stack,"),
         "Resources should use stack as scope"
     );
+}
+
+const MAIN_TEMPLATE: &str = r#"{
+    "Parameters": {
+        "Stage": { "Type": "String", "Default": "it's \"dev\"" },
+        "Replicas": { "Type": "Number", "Default": "3.5" },
+        "UseCache": { "Type": "String", "AllowedValues": ["true", "false"], "Default": "true" },
+        "NoDefault": { "Type": "String" },
+        "Big": { "Type": "Number", "Default": "99999999999999999999999" },
+        "NotANumber": { "Type": "Number", "Default": "abc" }
+    },
+    "Resources": {
+        "Queue": { "Type": "AWS::SQS::Queue", "Properties": { "QueueName": { "Ref": "Stage" } } }
+    }
+}"#;
+
+#[test]
+fn test_main_creates_the_stack() {
+    let cfn: CloudformationParseTree = serde_json::from_str(MAIN_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("go", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+    let main = &code[code.find("func main()").unwrap()..];
+
+    // The props are passed by pointer, the embedded StackProps is a keyed field (Go doesn't
+    // allow mixing keyed and positional fields), and defaults have the field's pointer type.
+    assert!(
+        main.contains(
+            "\tNewTestStack(app, \"Test\", &TestStackProps{\n\t\tStackProps: cdk.StackProps{\n\t\t\tEnv: env(),\n\t\t},\n"
+        ),
+        "{main}"
+    );
+    for expected in [
+        r#"Stage: jsii.String("it's \"dev\""),"#,
+        "Replicas: jsii.Number(3.5),",
+        "Big: jsii.Number(1e23),",
+        r#"UseCache: "true","#,
+    ] {
+        assert!(main.contains(expected), "missing {expected:?} in:\n{main}");
+    }
+    assert!(!main.contains("NoDefault"), "{main}");
+    assert!(!main.contains("NotANumber"), "{main}");
+}
+
+#[test]
+fn test_main_puts_the_construct_in_a_stack() {
+    let cfn: CloudformationParseTree = serde_json::from_str(MAIN_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("go", &mut output, "TestConstruct", ClassType::Construct)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+    let main = &code[code.find("func main()").unwrap()..];
+
+    // A construct directly under the app has no stack for its resources.
+    for expected in [
+        "\tstack := cdk.NewStack(app, jsii.String(\"TestConstructStack\"), &cdk.StackProps{\n\t\tEnv: env(),\n\t})\n",
+        "\tNewTestConstruct(stack, \"TestConstruct\", &TestConstructProps{\n",
+        "Replicas: jsii.Number(3.5),",
+    ] {
+        assert!(main.contains(expected), "missing {expected:?} in:\n{main}");
+    }
 }
 
 // --- Custom Resource Tests ---
@@ -630,7 +703,7 @@ fn test_special_characters_in_template_strings() {
     let code = String::from_utf8(output).unwrap();
 
     for expected in [
-        r#"Stage: "it's \"dev\"","#,
+        r#"Stage: jsii.String("it's \"dev\""),"#,
         "jsii.String(\"a\u{a0}b\")",
         r#"jsii.String("a\u0000b")"#,
         r#""MY\"VAR": "#,

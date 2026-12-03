@@ -422,27 +422,56 @@ impl Synthesizer for Golang<'_> {
         main_block.newline();
         main_block.line("app := cdk.NewApp(nil)");
         main_block.newline();
-        let split_class_name: Vec<&str> = class_name.split("Stack").collect();
-        main_block.line(format!(
-            "New{class_name}(app, \"{}\", {class_name}Props{{",
-            split_class_name[0]
-        ));
-        match class_type {
+        let props = match class_type {
             ClassType::Stack => {
-                main_block.indent(INDENT).line("cdk.StackProps{");
+                let split_class_name: Vec<&str> = class_name.split("Stack").collect();
+                main_block.line(format!(
+                    "New{class_name}(app, \"{}\", &{class_name}Props{{",
+                    split_class_name[0]
+                ));
+                main_block
+                    .indent(INDENT)
+                    .line("StackProps: cdk.StackProps{");
                 main_block.indent(INDENT).indent(INDENT).line("Env: env(),");
                 main_block.indent(INDENT).line("},");
+                main_block.indent(INDENT)
             }
             ClassType::Construct => {
-                // No StackProps in construct mode
+                // A construct's resources must be in a stack.
+                main_block.line(format!(
+                    "stack := cdk.NewStack(app, jsii.String(\"{class_name}Stack\"), &cdk.StackProps{{"
+                ));
+                main_block.indent(INDENT).line("Env: env(),");
+                main_block.line("})");
+                main_block.line(format!(
+                    "New{class_name}(stack, \"{class_name}\", &{class_name}Props{{"
+                ));
+                main_block.indent(INDENT)
             }
-        }
+        };
         for param in &ir.constructor.inputs {
             if let Some(default_value) = &param.default_value {
-                main_block.indent(INDENT).line(format!(
-                    "{}: {},",
+                let value = match param.constructor_type.as_str() {
+                    "String" => format!("jsii.String({})", go_string(default_value)),
+                    "Number" => match default_value.trim().parse::<f64>() {
+                        // Go reads `1000` as an int constant, which overflows for large values,
+                        // so only small whole numbers are written that way.
+                        Ok(number)
+                            if number.is_finite()
+                                && number.fract() == 0.0
+                                && number.abs() < 1e15 =>
+                        {
+                            format!("jsii.Number({number})")
+                        }
+                        Ok(number) if number.is_finite() => format!("jsii.Number({number:?})"),
+                        _ => continue,
+                    },
+                    // Other parameter types are `interface{}` fields.
+                    _ => go_string(default_value),
+                };
+                props.line(format!(
+                    "{}: {value},",
                     golang_identifier(&param.name, IdentifierKind::Exported),
-                    go_string(default_value)
                 ));
             }
         }
