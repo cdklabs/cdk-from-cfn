@@ -7,7 +7,7 @@ use crate::synthesizer::ClassType;
 use crate::CloudformationParseTree;
 use std::str::FromStr;
 
-use super::synthesize_condition_recursive;
+use super::{escape_str, synthesize_condition_recursive};
 
 #[test]
 fn test_invalid_organization() {
@@ -898,4 +898,131 @@ fn test_cfn_parameter_keeps_constraints() {
     ] {
         assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
     }
+}
+
+#[test]
+fn test_escape_str_plain_and_quotes() {
+    assert_eq!("hello", escape_str("hello"));
+    assert_eq!(r"it\'s", escape_str("it's"));
+    assert_eq!(r#"say \"hi\""#, escape_str(r#"say "hi""#));
+    assert_eq!(r"a\\b", escape_str(r"a\b"));
+}
+
+#[test]
+fn test_escape_str_whitespace_escapes() {
+    assert_eq!(r"a\nb\r\tc", escape_str("a\nb\r\tc"));
+}
+
+#[test]
+fn test_escape_str_uses_python_unicode_escapes() {
+    // Rust's `escape_debug` would emit `\u{200b}`, which is not valid Python.
+    assert_eq!(r"\u200b", escape_str("\u{200b}"));
+    assert_eq!(r"\x1b", escape_str("\u{1b}"));
+    assert_eq!(r"\U000e0001", escape_str("\u{e0001}"));
+    assert!(!escape_str("\u{200b}\u{1b}\u{feff}").contains('{'));
+}
+
+#[test]
+fn test_escape_str_nul_is_not_octal_ambiguous() {
+    // `\0` followed by a digit would be read by Python as an octal escape.
+    assert_eq!(r"\x001", escape_str("\u{0}1"));
+}
+
+#[test]
+fn test_escape_str_keeps_printable_unicode() {
+    assert_eq!("héllo ✓", escape_str("héllo ✓"));
+}
+
+#[test]
+fn test_parameter_description_is_escaped() {
+    let template = r#"{
+        "Parameters": {
+            "Name": {
+                "Type": "String",
+                "NoEcho": "true",
+                "Default": "x",
+                "Description": "It's a \\ path\nsecond line"
+            }
+        },
+        "Resources": {
+            "Bucket": { "Type": "AWS::S3::Bucket" }
+        }
+    }"#;
+    let cfn: CloudformationParseTree = serde_json::from_str(template).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("python", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    assert!(
+        code.contains(r"description = 'It\'s a \\ path\nsecond line',"),
+        "got:\n{code}"
+    );
+}
+
+const CONDITION_STRINGS_TEMPLATE: &str = r#"{
+    "Parameters": {
+        "Names": { "Type": "String" }
+    },
+    "Conditions": {
+        "IsQuoted": {
+            "Fn::Equals": [
+                { "Fn::Select": ["0", { "Fn::Split": [",", { "Ref": "Names" }] }] },
+                "it's"
+            ]
+        }
+    },
+    "Resources": {
+        "Queue": {
+            "Type": "AWS::SQS::Queue",
+            "Condition": "IsQuoted"
+        }
+    }
+}"#;
+
+#[test]
+fn test_condition_strings_are_escaped_but_generated_code_is_not() {
+    let cfn: CloudformationParseTree = serde_json::from_str(CONDITION_STRINGS_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("python", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    // The split operand is already Python (`props['names']`), so its quotes must stay as they are.
+    assert!(code.contains("props['names'].split(',')"), "got:\n{code}");
+    // A literal in a condition is escaped like any other string literal.
+    assert!(code.contains(r"== 'it\'s'"), "got:\n{code}");
+}
+
+const MAPPING_STRINGS_TEMPLATE: &str = r#"{
+    "Mappings": {
+        "Quoted": {
+            "k": { "v": "it's", "path": "c:\temp", "list": ["a'b", "c:\temp"] }
+        }
+    },
+    "Resources": {
+        "Queue": { "Type": "AWS::SQS::Queue" }
+    }
+}"#;
+
+#[test]
+fn test_mapping_values_are_escaped() {
+    let cfn: CloudformationParseTree = serde_json::from_str(MAPPING_STRINGS_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("python", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    assert!(code.contains(r"'v': 'it\'s',"), "got:\n{code}");
+    assert!(code.contains(r"'path': 'c:\temp',"), "got:\n{code}");
+    assert!(
+        code.contains(r"'list': ['a\'b','c:\temp'],"),
+        "got:\n{code}"
+    );
 }
