@@ -1026,3 +1026,92 @@ fn test_mapping_values_are_escaped() {
         "got:\n{code}"
     );
 }
+
+fn synthesize_python(template: &str) -> String {
+    let cfn: CloudformationParseTree = serde_json::from_str(template).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("python", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    String::from_utf8(output).unwrap()
+}
+
+#[test]
+fn test_custom_resource_property_names_are_escaped() {
+    let code = synthesize_python(
+        r#"{
+        "Resources": {
+            "Thing": {
+                "Type": "Custom::Thing",
+                "Properties": {
+                    "ServiceToken": "arn:aws:lambda:us-east-1:123456789012:function:f",
+                    "it's \"q\"": "v"
+                }
+            }
+        }
+    }"#,
+    );
+
+    assert!(
+        code.contains(r#"add_property_override('it\'s \"q\"', 'v')"#),
+        "got:\n{code}"
+    );
+}
+
+#[test]
+fn test_custom_resource_property_names_are_escaped_when_conditional() {
+    let code = synthesize_python(
+        r#"{
+        "Conditions": { "C": { "Fn::Equals": ["a", "a"] } },
+        "Resources": {
+            "Thing": {
+                "Type": "Custom::Thing",
+                "Condition": "C",
+                "Properties": {
+                    "ServiceToken": "arn:aws:lambda:us-east-1:123456789012:function:f",
+                    "line1\nline2": "v"
+                }
+            }
+        }
+    }"#,
+    );
+
+    assert!(
+        code.contains(r"add_property_override('line1\nline2', 'v')"),
+        "got:\n{code}"
+    );
+}
+
+#[test]
+fn test_template_description_cannot_close_the_docstring() {
+    let code = synthesize_python(
+        r#"{
+        "Description": "uses \"\"\" and a \\ and ends with a quote\"",
+        "Resources": { "Bucket": { "Type": "AWS::S3::Bucket" } }
+    }"#,
+    );
+
+    assert!(
+        code.contains(r#"uses \"\"\" and a \\ and ends with a quote\""#),
+        "got:\n{code}"
+    );
+    assert!(!code.contains(r#"uses """"#), "got:\n{code}");
+}
+
+#[test]
+fn test_output_description_cannot_close_the_docstring() {
+    let code = synthesize_python(
+        r#"{
+        "Resources": { "Bucket": { "Type": "AWS::S3::Bucket" } },
+        "Outputs": {
+            "Name": {
+                "Description": "say \"\"\" here\"",
+                "Value": { "Ref": "Bucket" }
+            }
+        }
+    }"#,
+    );
+
+    assert!(code.contains(r#"say \"\"\" here\""#), "got:\n{code}");
+}
