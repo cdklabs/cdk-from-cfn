@@ -1113,5 +1113,11 @@ fn test_output_description_cannot_close_the_docstring() {
     }"#,
     );
 
-    assert!(code.contains(r#"say \"\"\" here\""#), "got:\n{code}");
+    // Escaped in both the docstring and the CfnOutput description line.
+    assert_eq!(
+        code.matches(r#"say \"\"\" here\""#).count(),
+        2,
+        "got:\n{code}"
+    );
+    assert!(!code.contains(r#"say """"#), "got:\n{code}");
 }
