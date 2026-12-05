@@ -790,3 +790,119 @@ fn test_special_characters_in_template_strings() {
         assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
     }
 }
+
+const POINTER_VALUES_TEMPLATE: &str = r#"{
+    "Parameters": {
+        "Stage": { "Type": "String" },
+        "SubnetBits": { "Type": "Number" },
+        "Port": { "Type": "Number" },
+        "ExistingVpc": { "Type": "AWS::EC2::VPC::Id" }
+    },
+    "Mappings": {
+        "Sizes": { "prod": { "Gb": 1000000, "Name": "big" } },
+        "Counts": { "prod": { "Max": 2000000 } }
+    },
+    "Conditions": {
+        "IsProd": { "Fn::Equals": [{ "Ref": "Stage" }, "prod"] }
+    },
+    "Resources": {
+        "Vpc": {
+            "Type": "AWS::EC2::VPC",
+            "Properties": { "CidrBlock": "10.0.0.0/16" }
+        },
+        "Subnet": {
+            "Type": "AWS::EC2::Subnet",
+            "Properties": {
+                "VpcId": { "Ref": "Vpc" },
+                "CidrBlock": { "Fn::Select": [0, { "Fn::Cidr": ["10.0.0.0/16", 2, { "Ref": "SubnetBits" }] }] }
+            }
+        },
+        "Bucket": {
+            "Type": "AWS::S3::Bucket",
+            "Properties": {
+                "BucketName": { "Fn::Sub": "${AWS::StackName}-${Stage}-${Vpc}" },
+                "ObjectLockConfiguration": {
+                    "ObjectLockEnabled": {
+                        "Fn::Sub": [
+                            "${ExistingVpc}:${Port}:${Gb}:${Name}:${Max}",
+                            {
+                                "Max": { "Fn::FindInMap": ["Counts", "prod", "Max"] },
+                                "Gb": { "Fn::FindInMap": ["Sizes", "prod", "Gb"] },
+                                "Name": { "Fn::FindInMap": ["Sizes", "prod", "Name"] }
+                            }
+                        ]
+                    }
+                },
+                "Tags": [{
+                    "Key": "Env",
+                    "Value": {
+                        "Fn::Sub": [
+                            "env-${Env}",
+                            { "Env": { "Fn::If": ["IsProd", "prod", { "Ref": "Stage" }] } }
+                        ]
+                    }
+                }]
+            }
+        }
+    }
+}"#;
+
+#[test]
+fn test_sub_and_cidr_dereference_values() {
+    let cfn: CloudformationParseTree = serde_json::from_str(POINTER_VALUES_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("go", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    for expected in [
+        r#"fmt.Sprintf("%v-%v-%v", *stack.StackName(), *props.Stage, *vpc.Ref())"#,
+        r#"fmt.Sprintf("env-%v", *ifCondition("#,
+        r#"fmt.Sprintf("%v", cfnString(props.SubnetBits))"#,
+        r#"fmt.Sprintf("%v:%v:%v:%v:%v", cfnString(props.ExistingVpc), cfnString(props.Port), cfnString(sizes["prod"]["Gb"]), cfnString(sizes["prod"]["Name"]), cfnString(counts["prod"]["Max"]))"#,
+    ] {
+        assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+    }
+}
+
+const SUB_MAPPING_TYPES_TEMPLATE: &str = r#"{
+    "Mappings": {
+        "Amis": { "prod": { "Id": "ami-123" } },
+        "Flags": { "prod": { "Enabled": true } },
+        "Zones": { "prod": { "Names": ["a", "b"] } }
+    },
+    "Resources": {
+        "Bucket": {
+            "Type": "AWS::S3::Bucket",
+            "Properties": {
+                "BucketName": {
+                    "Fn::Sub": [
+                        "${Ami}-${Enabled}-${Names}",
+                        {
+                            "Ami": { "Fn::FindInMap": ["Amis", "prod", "Id"] },
+                            "Enabled": { "Fn::FindInMap": ["Flags", "prod", "Enabled"] },
+                            "Names": { "Fn::FindInMap": ["Zones", "prod", "Names"] }
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}"#;
+
+#[test]
+fn test_sub_mapping_values_by_leaf_type() {
+    let cfn: CloudformationParseTree = serde_json::from_str(SUB_MAPPING_TYPES_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("go", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    // A list is not valid in Fn::Sub; `Names` only pins the pass-through fallback.
+    let expected = r#"fmt.Sprintf("%v-%v-%v", *amis["prod"]["Id"], cfnString(flags["prod"]["Enabled"]), zones["prod"]["Names"])"#;
+    assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+}

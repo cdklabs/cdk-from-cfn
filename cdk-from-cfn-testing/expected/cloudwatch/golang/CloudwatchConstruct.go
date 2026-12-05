@@ -41,7 +41,7 @@ func NewCloudwatchConstruct(scope constructs.Construct, id string, props *Cloudw
 			EvaluationPeriods: jsii.Number(1),
 			TreatMissingData: jsii.String("notBreaching"),
 			AlarmActions: &[]*string{
-				cdk.Fn_ImportValue(jsii.String(fmt.Sprintf("%vAlarmsTopicArn", props.EnvironmentName))),
+				cdk.Fn_ImportValue(jsii.String(fmt.Sprintf("%vAlarmsTopicArn", *props.EnvironmentName))),
 			},
 		},
 	)
