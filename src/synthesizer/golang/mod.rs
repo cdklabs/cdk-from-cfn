@@ -1053,6 +1053,40 @@ impl ResourceIr {
     }
 }
 
+impl ResourceIr {
+    /// Emits a value passed to `fmt.Sprintf` for `Fn::Sub` or `Fn::Cidr` as
+    /// the text CloudFormation would substitute. Values are pointers in Go,
+    /// and `%v` would print the address.
+    fn emit_golang_text(&self, context: &mut GoContext, output: &CodeBuffer) -> Result<(), Error> {
+        match self {
+            Self::Ref(reference) if reference.is_parameter() => {
+                reference.emit_golang_value(context, output)?
+            }
+            Self::Map(table, tlk, slk) if !ResourceIr::is_deploy_time_lookup(tlk, slk) => {
+                match context.mapping_types.get(table).copied() {
+                    Some("*bool" | "*float64" | "interface{}") => {
+                        context.insert_cfn_string();
+                        output.text(format!("{CFN_STRING}("));
+                        self.emit_golang(context, output, None)?;
+                        output.text(")");
+                    }
+                    Some("*string") => {
+                        output.text("*");
+                        self.emit_golang(context, output, None)?;
+                    }
+                    // A list can't be substituted into a string.
+                    _ => self.emit_golang(context, output, None)?,
+                }
+            }
+            _ => {
+                output.text("*");
+                self.emit_golang(context, output, None)?;
+            }
+        }
+        Ok(())
+    }
+}
+
 impl Reference {
     fn is_parameter(&self) -> bool {
         matches!(self.origin, Origin::Parameter | Origin::CfnParameter)
@@ -1219,7 +1253,7 @@ impl GolangEmitter for ResourceIr {
                     mask => {
                         context.import_fmt();
                         output.text("jsii.String(fmt.Sprintf(\"%v\", ");
-                        mask.emit_golang(context, output, None)?;
+                        mask.emit_golang_text(context, output)?;
                         output.text("))");
                     }
                 }
@@ -1322,7 +1356,7 @@ impl GolangEmitter for ResourceIr {
                         | ResourceIr::String(_) => {}
                         part => {
                             output.text(", ");
-                            part.emit_golang(context, output, None)?;
+                            part.emit_golang_text(context, output)?;
                         }
                     }
                 }
