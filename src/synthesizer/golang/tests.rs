@@ -866,3 +866,43 @@ fn test_sub_and_cidr_dereference_values() {
         assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
     }
 }
+
+const SUB_MAPPING_TYPES_TEMPLATE: &str = r#"{
+    "Mappings": {
+        "Amis": { "prod": { "Id": "ami-123" } },
+        "Flags": { "prod": { "Enabled": true } },
+        "Zones": { "prod": { "Names": ["a", "b"] } }
+    },
+    "Resources": {
+        "Bucket": {
+            "Type": "AWS::S3::Bucket",
+            "Properties": {
+                "BucketName": {
+                    "Fn::Sub": [
+                        "${Ami}-${Enabled}-${Names}",
+                        {
+                            "Ami": { "Fn::FindInMap": ["Amis", "prod", "Id"] },
+                            "Enabled": { "Fn::FindInMap": ["Flags", "prod", "Enabled"] },
+                            "Names": { "Fn::FindInMap": ["Zones", "prod", "Names"] }
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}"#;
+
+#[test]
+fn test_sub_mapping_values_by_leaf_type() {
+    let cfn: CloudformationParseTree = serde_json::from_str(SUB_MAPPING_TYPES_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("go", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    // A list is not valid in Fn::Sub; `Names` only pins the pass-through fallback.
+    let expected = r#"fmt.Sprintf("%v-%v-%v", *amis["prod"]["Id"], cfnString(flags["prod"]["Enabled"]), zones["prod"]["Names"])"#;
+    assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+}
