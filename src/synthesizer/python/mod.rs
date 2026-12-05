@@ -78,7 +78,7 @@ impl Synthesizer for Python {
 
         if let Some(description) = &ir.description {
             let comment = code.pydoc();
-            comment.line(description.to_owned());
+            comment.line(escape_docstring(description));
         }
         let class = code.indent_with_options(IndentOptions {
             indent: INDENT,
@@ -253,7 +253,7 @@ impl Synthesizer for Python {
                 let cond = op.condition.as_ref().map(|s| snake_case(s));
                 if let Some(description) = &op.description {
                     let comment = ctor.pydoc();
-                    comment.line(description.to_owned());
+                    comment.line(escape_docstring(description));
                 }
                 if let Some(cond) = &cond {
                     ctor.text(format!("self.{var_name} = "));
@@ -648,7 +648,10 @@ fn emit_custom_resource(
         }
         for (name, value) in &reference.properties {
             if name != "ServiceToken" {
-                indented.text(format!("{var_name}.add_property_override('{name}', "));
+                indented.text(format!(
+                    "{var_name}.add_property_override('{}', ",
+                    escape_str(name)
+                ));
                 emit_resource_ir(context, &indented, value, Some(")\n"));
             }
         }
@@ -661,7 +664,10 @@ fn emit_custom_resource(
         }
         for (name, value) in &reference.properties {
             if name != "ServiceToken" {
-                output.text(format!("{var_name}.add_property_override('{name}', "));
+                output.text(format!(
+                    "{var_name}.add_property_override('{}', ",
+                    escape_str(name)
+                ));
                 emit_resource_ir(context, output, value, Some(")\n"));
             }
         }
@@ -971,6 +977,13 @@ fn escape_str(text: &str) -> String {
         }
     }
     out
+}
+
+/// Escapes text for the inside of a triple-quoted docstring. Every `"` is escaped
+/// so a description can neither end the docstring early nor leave a stray quote
+/// next to the closing delimiter.
+fn escape_docstring(text: &str) -> String {
+    text.replace('\\', "\\\\").replace('"', "\\\"")
 }
 
 /// Escapes text for the inside of a triple-quoted Python f-string. Every `"` is
