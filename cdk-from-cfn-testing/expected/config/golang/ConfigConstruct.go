@@ -34,7 +34,7 @@ func NewConfigConstruct(scope constructs.Construct, id string, props *ConfigCons
 		construct,
 		jsii.String("ConfigBucket"),
 		&s3.CfnBucketProps{
-			BucketName: jsii.String(fmt.Sprintf("cdk-from-cfn-e2e-test-config-bucket-%v-%v", cdk.Stack_Of(construct).Account(), cdk.Stack_Of(construct).Region())),
+			BucketName: jsii.String(fmt.Sprintf("cdk-from-cfn-e2e-test-config-bucket-%v-%v", *cdk.Stack_Of(construct).Account(), *cdk.Stack_Of(construct).Region())),
 		},
 	)
 
