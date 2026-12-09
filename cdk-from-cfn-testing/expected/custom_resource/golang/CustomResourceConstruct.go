@@ -45,7 +45,7 @@ func NewCustomResourceConstruct(scope constructs.Construct, id string, props *Cu
 			Runtime: jsii.String("python3.9"),
 			Handler: jsii.String("index.handler"),
 			Role: lambdaRole.AttrArn(),
-			Code: &CodeProperty{
+			Code: &lambda.CfnFunction_CodeProperty{
 				ZipFile: jsii.String("def handler(event, context):\n  return {'Status': 'SUCCESS', 'Data': {'Endpoint': 'test-endpoint'}}\n"),
 			},
 		},
@@ -77,10 +77,10 @@ func NewCustomResourceConstruct(scope constructs.Construct, id string, props *Cu
 			Runtime: jsii.String("python3.9"),
 			Handler: jsii.String("index.handler"),
 			Role: lambdaRole.AttrArn(),
-			Code: &CodeProperty{
+			Code: &lambda.CfnFunction_CodeProperty{
 				ZipFile: jsii.String("def handler(event, context):\n  pass\n"),
 			},
-			Environment: &EnvironmentProperty{
+			Environment: &lambda.CfnFunction_EnvironmentProperty{
 				Variables: map[string]interface{} {
 					"DB_ENDPOINT": myCustomResource.GetAtt(jsii.String("Endpoint")).ToString(),
 					"CFN_RESULT": cfnCustomResource.GetAtt(jsii.String("Result")).ToString(),

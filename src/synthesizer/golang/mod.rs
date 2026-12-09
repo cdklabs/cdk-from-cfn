@@ -1178,9 +1178,8 @@ impl GolangEmitter for ResourceIr {
                             match name.as_ref() {
                                 "CfnTag" => "&cdk.CfnTag{".into(),
                                 name => {
-                                    let name =
-                                        &context.schema.type_named(name).unwrap().name.golang.name;
-                                    format!("&{}{{", name.split('_').next_back().unwrap()).into()
+                                    let name = &context.schema.type_named(name).unwrap().name.golang;
+                                    format!("&{}.{}{{", name.package, name.name).into()
                                 }
                             }
                         }

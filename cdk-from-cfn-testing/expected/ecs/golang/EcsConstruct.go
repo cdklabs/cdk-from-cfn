@@ -75,10 +75,10 @@ func NewEcsConstruct(scope constructs.Construct, id string, props *EcsConstructP
 			ExecutionRoleArn: ecsTaskExecutionRole.AttrArn(),
 			TaskRoleArn: backendEcsTaskRole.AttrArn(),
 			ContainerDefinitions: &[]interface{}{
-				&ContainerDefinitionProperty{
+				&ecs.CfnTaskDefinition_ContainerDefinitionProperty{
 					Name: jsii.String("main"),
 					Image: jsii.String("nginx"),
-					LogConfiguration: &LogConfigurationProperty{
+					LogConfiguration: &ecs.CfnTaskDefinition_LogConfigurationProperty{
 						Options: map[string]interface{} {
 							"awslogs-group": jsii.String("/aws/ecs/test/main"),
 							"awslogs-region": jsii.String("ap-northeast-1"),

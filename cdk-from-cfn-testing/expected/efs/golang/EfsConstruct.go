@@ -304,7 +304,7 @@ func NewEfsConstruct(scope constructs.Construct, id string, props *EfsConstructP
 		&efs.CfnFileSystemProps{
 			PerformanceMode: jsii.String("generalPurpose"),
 			FileSystemTags: &[]interface{}{
-				&ElasticFileSystemTagProperty{
+				&efs.CfnFileSystem_ElasticFileSystemTagProperty{
 					Key: jsii.String("Name"),
 					Value: props.VolumeName,
 				},
@@ -398,13 +398,13 @@ func NewEfsConstruct(scope constructs.Construct, id string, props *EfsConstructP
 			VpcId: vpc.Ref(),
 			GroupDescription: jsii.String("Enable SSH access via port 22"),
 			SecurityGroupIngress: &[]interface{}{
-				&IngressProperty{
+				&ec2.CfnSecurityGroup_IngressProperty{
 					IpProtocol: jsii.String("tcp"),
 					FromPort: jsii.Number(22),
 					ToPort: jsii.Number(22),
 					CidrIp: props.SshLocation,
 				},
-				&IngressProperty{
+				&ec2.CfnSecurityGroup_IngressProperty{
 					IpProtocol: jsii.String("tcp"),
 					FromPort: jsii.Number(80),
 					ToPort: jsii.Number(80),
@@ -421,7 +421,7 @@ func NewEfsConstruct(scope constructs.Construct, id string, props *EfsConstructP
 			VpcId: vpc.Ref(),
 			GroupDescription: jsii.String("Security group for mount target"),
 			SecurityGroupIngress: &[]interface{}{
-				&IngressProperty{
+				&ec2.CfnSecurityGroup_IngressProperty{
 					IpProtocol: jsii.String("tcp"),
 					FromPort: jsii.Number(2049),
 					ToPort: jsii.Number(2049),
