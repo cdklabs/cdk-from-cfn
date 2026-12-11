@@ -20,7 +20,7 @@ jobs:
       # Dependabot keeps this tag current, and each generator release ships the
       # latest @aws-cdk/aws-service-spec.
       - name: Regenerate the patched CDK schema
-        uses: cdklabs/cdk-patched-schema-generator@v0.0.331
+        uses: cdklabs/cdk-patched-schema-generator@v0.0.332
         with:
           output-path: src/specification
 
