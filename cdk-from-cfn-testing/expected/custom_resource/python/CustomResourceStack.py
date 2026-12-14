@@ -53,6 +53,7 @@ class CustomResourceStack(Stack):
       'critical',
     ])
     myCustomResource.cfn_options.deletion_policy = cdk.CfnDeletionPolicy.RETAIN
+    myCustomResource.cfn_options.update_replace_policy = cdk.CfnDeletionPolicy.DELETE
     myCustomResource.add_dependency(backingLambda)
 
     consumerLambda = aws_lambda.CfnFunction(self, 'ConsumerLambda',

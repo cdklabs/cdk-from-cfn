@@ -56,6 +56,7 @@ class CustomResourceConstruct extends Construct {
                 "critical"));
         myCustomResource.addDependency(backingLambda);
         myCustomResource.getCfnOptions().setDeletionPolicy(CfnDeletionPolicy.RETAIN);
+        myCustomResource.getCfnOptions().setUpdateReplacePolicy(CfnDeletionPolicy.DELETE);
 
         CfnFunction consumerLambda = CfnFunction.Builder.create(this, "ConsumerLambda")
                 .runtime("python3.9")

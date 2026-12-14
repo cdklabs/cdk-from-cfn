@@ -603,6 +603,12 @@ fn emit_custom_resource(
         ));
     }
 
+    if let Some(update_replace_policy) = &resource.update_replace_policy {
+        output.line(format!(
+            "{var_name}.CfnOptions().SetUpdateReplacePolicy(cdk.CfnDeletionPolicy_{update_replace_policy})"
+        ));
+    }
+
     // Handle Metadata
     if let Some(metadata) = &resource.metadata {
         output.text(format!("{var_name}.CfnOptions().SetMetadata("));

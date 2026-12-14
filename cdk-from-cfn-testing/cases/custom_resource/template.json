@@ -38,6 +38,7 @@
         "MyCustomResource": {
             "Type": "Custom::DatabaseSetup",
             "DeletionPolicy": "Retain",
+            "UpdateReplacePolicy": "Delete",
             "DependsOn": [
                 "BackingLambda"
             ],

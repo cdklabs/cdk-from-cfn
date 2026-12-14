@@ -54,6 +54,7 @@ export class CustomResourceStack extends cdk.Stack {
       'critical',
     ]);
     myCustomResource.cfnOptions.deletionPolicy = cdk.CfnDeletionPolicy.RETAIN;
+    myCustomResource.cfnOptions.updateReplacePolicy = cdk.CfnDeletionPolicy.DELETE;
     myCustomResource.addDependency(backingLambda);
 
     const consumerLambda = new lambda.CfnFunction(this, 'ConsumerLambda', {

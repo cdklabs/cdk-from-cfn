@@ -68,6 +68,7 @@ func NewCustomResourceConstruct(scope constructs.Construct, id string, props *Cu
 		jsii.String("critical"),
 	})
 	myCustomResource.CfnOptions().SetDeletionPolicy(cdk.CfnDeletionPolicy_RETAIN)
+	myCustomResource.CfnOptions().SetUpdateReplacePolicy(cdk.CfnDeletionPolicy_DELETE)
 	myCustomResource.AddDependency(backingLambda)
 
 	lambda.NewCfnFunction(

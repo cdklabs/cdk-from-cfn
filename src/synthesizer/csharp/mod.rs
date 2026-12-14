@@ -493,6 +493,12 @@ fn emit_cfn_options(
         ));
     }
 
+    if let Some(update_replace_policy) = &resource.update_replace_policy {
+        output.line(format!(
+            "{var_name}.CfnOptions.UpdateReplacePolicy = CfnDeletionPolicy.{update_replace_policy};"
+        ));
+    }
+
     if let Some(metadata) = &resource.metadata {
         output.text(format!("{var_name}.CfnOptions.Metadata = "));
         metadata.emit_csharp(output, schema, class_type)?;

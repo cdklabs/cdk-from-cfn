@@ -28,6 +28,7 @@ fn test_parse_tree_basics() {
         metadata: Option::None,
         update_policy: Option::None,
         deletion_policy: Option::None,
+        update_replace_policy: Option::None,
         depends_on: vec![],
         resource_type: "AWS::IAM::Role".into(),
         properties: map! {
@@ -62,6 +63,7 @@ fn test_basic_parse_tree_with_condition() {
         metadata: Option::None,
         update_policy: Option::None,
         deletion_policy: Option::None,
+        update_replace_policy: Option::None,
         depends_on: vec![],
         resource_type: "AWS::IAM::Role".into(),
         properties: map! {
@@ -100,6 +102,7 @@ fn test_basic_parse_tree_with_metadata() {
         })),
         update_policy: Option::None,
         deletion_policy: Option::None,
+        update_replace_policy: Option::None,
         depends_on: vec![],
         resource_type: "AWS::IAM::Role".into(),
         properties: map! {
@@ -114,11 +117,12 @@ fn test_basic_parse_tree_with_metadata() {
 }
 
 #[test]
-fn test_parse_tree_basics_with_deletion_policy() {
+fn test_parse_tree_basics_with_deletion_and_update_replace_policy() {
     let resource_template = json!({
         "LogicalResource": {
             "Type": "AWS::IAM::Role",
             "DeletionPolicy": "Retain",
+            "UpdateReplacePolicy": "Delete",
             "Properties": {
                 "RoleName": "bob",
                 "AssumeTime": 20,
@@ -134,6 +138,7 @@ fn test_parse_tree_basics_with_deletion_policy() {
         metadata: Option::None,
         update_policy: Option::None,
         deletion_policy: Option::Some(DeletionPolicy::Retain),
+        update_replace_policy: Option::Some(DeletionPolicy::Delete),
         depends_on: vec![],
         resource_type: "AWS::IAM::Role".into(),
         properties: map! {
@@ -166,6 +171,7 @@ fn test_parse_tree_sub_str() {
         metadata: Option::None,
         update_policy: Option::None,
         deletion_policy: Option::None,
+        update_replace_policy: Option::None,
         depends_on: vec![],
         resource_type: "AWS::IAM::Role".into(),
         properties: map! {
@@ -193,6 +199,7 @@ fn test_parse_tree_yaml_codes() {
         metadata: Option::None,
         update_policy: Option::None,
         deletion_policy: Option::None,
+        update_replace_policy: Option::None,
         depends_on: vec![],
         resource_type: "AWS::IAM::Role".into(),
         properties: map! {
@@ -220,6 +227,7 @@ fn test_parse_get_attr_shorthand() {
         metadata: Option::None,
         update_policy: Option::None,
         deletion_policy: Option::None,
+        update_replace_policy: Option::None,
         depends_on: vec![],
         resource_type: "AWS::IAM::Role".into(),
         properties: map! {

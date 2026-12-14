@@ -84,6 +84,7 @@ class SimpleStack(Stack):
           visibility_timeout = 120,
         )
     queue.cfn_options.deletion_policy = cdk.CfnDeletionPolicy.RETAIN_EXCEPT_ON_CREATE
+    queue.cfn_options.update_replace_policy = cdk.CfnDeletionPolicy.RETAIN
 
     bucket = s3.CfnBucket(self, 'Bucket',
           access_control = 'Private',
@@ -108,6 +109,7 @@ class SimpleStack(Stack):
         'CostCenter': 1337,
       }
       bucket.cfn_options.deletion_policy = cdk.CfnDeletionPolicy.DELETE
+      bucket.cfn_options.update_replace_policy = cdk.CfnDeletionPolicy.RETAIN
       bucket.add_dependency(queue)
 
     # Outputs

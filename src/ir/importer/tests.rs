@@ -15,6 +15,7 @@ fn test_invalid_resource_type_name() {
         depends_on: vec![],
         update_policy: Option::None,
         deletion_policy: Option::None,
+        update_replace_policy: Option::None,
         properties: IndexMap::new(),
     };
     let parse_tree = IndexMap::from([("Resource".to_string(), resource_attributes)]);

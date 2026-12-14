@@ -672,6 +672,12 @@ fn emit_resource_attributes(
         ));
     }
 
+    if let Some(update_replace_policy) = &reference.update_replace_policy {
+        output.line(format!(
+            "{var_name}.cfnOptions.updateReplacePolicy = cdk.CfnDeletionPolicy.{update_replace_policy};"
+        ));
+    }
+
     if !reference.dependencies.is_empty() {
         for dependency in &reference.dependencies {
             output.line(format!(
