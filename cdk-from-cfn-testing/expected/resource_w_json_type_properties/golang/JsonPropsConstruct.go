@@ -37,7 +37,7 @@ func NewJsonPropsConstruct(scope constructs.Construct, id string, props *JsonPro
 		jsii.String("MyRDMessageQueueGroup"),
 		&iam.CfnGroupProps{
 			Policies: &[]interface{}{
-				&PolicyProperty{
+				&iam.CfnGroup_PolicyProperty{
 					PolicyName: jsii.String("MyQueueGroupPolicy"),
 					PolicyDocument: map[string]interface{} {
 						"Statement": &[]interface{}{

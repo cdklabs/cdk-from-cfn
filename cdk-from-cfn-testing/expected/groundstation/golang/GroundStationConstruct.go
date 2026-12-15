@@ -172,7 +172,7 @@ func NewGroundStationConstruct(scope constructs.Construct, id string, props *Gro
 			GroupDescription: jsii.String("AWS Ground Station receiver instance security group."),
 			VpcId: props.VpcId,
 			SecurityGroupIngress: &[]interface{}{
-				&IngressProperty{
+				&ec2.CfnSecurityGroup_IngressProperty{
 					IpProtocol: jsii.String("tcp"),
 					FromPort: jsii.Number(22),
 					ToPort: jsii.Number(22),
@@ -188,23 +188,23 @@ func NewGroundStationConstruct(scope constructs.Construct, id string, props *Gro
 		jsii.String("SnppJpssDownlinkDemodDecodeAntennaConfig"),
 		&ground_station.CfnConfigProps{
 			Name: jsii.String("JPSS1 Downlink Demod Decode Antenna Config"),
-			ConfigData: &ConfigDataProperty{
-				AntennaDownlinkDemodDecodeConfig: &AntennaDownlinkDemodDecodeConfigProperty{
-					SpectrumConfig: &SpectrumConfigProperty{
-						CenterFrequency: &FrequencyProperty{
+			ConfigData: &ground_station.CfnConfig_ConfigDataProperty{
+				AntennaDownlinkDemodDecodeConfig: &ground_station.CfnConfig_AntennaDownlinkDemodDecodeConfigProperty{
+					SpectrumConfig: &ground_station.CfnConfig_SpectrumConfigProperty{
+						CenterFrequency: &ground_station.CfnConfig_FrequencyProperty{
 							Value: jsii.Number(7812),
 							Units: jsii.String("MHz"),
 						},
 						Polarization: jsii.String("RIGHT_HAND"),
-						Bandwidth: &FrequencyBandwidthProperty{
+						Bandwidth: &ground_station.CfnConfig_FrequencyBandwidthProperty{
 							Value: jsii.Number(30),
 							Units: jsii.String("MHz"),
 						},
 					},
-					DemodulationConfig: &DemodulationConfigProperty{
+					DemodulationConfig: &ground_station.CfnConfig_DemodulationConfigProperty{
 						UnvalidatedJson: jsii.String("{ \"type\":\"QPSK\", \"qpsk\":{ \"carrierFrequencyRecovery\":{ \"centerFrequency\":{ \"value\":7812, \"units\":\"MHz\" }, \"range\":{ \"value\":250, \"units\":\"kHz\" } }, \"symbolTimingRecovery\":{ \"symbolRate\":{ \"value\":15, \"units\":\"Msps\" }, \"range\":{ \"value\":0.75, \"units\":\"ksps\" }, \"matchedFilter\":{ \"type\":\"ROOT_RAISED_COSINE\", \"rolloffFactor\":0.5 } } } }"),
 					},
-					DecodeConfig: &DecodeConfigProperty{
+					DecodeConfig: &ground_station.CfnConfig_DecodeConfigProperty{
 						UnvalidatedJson: jsii.String("{ \"edges\":[ { \"from\":\"I-Ingress\", \"to\":\"IQ-Recombiner\" }, { \"from\":\"Q-Ingress\", \"to\":\"IQ-Recombiner\" }, { \"from\":\"IQ-Recombiner\", \"to\":\"CcsdsViterbiDecoder\" }, { \"from\":\"CcsdsViterbiDecoder\", \"to\":\"NrzmDecoder\" }, { \"from\":\"NrzmDecoder\", \"to\":\"UncodedFramesEgress\" } ], \"nodeConfigs\":{ \"I-Ingress\":{ \"type\":\"CODED_SYMBOLS_INGRESS\", \"codedSymbolsIngress\":{ \"source\":\"I\" } }, \"Q-Ingress\":{ \"type\":\"CODED_SYMBOLS_INGRESS\", \"codedSymbolsIngress\":{ \"source\":\"Q\" } }, \"IQ-Recombiner\":{ \"type\":\"IQ_RECOMBINER\" }, \"CcsdsViterbiDecoder\":{ \"type\":\"CCSDS_171_133_VITERBI_DECODER\", \"ccsds171133ViterbiDecoder\":{ \"codeRate\":\"ONE_HALF\" } }, \"NrzmDecoder\":{ \"type\":\"NRZ_M_DECODER\" }, \"UncodedFramesEgress\":{ \"type\":\"UNCODED_FRAMES_EGRESS\" } } }"),
 					},
 				},
@@ -217,8 +217,8 @@ func NewGroundStationConstruct(scope constructs.Construct, id string, props *Gro
 		jsii.String("TrackingConfig"),
 		&ground_station.CfnConfigProps{
 			Name: jsii.String("JPSS1 Tracking Config"),
-			ConfigData: &ConfigDataProperty{
-				TrackingConfig: &TrackingConfigProperty{
+			ConfigData: &ground_station.CfnConfig_ConfigDataProperty{
+				TrackingConfig: &ground_station.CfnConfig_TrackingConfigProperty{
 					Autotrack: jsii.String("PREFERRED"),
 				},
 			},
@@ -234,7 +234,7 @@ func NewGroundStationConstruct(scope constructs.Construct, id string, props *Gro
 				props.SatelliteName,
 			}),
 			Subscription: &[]interface{}{
-				&SubscriptionProperty{
+				&sns.CfnTopic_SubscriptionProperty{
 					Endpoint: props.NotificationEmail,
 					Protocol: jsii.String("email"),
 				},
@@ -452,16 +452,16 @@ func NewGroundStationConstruct(scope constructs.Construct, id string, props *Gro
 			KeyName: props.SshKeyName,
 			Monitoring: jsii.Bool(true),
 			NetworkInterfaces: &[]interface{}{
-				&NetworkInterfaceProperty{
+				&ec2.CfnInstance_NetworkInterfaceProperty{
 					NetworkInterfaceId: receiverInstanceNetworkInterfacePublic.Ref(),
 					DeviceIndex: jsii.String("0"),
 					DeleteOnTermination: jsii.Bool(false),
 				},
 			},
 			BlockDeviceMappings: &[]interface{}{
-				&BlockDeviceMappingProperty{
+				&ec2.CfnInstance_BlockDeviceMappingProperty{
 					DeviceName: jsii.String("/dev/xvda"),
-					Ebs: &EbsProperty{
+					Ebs: &ec2.CfnInstance_EbsProperty{
 						VolumeType: jsii.String("gp2"),
 						VolumeSize: jsii.Number(100),
 					},
@@ -485,8 +485,8 @@ func NewGroundStationConstruct(scope constructs.Construct, id string, props *Gro
 		jsii.String("S3RecordingConfig"),
 		&ground_station.CfnConfigProps{
 			Name: jsii.String("JPSS1 Recording Config"),
-			ConfigData: &ConfigDataProperty{
-				S3RecordingConfig: &S3RecordingConfigProperty{
+			ConfigData: &ground_station.CfnConfig_ConfigDataProperty{
+				S3RecordingConfig: &ground_station.CfnConfig_S3RecordingConfigProperty{
 					BucketArn: cdk.Fn_Join(jsii.String(""), &[]*string{
 						jsii.String("arn:aws:s3:::"),
 						props.GroundStationS3DataDeliveryBucketName,
@@ -577,7 +577,7 @@ func NewGroundStationConstruct(scope constructs.Construct, id string, props *Gro
 			MinimumViableContactDurationSeconds: jsii.Number(180),
 			TrackingConfigArn: trackingConfig.Ref(),
 			DataflowEdges: &[]interface{}{
-				&DataflowEdgeProperty{
+				&ground_station.CfnMissionProfile_DataflowEdgeProperty{
 					Source: cdk.Fn_Join(jsii.String("/"), &[]*string{
 						snppJpssDownlinkDemodDecodeAntennaConfig.Ref(),
 						jsii.String("UncodedFramesEgress"),
@@ -618,7 +618,7 @@ func NewGroundStationConstruct(scope constructs.Construct, id string, props *Gro
 		construct,
 		jsii.String("LambdaFunctionStartRtstps"),
 		&lambda.CfnFunctionProps{
-			Environment: &EnvironmentProperty{
+			Environment: &lambda.CfnFunction_EnvironmentProperty{
 				Variables: map[string]interface{} {
 					"RtstpsInstance": receiverInstance.Ref(),
 				},
@@ -628,7 +628,7 @@ func NewGroundStationConstruct(scope constructs.Construct, id string, props *Gro
 			MemorySize: jsii.Number(512),
 			Timeout: jsii.Number(300),
 			Role: groundStationS3ddLambdaRole.AttrArn(),
-			Code: &CodeProperty{
+			Code: &lambda.CfnFunction_CodeProperty{
 				S3Bucket: props.SoftwareS3Bucket,
 				S3Key: jsii.String("software/RT-STPS/lambda.zip"),
 			},
@@ -650,7 +650,7 @@ func NewGroundStationConstruct(scope constructs.Construct, id string, props *Gro
 			},
 			State: jsii.String("ENABLED"),
 			Targets: &[]interface{}{
-				&TargetProperty{
+				&events.CfnRule_TargetProperty{
 					Arn: lambdaFunctionStartRtstps.AttrArn(),
 					Id: jsii.String("LambdaFunctionStartRtstps"),
 				},

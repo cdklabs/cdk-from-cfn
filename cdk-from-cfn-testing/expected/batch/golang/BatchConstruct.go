@@ -80,7 +80,7 @@ func NewBatchConstruct(scope constructs.Construct, id string, props *BatchConstr
 		jsii.String("JobDefinition"),
 		&batch.CfnJobDefinitionProps{
 			Type: jsii.String("container"),
-			ContainerProperties: &ContainerPropertiesProperty{
+			ContainerProperties: &batch.CfnJobDefinition_ContainerPropertiesProperty{
 				Image: cdk.Fn_Join(jsii.String(""), &[]*string{
 					jsii.String("137112412989.dkr.ecr."),
 					cdk.Stack_Of(construct).Region(),
@@ -93,7 +93,7 @@ func NewBatchConstruct(scope constructs.Construct, id string, props *BatchConstr
 					jsii.String("Hello world"),
 				},
 			},
-			RetryStrategy: &RetryStrategyProperty{
+			RetryStrategy: &batch.CfnJobDefinition_RetryStrategyProperty{
 				Attempts: jsii.Number(1),
 			},
 		},
@@ -158,7 +158,7 @@ func NewBatchConstruct(scope constructs.Construct, id string, props *BatchConstr
 		jsii.String("ComputeEnvironment"),
 		&batch.CfnComputeEnvironmentProps{
 			Type: jsii.String("MANAGED"),
-			ComputeResources: &ComputeResourcesProperty{
+			ComputeResources: &batch.CfnComputeEnvironment_ComputeResourcesProperty{
 				Type: jsii.String("EC2"),
 				MinvCpus: jsii.Number(0),
 				DesiredvCpus: jsii.Number(0),
@@ -203,7 +203,7 @@ func NewBatchConstruct(scope constructs.Construct, id string, props *BatchConstr
 		&batch.CfnJobQueueProps{
 			Priority: jsii.Number(1),
 			ComputeEnvironmentOrder: &[]interface{}{
-				&ComputeEnvironmentOrderProperty{
+				&batch.CfnJobQueue_ComputeEnvironmentOrderProperty{
 					Order: jsii.Number(1),
 					ComputeEnvironment: computeEnvironment.Ref(),
 				},

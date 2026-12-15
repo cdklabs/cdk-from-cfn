@@ -120,11 +120,11 @@ func NewSimpleConstruct(scope constructs.Construct, id string, props *SimpleCons
 		jsii.String("Bucket"),
 		&s3.CfnBucketProps{
 			AccessControl: jsii.String("Private"),
-			LoggingConfiguration: &LoggingConfigurationProperty{
+			LoggingConfiguration: &s3.CfnBucket_LoggingConfigurationProperty{
 				DestinationBucketName: props.LogDestinationBucketName,
 			},
-			WebsiteConfiguration: &WebsiteConfigurationProperty{
-				RedirectAllRequestsTo: &RedirectAllRequestsToProperty{
+			WebsiteConfiguration: &s3.CfnBucket_WebsiteConfigurationProperty{
+				RedirectAllRequestsTo: &s3.CfnBucket_RedirectAllRequestsToProperty{
 					HostName: jsii.String("example.com"),
 					Protocol: jsii.String("https"),
 				},

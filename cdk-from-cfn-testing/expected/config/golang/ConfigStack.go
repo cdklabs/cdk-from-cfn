@@ -87,7 +87,7 @@ func NewConfigStack(scope constructs.Construct, id string, props *ConfigStackPro
 				},
 			},
 			Policies: &[]interface{}{
-				&PolicyProperty{
+				&iam.CfnRole_PolicyProperty{
 					PolicyName: jsii.String("root"),
 					PolicyDocument: map[string]interface{} {
 						"Version": jsii.String("2012-10-17"),
@@ -132,7 +132,7 @@ func NewConfigStack(scope constructs.Construct, id string, props *ConfigStackPro
 				jsii.String("arn:aws:iam::aws:policy/service-role/AWS_ConfigRole"),
 			},
 			Policies: &[]interface{}{
-				&PolicyProperty{
+				&iam.CfnRole_PolicyProperty{
 					PolicyName: jsii.String("root"),
 					PolicyDocument: map[string]interface{} {
 						"Version": jsii.String("2012-10-17"),
@@ -201,7 +201,7 @@ func NewConfigStack(scope constructs.Construct, id string, props *ConfigStackPro
 		stack,
 		jsii.String("DeliveryChannel"),
 		&config.CfnDeliveryChannelProps{
-			ConfigSnapshotDeliveryProperties: &ConfigSnapshotDeliveryPropertiesProperty{
+			ConfigSnapshotDeliveryProperties: &config.CfnDeliveryChannel_ConfigSnapshotDeliveryPropertiesProperty{
 				DeliveryFrequency: jsii.String("Six_Hours"),
 			},
 			S3BucketName: configBucket.Ref(),
@@ -213,7 +213,7 @@ func NewConfigStack(scope constructs.Construct, id string, props *ConfigStackPro
 		stack,
 		jsii.String("VolumeAutoEnableIOComplianceCheck"),
 		&lambda.CfnFunctionProps{
-			Code: &CodeProperty{
+			Code: &lambda.CfnFunction_CodeProperty{
 				ZipFile: cdk.Fn_Join(jsii.String("\n"), &[]*string{
 					jsii.String("var aws  = require('aws-sdk');"),
 					jsii.String("var config = new aws.ConfigService();"),
@@ -271,7 +271,7 @@ func NewConfigStack(scope constructs.Construct, id string, props *ConfigStackPro
 		jsii.String("ConfigRecorder"),
 		&config.CfnConfigurationRecorderProps{
 			Name: jsii.String("default"),
-			RecordingGroup: &RecordingGroupProperty{
+			RecordingGroup: &config.CfnConfigurationRecorder_RecordingGroupProperty{
 				ResourceTypes: &[]*string{
 					jsii.String("AWS::EC2::Volume"),
 				},
@@ -285,16 +285,16 @@ func NewConfigStack(scope constructs.Construct, id string, props *ConfigStackPro
 		jsii.String("ConfigRuleForVolumeAutoEnableIO"),
 		&config.CfnConfigRuleProps{
 			ConfigRuleName: jsii.String("ConfigRuleForVolumeAutoEnableIO"),
-			Scope: &ScopeProperty{
+			Scope: &config.CfnConfigRule_ScopeProperty{
 				ComplianceResourceId: ec2Volume.Ref(),
 				ComplianceResourceTypes: &[]*string{
 					jsii.String("AWS::EC2::Volume"),
 				},
 			},
-			Source: &SourceProperty{
+			Source: &config.CfnConfigRule_SourceProperty{
 				Owner: jsii.String("CUSTOM_LAMBDA"),
 				SourceDetails: &[]interface{}{
-					&SourceDetailProperty{
+					&config.CfnConfigRule_SourceDetailProperty{
 						EventSource: jsii.String("aws.config"),
 						MessageType: jsii.String("ConfigurationItemChangeNotification"),
 					},
@@ -311,12 +311,12 @@ func NewConfigStack(scope constructs.Construct, id string, props *ConfigStackPro
 			InputParameters: map[string]interface{} {
 				"Tag1Key": jsii.String("CostCenter"),
 			},
-			Scope: &ScopeProperty{
+			Scope: &config.CfnConfigRule_ScopeProperty{
 				ComplianceResourceTypes: &[]*string{
 					jsii.String("AWS::EC2::Volume"),
 				},
 			},
-			Source: &SourceProperty{
+			Source: &config.CfnConfigRule_SourceProperty{
 				Owner: jsii.String("AWS"),
 				SourceIdentifier: jsii.String("REQUIRED_TAGS"),
 			},

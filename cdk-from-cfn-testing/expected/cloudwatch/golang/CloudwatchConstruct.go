@@ -28,7 +28,7 @@ func NewCloudwatchConstruct(scope constructs.Construct, id string, props *Cloudw
 			AlarmDescription: jsii.String("Example alarm"),
 			Namespace: jsii.String("AWS/ApiGateway"),
 			Dimensions: &[]interface{}{
-				&DimensionProperty{
+				&cloud_watch.CfnAlarm_DimensionProperty{
 					Name: jsii.String("ApiName"),
 					Value: jsii.String("MyApi"),
 				},

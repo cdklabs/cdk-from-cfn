@@ -906,3 +906,36 @@ fn test_sub_mapping_values_by_leaf_type() {
     let expected = r#"fmt.Sprintf("%v-%v-%v", *amis["prod"]["Id"], cfnString(flags["prod"]["Enabled"]), zones["prod"]["Names"])"#;
     assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
 }
+
+#[test]
+fn test_resource_ir_object_named_type_is_package_qualified() {
+    let output = CodeBuffer::default();
+    let schema = Cow::Borrowed(Schema::builtin());
+    let mut properties = IndexMap::new();
+    properties.insert(
+        "IpProtocol".to_string(),
+        ResourceIr::String("tcp".to_string()),
+    );
+    let resource_ir = ResourceIr::Object(
+        TypeReference::Named("AWS::EC2::SecurityGroup.Ingress".into()),
+        properties,
+    );
+    let context = &mut GoContext::new(
+        &schema,
+        output.section(false),
+        output.section(false),
+        output.section(false),
+        output.section(false),
+        ClassType::Stack,
+    );
+    resource_ir
+        .emit_golang(context, &output, Option::None)
+        .unwrap();
+    let mut buffer = Vec::new();
+    output.write(&mut buffer).unwrap();
+    let golang = String::from_utf8(buffer).unwrap();
+    assert!(
+        golang.starts_with("&ec2.CfnSecurityGroup_IngressProperty{"),
+        "unexpected output: {golang}"
+    );
+}

@@ -32,7 +32,7 @@ func NewEc2Construct(scope constructs.Construct, id string, props *Ec2ConstructP
 			GroupDescription: jsii.String("SG2"),
 			VpcId: testVpc.Ref(),
 			SecurityGroupEgress: &[]interface{}{
-				&EgressProperty{
+				&ec2.CfnSecurityGroup_EgressProperty{
 					IpProtocol: jsii.String("TCP"),
 					FromPort: jsii.Number(10000),
 					ToPort: jsii.Number(10000),
