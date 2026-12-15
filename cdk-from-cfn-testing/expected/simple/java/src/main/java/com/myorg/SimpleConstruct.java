@@ -97,6 +97,7 @@ class SimpleConstruct extends Construct {
                 .build();
 
         queue.getCfnOptions().setDeletionPolicy(CfnDeletionPolicy.RETAIN_EXCEPT_ON_CREATE);
+        queue.getCfnOptions().setUpdateReplacePolicy(CfnDeletionPolicy.RETAIN);
 
         Optional<CfnBucket> bucket = isUsEast1 ? Optional.of(CfnBucket.Builder.create(this, "Bucket")
                 .accessControl("Private")
@@ -120,6 +121,7 @@ class SimpleConstruct extends Construct {
         bucket.ifPresent(_bucket -> _bucket.addMetadata("CostCenter", 1337));
         bucket.ifPresent(_bucket -> _bucket.addDependency(queue));
         bucket.ifPresent(_bucket -> _bucket.getCfnOptions().setDeletionPolicy(CfnDeletionPolicy.DELETE));
+        bucket.ifPresent(_bucket -> _bucket.getCfnOptions().setUpdateReplacePolicy(CfnDeletionPolicy.RETAIN));
 
         this.bucketArn = isUsEast1 ? Optional.of(bucket.isPresent() ? bucket.get().getAttrArn()
                 : Optional.empty()) : Optional.empty();

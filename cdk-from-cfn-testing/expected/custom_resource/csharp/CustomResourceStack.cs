@@ -69,6 +69,7 @@ namespace CustomResourceStack
                 "critical",
             });
             myCustomResource.CfnOptions.DeletionPolicy = CfnDeletionPolicy.RETAIN;
+            myCustomResource.CfnOptions.UpdateReplacePolicy = CfnDeletionPolicy.DELETE;
             myCustomResource.AddDependency(backingLambda);
             var consumerLambda = new CfnFunction(this, "ConsumerLambda", new CfnFunctionProps
             {

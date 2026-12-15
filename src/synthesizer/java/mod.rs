@@ -604,6 +604,13 @@ impl<'a> Java<'a> {
             extra_line = true;
         }
 
+        if let Some(update_replace_policy) = &resource.update_replace_policy {
+            writer.text(format!(
+                "{res_name}.getCfnOptions().setUpdateReplacePolicy(CfnDeletionPolicy.{update_replace_policy}){trailer}"
+            ));
+            extra_line = true;
+        }
+
         if let Some(update_policy) = &resource.update_policy {
             writer.text(format!("{res_name}.getCfnOptions().setUpdatePolicy("));
             emit_java(update_policy.clone(), writer, None, schema, class_type)?;
@@ -1118,6 +1125,13 @@ fn emit_custom_resource(
     if let Some(deletion_policy) = &resource.deletion_policy {
         writer.text(format!(
             "{res_name}.getCfnOptions().setDeletionPolicy(CfnDeletionPolicy.{deletion_policy}){trailer}"
+        ));
+    }
+
+    // Handle UpdateReplacePolicy
+    if let Some(update_replace_policy) = &resource.update_replace_policy {
+        writer.text(format!(
+            "{res_name}.getCfnOptions().setUpdateReplacePolicy(CfnDeletionPolicy.{update_replace_policy}){trailer}"
         ));
     }
 

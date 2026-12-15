@@ -142,6 +142,7 @@
     "Queue"
    ],
    "DeletionPolicy": "Delete",
+   "UpdateReplacePolicy": "Retain",
    "Metadata": {
     "CostCenter": 1337
    }
@@ -149,6 +150,7 @@
   "Queue": {
    "Type": "AWS::SQS::Queue",
    "DeletionPolicy": "RetainExceptOnCreate",
+   "UpdateReplacePolicy": "Retain",
    "Properties": {
     "DelaySeconds": 42,
     "SqsManagedSseEnabled": false,

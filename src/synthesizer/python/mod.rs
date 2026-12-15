@@ -729,6 +729,7 @@ fn has_resource_attributes(reference: &ResourceInstruction) -> bool {
     reference.metadata.is_some()
         || reference.update_policy.is_some()
         || reference.deletion_policy.is_some()
+        || reference.update_replace_policy.is_some()
         || !reference.dependencies.is_empty()
 }
 
@@ -756,6 +757,12 @@ fn emit_resource_attributes(
     if let Some(deletion_policy) = &reference.deletion_policy {
         output.line(format!(
             "{var_name}.cfn_options.deletion_policy = cdk.CfnDeletionPolicy.{deletion_policy}"
+        ));
+    }
+
+    if let Some(update_replace_policy) = &reference.update_replace_policy {
+        output.line(format!(
+            "{var_name}.cfn_options.update_replace_policy = cdk.CfnDeletionPolicy.{update_replace_policy}"
         ));
     }
 

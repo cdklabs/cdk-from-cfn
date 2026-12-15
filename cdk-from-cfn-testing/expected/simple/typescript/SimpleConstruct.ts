@@ -114,6 +114,7 @@ export class SimpleConstruct extends Construct {
       visibilityTimeout: 120,
     });
     queue.cfnOptions.deletionPolicy = cdk.CfnDeletionPolicy.RETAIN_EXCEPT_ON_CREATE;
+    queue.cfnOptions.updateReplacePolicy = cdk.CfnDeletionPolicy.RETAIN;
 
     const bucket = isUsEast1
       ? new s3.CfnBucket(this, 'Bucket', {
@@ -140,6 +141,7 @@ export class SimpleConstruct extends Construct {
         CostCenter: 1337,
       };
       bucket.cfnOptions.deletionPolicy = cdk.CfnDeletionPolicy.DELETE;
+      bucket.cfnOptions.updateReplacePolicy = cdk.CfnDeletionPolicy.RETAIN;
       bucket.addDependency(queue);
     }
 

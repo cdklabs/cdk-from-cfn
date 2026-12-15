@@ -170,6 +170,8 @@ pub struct ResourceAttributes {
 
     pub deletion_policy: Option<DeletionPolicy>,
 
+    pub update_replace_policy: Option<DeletionPolicy>,
+
     #[serde(default)]
     pub properties: IndexMap<String, ResourceValue>,
 }

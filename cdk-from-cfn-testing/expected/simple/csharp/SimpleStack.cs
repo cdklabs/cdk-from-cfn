@@ -100,6 +100,7 @@ namespace SimpleStack
                 VisibilityTimeout = 120,
             });
             queue.CfnOptions.DeletionPolicy = CfnDeletionPolicy.RETAIN_EXCEPT_ON_CREATE;
+            queue.CfnOptions.UpdateReplacePolicy = CfnDeletionPolicy.RETAIN;
             var bucket = new CfnBucket(this, "Bucket", new CfnBucketProps
             {
                 AccessControl = "Private",
@@ -125,6 +126,7 @@ namespace SimpleStack
                 },
             });
             bucket.CfnOptions.DeletionPolicy = CfnDeletionPolicy.DELETE;
+            bucket.CfnOptions.UpdateReplacePolicy = CfnDeletionPolicy.RETAIN;
             bucket.CfnOptions.Metadata = new Dictionary<string, object>
             {
                 { "CostCenter", 1337},
