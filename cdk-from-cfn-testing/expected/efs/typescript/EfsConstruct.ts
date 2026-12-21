@@ -45,17 +45,17 @@ export class EfsConstruct extends Construct {
    */
   public readonly fileSystemId;
 
-  public constructor(scope: Construct, id: string, props: EfsConstructProps = {}) {
+  public constructor(scope: Construct, id: string, originalProps: EfsConstructProps = {}) {
     super(scope, id);
 
     // Applying default props
-    props = {
-      ...props,
-      instanceType: props.instanceType ?? 't2.small',
-      asgMaxSize: props.asgMaxSize ?? '2',
-      sshLocation: props.sshLocation ?? '0.0.0.0/0',
-      volumeName: props.volumeName ?? 'myEFSvolume',
-      mountPoint: props.mountPoint ?? 'myEFSvolume',
+    const props = {
+      ...originalProps,
+      instanceType: originalProps.instanceType ?? 't2.small',
+      asgMaxSize: originalProps.asgMaxSize ?? '2',
+      sshLocation: originalProps.sshLocation ?? '0.0.0.0/0',
+      volumeName: originalProps.volumeName ?? 'myEFSvolume',
+      mountPoint: originalProps.mountPoint ?? 'myEFSvolume',
     };
 
     // Mappings
@@ -320,7 +320,7 @@ export class EfsConstruct extends Construct {
       fileSystemTags: [
         {
           key: 'Name',
-          value: props.volumeName!,
+          value: props.volumeName,
         },
       ],
     });
@@ -392,7 +392,7 @@ export class EfsConstruct extends Construct {
           ipProtocol: 'tcp',
           fromPort: 22,
           toPort: 22,
-          cidrIp: props.sshLocation!,
+          cidrIp: props.sshLocation,
         },
         {
           ipProtocol: 'tcp',

@@ -44,17 +44,17 @@ export class EfsStack extends cdk.Stack {
    */
   public readonly fileSystemId;
 
-  public constructor(scope: cdk.App, id: string, props: EfsStackProps = {}) {
-    super(scope, id, props);
+  public constructor(scope: cdk.App, id: string, originalProps: EfsStackProps = {}) {
+    super(scope, id, originalProps);
 
     // Applying default props
-    props = {
-      ...props,
-      instanceType: props.instanceType ?? 't2.small',
-      asgMaxSize: props.asgMaxSize ?? '2',
-      sshLocation: props.sshLocation ?? '0.0.0.0/0',
-      volumeName: props.volumeName ?? 'myEFSvolume',
-      mountPoint: props.mountPoint ?? 'myEFSvolume',
+    const props = {
+      ...originalProps,
+      instanceType: originalProps.instanceType ?? 't2.small',
+      asgMaxSize: originalProps.asgMaxSize ?? '2',
+      sshLocation: originalProps.sshLocation ?? '0.0.0.0/0',
+      volumeName: originalProps.volumeName ?? 'myEFSvolume',
+      mountPoint: originalProps.mountPoint ?? 'myEFSvolume',
     };
 
     // Mappings
@@ -319,7 +319,7 @@ export class EfsStack extends cdk.Stack {
       fileSystemTags: [
         {
           key: 'Name',
-          value: props.volumeName!,
+          value: props.volumeName,
         },
       ],
     });
@@ -391,7 +391,7 @@ export class EfsStack extends cdk.Stack {
           ipProtocol: 'tcp',
           fromPort: 22,
           toPort: 22,
-          cidrIp: props.sshLocation!,
+          cidrIp: props.sshLocation,
         },
         {
           ipProtocol: 'tcp',

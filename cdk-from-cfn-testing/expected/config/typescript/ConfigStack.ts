@@ -25,14 +25,14 @@ export class ConfigStack extends cdk.Stack {
   public readonly configRuleForVolumeTagsConfigRuleId;
   public readonly configRuleForVolumeAutoEnableIoComplianceType;
 
-  public constructor(scope: cdk.App, id: string, props: ConfigStackProps = {}) {
-    super(scope, id, props);
+  public constructor(scope: cdk.App, id: string, originalProps: ConfigStackProps = {}) {
+    super(scope, id, originalProps);
 
     // Applying default props
-    props = {
-      ...props,
-      ec2VolumeAutoEnableIo: props.ec2VolumeAutoEnableIo ?? false,
-      ec2VolumeTagKey: props.ec2VolumeTagKey ?? 'CostCenter',
+    const props = {
+      ...originalProps,
+      ec2VolumeAutoEnableIo: originalProps.ec2VolumeAutoEnableIo ?? false,
+      ec2VolumeTagKey: originalProps.ec2VolumeTagKey ?? 'CostCenter',
     };
 
     // Resources
@@ -44,12 +44,12 @@ export class ConfigStack extends cdk.Stack {
     });
 
     const ec2Volume = new ec2.CfnVolume(this, 'Ec2Volume', {
-      autoEnableIo: props.ec2VolumeAutoEnableIo!,
+      autoEnableIo: props.ec2VolumeAutoEnableIo,
       size: 5,
       availabilityZone: cdk.Fn.select(0, cdk.Fn.getAzs('')),
       tags: [
         {
-          key: props.ec2VolumeTagKey!,
+          key: props.ec2VolumeTagKey,
           value: 'Ec2VolumeTagValue',
         },
       ],

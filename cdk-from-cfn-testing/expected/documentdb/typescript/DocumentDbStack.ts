@@ -38,17 +38,17 @@ export class DocumentDbStack extends cdk.Stack {
   public readonly clusterPort;
   public readonly engineVersion;
 
-  public constructor(scope: cdk.App, id: string, props: DocumentDbStackProps = {}) {
-    super(scope, id, props);
+  public constructor(scope: cdk.App, id: string, originalProps: DocumentDbStackProps = {}) {
+    super(scope, id, originalProps);
 
     // Applying default props
-    props = {
-      ...props,
-      dbClusterName: props.dbClusterName ?? 'MyCluster',
-      dbInstanceName: props.dbInstanceName ?? 'MyInstance',
+    const props = {
+      ...originalProps,
+      dbClusterName: originalProps.dbClusterName ?? 'MyCluster',
+      dbInstanceName: originalProps.dbInstanceName ?? 'MyInstance',
       masterUser: new cdk.CfnParameter(this, 'MasterUser', {
         type: 'String',
-        default: props.masterUser?.toString() ?? 'MainUser',
+        default: originalProps.masterUser?.toString() ?? 'MainUser',
         description: 'The database admin account username',
         allowedPattern: '[a-zA-Z][a-zA-Z0-9]*',
         constraintDescription: 'Must begin with a letter and contain only alphanumeric characters.',
@@ -58,7 +58,7 @@ export class DocumentDbStack extends cdk.Stack {
       }).valueAsString,
       masterPassword: new cdk.CfnParameter(this, 'MasterPassword', {
         type: 'String',
-        default: props.masterPassword?.toString() ?? 'password',
+        default: originalProps.masterPassword?.toString() ?? 'password',
         description: 'The database admin account password',
         allowedPattern: '[a-zA-Z0-9]+',
         constraintDescription: 'must contain only alphanumeric characters.',
@@ -66,22 +66,22 @@ export class DocumentDbStack extends cdk.Stack {
         maxLength: 41,
         noEcho: true,
       }).valueAsString,
-      dbInstanceClass: props.dbInstanceClass ?? 'db.t3.medium',
+      dbInstanceClass: originalProps.dbInstanceClass ?? 'db.t3.medium',
     };
 
     // Resources
     const dbCluster = new docdb.CfnDBCluster(this, 'DBCluster', {
-      dbClusterIdentifier: props.dbClusterName!,
-      masterUsername: props.masterUser!,
-      masterUserPassword: props.masterPassword!,
+      dbClusterIdentifier: props.dbClusterName,
+      masterUsername: props.masterUser,
+      masterUserPassword: props.masterPassword,
       engineVersion: '4.0.0',
     });
     dbCluster.cfnOptions.deletionPolicy = cdk.CfnDeletionPolicy.DELETE;
 
     const dbInstance = new docdb.CfnDBInstance(this, 'DBInstance', {
       dbClusterIdentifier: dbCluster.ref,
-      dbInstanceIdentifier: props.dbInstanceName!,
-      dbInstanceClass: props.dbInstanceClass!,
+      dbInstanceIdentifier: props.dbInstanceName,
+      dbInstanceClass: props.dbInstanceClass,
     });
     dbInstance.addDependency(dbCluster);
 
