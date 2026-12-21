@@ -36392,6 +36392,59 @@
       }
     }
   },
+  "AWS::Assurance::Environment.IdentityStoreProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-assurance",
+        "name": "CfnEnvironment.IdentityStoreProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Assurance",
+        "name": "CfnEnvironment.IdentityStoreProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsassurance",
+        "package": "assurance",
+        "name": "CfnEnvironment_IdentityStoreProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.assurance",
+        "name": "CfnEnvironment.IdentityStoreProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_assurance",
+        "name": "CfnEnvironment.IdentityStoreProperty"
+      }
+    },
+    "properties": {
+      "ApplicationArn": {
+        "name": "ApplicationArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "IdentityCenterRole": {
+        "name": "IdentityCenterRole",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "InstanceArn": {
+        "name": "InstanceArn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Region": {
+        "name": "Region",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
   "AWS::Athena::CapacityReservation.CapacityAssignmentConfigurationProperty": {
     "name": {
       "typescript": {
@@ -77601,6 +77654,119 @@
       }
     }
   },
+  "AWS::BedrockAgentCore::PolicyEngine.ApiKeyCredentialProviderProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-bedrockagentcore",
+        "name": "CfnPolicyEngine.ApiKeyCredentialProviderProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BedrockAgentCore",
+        "name": "CfnPolicyEngine.ApiKeyCredentialProviderProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbedrockagentcore",
+        "package": "bedrock_agent_core",
+        "name": "CfnPolicyEngine_ApiKeyCredentialProviderProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.bedrockagentcore",
+        "name": "CfnPolicyEngine.ApiKeyCredentialProviderProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_bedrockagentcore",
+        "name": "CfnPolicyEngine.ApiKeyCredentialProviderProperty"
+      }
+    },
+    "properties": {
+      "Arn": {
+        "name": "Arn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::BedrockAgentCore::PolicyEngine.PolicyInformationProviderConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-bedrockagentcore",
+        "name": "CfnPolicyEngine.PolicyInformationProviderConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BedrockAgentCore",
+        "name": "CfnPolicyEngine.PolicyInformationProviderConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbedrockagentcore",
+        "package": "bedrock_agent_core",
+        "name": "CfnPolicyEngine_PolicyInformationProviderConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.bedrockagentcore",
+        "name": "CfnPolicyEngine.PolicyInformationProviderConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_bedrockagentcore",
+        "name": "CfnPolicyEngine.PolicyInformationProviderConfigurationProperty"
+      }
+    },
+    "properties": {
+      "CredentialProvider": {
+        "name": "CredentialProvider",
+        "valueType": {
+          "named": "AWS::BedrockAgentCore::PolicyEngine.PolicyInformationProviderCredentialProvider"
+        },
+        "required": true
+      },
+      "Url": {
+        "name": "Url",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::BedrockAgentCore::PolicyEngine.PolicyInformationProviderCredentialProviderProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-bedrockagentcore",
+        "name": "CfnPolicyEngine.PolicyInformationProviderCredentialProviderProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BedrockAgentCore",
+        "name": "CfnPolicyEngine.PolicyInformationProviderCredentialProviderProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbedrockagentcore",
+        "package": "bedrock_agent_core",
+        "name": "CfnPolicyEngine_PolicyInformationProviderCredentialProviderProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.bedrockagentcore",
+        "name": "CfnPolicyEngine.PolicyInformationProviderCredentialProviderProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_bedrockagentcore",
+        "name": "CfnPolicyEngine.PolicyInformationProviderCredentialProviderProperty"
+      }
+    },
+    "properties": {
+      "ApiKey": {
+        "name": "ApiKey",
+        "valueType": {
+          "named": "AWS::BedrockAgentCore::PolicyEngine.ApiKeyCredentialProvider"
+        }
+      },
+      "Iam": {
+        "name": "Iam",
+        "valueType": {
+          "primitive": "json"
+        }
+      }
+    }
+  },
   "AWS::BedrockAgentCore::Runtime.AgentRuntimeArtifactProperty": {
     "name": {
       "typescript": {
@@ -77821,6 +77987,12 @@
           "primitive": "string"
         },
         "required": true
+      },
+      "OperatingSystemConfiguration": {
+        "name": "OperatingSystemConfiguration",
+        "valueType": {
+          "named": "AWS::BedrockAgentCore::Runtime.OperatingSystemConfiguration"
+        }
       }
     }
   },
@@ -77862,6 +78034,45 @@
           "primitive": "string"
         },
         "required": true
+      }
+    }
+  },
+  "AWS::BedrockAgentCore::Runtime.CertificateConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-bedrockagentcore",
+        "name": "CfnRuntime.CertificateConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BedrockAgentCore",
+        "name": "CfnRuntime.CertificateConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbedrockagentcore",
+        "package": "bedrock_agent_core",
+        "name": "CfnRuntime_CertificateConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.bedrockagentcore",
+        "name": "CfnRuntime.CertificateConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_bedrockagentcore",
+        "name": "CfnRuntime.CertificateConfigurationProperty"
+      }
+    },
+    "properties": {
+      "S3": {
+        "name": "S3",
+        "valueType": {
+          "named": "AWS::BedrockAgentCore::Runtime.S3CertificateConfiguration"
+        }
+      },
+      "SecretsManager": {
+        "name": "SecretsManager",
+        "valueType": {
+          "named": "AWS::BedrockAgentCore::Runtime.SecretsManagerCertificateConfiguration"
+        }
       }
     }
   },
@@ -78023,6 +78234,40 @@
       }
     }
   },
+  "AWS::BedrockAgentCore::Runtime.CpuConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-bedrockagentcore",
+        "name": "CfnRuntime.CpuConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BedrockAgentCore",
+        "name": "CfnRuntime.CpuConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbedrockagentcore",
+        "package": "bedrock_agent_core",
+        "name": "CfnRuntime_CpuConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.bedrockagentcore",
+        "name": "CfnRuntime.CpuConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_bedrockagentcore",
+        "name": "CfnRuntime.CpuConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Architecture": {
+        "name": "Architecture",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::BedrockAgentCore::Runtime.CustomClaimValidationTypeProperty": {
     "name": {
       "typescript": {
@@ -78124,6 +78369,14 @@
         "name": "AllowedWorkloadConfiguration",
         "valueType": {
           "named": "AWS::BedrockAgentCore::Runtime.AllowedWorkloadConfiguration"
+        }
+      },
+      "CertificateConfigurations": {
+        "name": "CertificateConfigurations",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::BedrockAgentCore::Runtime.CertificateConfiguration"
+          }
         }
       },
       "CustomClaims": {
@@ -78436,6 +78689,39 @@
       }
     }
   },
+  "AWS::BedrockAgentCore::Runtime.LinuxOperatingSystemConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-bedrockagentcore",
+        "name": "CfnRuntime.LinuxOperatingSystemConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BedrockAgentCore",
+        "name": "CfnRuntime.LinuxOperatingSystemConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbedrockagentcore",
+        "package": "bedrock_agent_core",
+        "name": "CfnRuntime_LinuxOperatingSystemConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.bedrockagentcore",
+        "name": "CfnRuntime.LinuxOperatingSystemConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_bedrockagentcore",
+        "name": "CfnRuntime.LinuxOperatingSystemConfigurationProperty"
+      }
+    },
+    "properties": {
+      "PrivilegeMode": {
+        "name": "PrivilegeMode",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
   "AWS::BedrockAgentCore::Runtime.ManagedVpcResourceProperty": {
     "name": {
       "typescript": {
@@ -78544,6 +78830,39 @@
         "name": "NetworkModeConfig",
         "valueType": {
           "named": "AWS::BedrockAgentCore::Runtime.VpcConfig"
+        }
+      }
+    }
+  },
+  "AWS::BedrockAgentCore::Runtime.OperatingSystemConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-bedrockagentcore",
+        "name": "CfnRuntime.OperatingSystemConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BedrockAgentCore",
+        "name": "CfnRuntime.OperatingSystemConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbedrockagentcore",
+        "package": "bedrock_agent_core",
+        "name": "CfnRuntime_OperatingSystemConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.bedrockagentcore",
+        "name": "CfnRuntime.OperatingSystemConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_bedrockagentcore",
+        "name": "CfnRuntime.OperatingSystemConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Linux": {
+        "name": "Linux",
+        "valueType": {
+          "named": "AWS::BedrockAgentCore::Runtime.LinuxOperatingSystemConfiguration"
         }
       }
     }
@@ -78789,6 +79108,46 @@
       }
     }
   },
+  "AWS::BedrockAgentCore::Runtime.S3CertificateConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-bedrockagentcore",
+        "name": "CfnRuntime.S3CertificateConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BedrockAgentCore",
+        "name": "CfnRuntime.S3CertificateConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbedrockagentcore",
+        "package": "bedrock_agent_core",
+        "name": "CfnRuntime_S3CertificateConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.bedrockagentcore",
+        "name": "CfnRuntime.S3CertificateConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_bedrockagentcore",
+        "name": "CfnRuntime.S3CertificateConfigurationProperty"
+      }
+    },
+    "properties": {
+      "BucketOwnerAccountId": {
+        "name": "BucketOwnerAccountId",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Uri": {
+        "name": "Uri",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::BedrockAgentCore::Runtime.S3FilesAccessPointConfigurationProperty": {
     "name": {
       "typescript": {
@@ -78874,6 +79233,40 @@
         "valueType": {
           "primitive": "string"
         }
+      }
+    }
+  },
+  "AWS::BedrockAgentCore::Runtime.SecretsManagerCertificateConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-bedrockagentcore",
+        "name": "CfnRuntime.SecretsManagerCertificateConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BedrockAgentCore",
+        "name": "CfnRuntime.SecretsManagerCertificateConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbedrockagentcore",
+        "package": "bedrock_agent_core",
+        "name": "CfnRuntime_SecretsManagerCertificateConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.bedrockagentcore",
+        "name": "CfnRuntime.SecretsManagerCertificateConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_bedrockagentcore",
+        "name": "CfnRuntime.SecretsManagerCertificateConfigurationProperty"
+      }
+    },
+    "properties": {
+      "SecretArn": {
+        "name": "SecretArn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
       }
     }
   },
@@ -88573,6 +88966,844 @@
       }
     }
   },
+  "AWS::CloudExtensions::Profile.AuthenticationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfile.AuthenticationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfile.AuthenticationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfile_AuthenticationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfile.AuthenticationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfile.AuthenticationProperty"
+      }
+    },
+    "properties": {
+      "ExtensionKey": {
+        "name": "ExtensionKey",
+        "valueType": {
+          "named": "AWS::CloudExtensions::Profile.ExtensionKey"
+        }
+      },
+      "None": {
+        "name": "None",
+        "valueType": {
+          "primitive": "boolean"
+        }
+      },
+      "RuntimeCredentials": {
+        "name": "RuntimeCredentials",
+        "valueType": {
+          "primitive": "json"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::Profile.ExtensionDefaultsProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfile.ExtensionDefaultsProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfile.ExtensionDefaultsProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfile_ExtensionDefaultsProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfile.ExtensionDefaultsProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfile.ExtensionDefaultsProperty"
+      }
+    },
+    "properties": {
+      "ExecutionRole": {
+        "name": "ExecutionRole",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "InterfaceDefaults": {
+        "name": "InterfaceDefaults",
+        "valueType": {
+          "named": "AWS::CloudExtensions::Profile.InterfaceDefaults"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::Profile.ExtensionKeyProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfile.ExtensionKeyProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfile.ExtensionKeyProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfile_ExtensionKeyProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfile.ExtensionKeyProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfile.ExtensionKeyProperty"
+      }
+    },
+    "properties": {
+      "AccessKeyId": {
+        "name": "AccessKeyId",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SecretKey": {
+        "name": "SecretKey",
+        "valueType": {
+          "named": "AWS::CloudExtensions::Profile.SecretKey"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::Profile.HttpProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfile.HttpProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfile.HttpProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfile_HttpProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfile.HttpProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfile.HttpProperty"
+      }
+    },
+    "properties": {
+      "Authentication": {
+        "name": "Authentication",
+        "valueType": {
+          "named": "AWS::CloudExtensions::Profile.Authentication"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::Profile.InterfaceDefaultsProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfile.InterfaceDefaultsProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfile.InterfaceDefaultsProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfile_InterfaceDefaultsProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfile.InterfaceDefaultsProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfile.InterfaceDefaultsProperty"
+      }
+    },
+    "properties": {
+      "Http": {
+        "name": "Http",
+        "valueType": {
+          "named": "AWS::CloudExtensions::Profile.Http"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::Profile.SecretKeyProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfile.SecretKeyProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfile.SecretKeyProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfile_SecretKeyProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfile.SecretKeyProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfile.SecretKeyProperty"
+      }
+    },
+    "properties": {
+      "Literal": {
+        "name": "Literal",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Reference": {
+        "name": "Reference",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.AuthenticationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.AuthenticationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.AuthenticationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_AuthenticationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.AuthenticationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.AuthenticationProperty"
+      }
+    },
+    "properties": {
+      "ExtensionKey": {
+        "name": "ExtensionKey",
+        "valueType": {
+          "named": "AWS::CloudExtensions::ProfileEntry.ExtensionKey"
+        }
+      },
+      "None": {
+        "name": "None",
+        "valueType": {
+          "primitive": "boolean"
+        }
+      },
+      "RuntimeCredentials": {
+        "name": "RuntimeCredentials",
+        "valueType": {
+          "primitive": "json"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.AwsProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.AwsProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.AwsProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_AwsProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.AwsProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.AwsProperty"
+      }
+    },
+    "properties": {
+      "Services": {
+        "name": "Services",
+        "valueType": {
+          "mapOf": {
+            "listOf": {
+              "primitive": "string"
+            }
+          }
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.CapabilityDefinitionProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.CapabilityDefinitionProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.CapabilityDefinitionProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_CapabilityDefinitionProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.CapabilityDefinitionProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.CapabilityDefinitionProperty"
+      }
+    },
+    "properties": {
+      "Aws": {
+        "name": "Aws",
+        "valueType": {
+          "named": "AWS::CloudExtensions::ProfileEntry.Aws"
+        }
+      },
+      "Exec": {
+        "name": "Exec",
+        "valueType": {
+          "named": "AWS::CloudExtensions::ProfileEntry.Exec"
+        }
+      },
+      "Filesystem": {
+        "name": "Filesystem",
+        "valueType": {
+          "named": "AWS::CloudExtensions::ProfileEntry.Filesystem"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.ExecProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.ExecProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.ExecProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_ExecProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.ExecProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.ExecProperty"
+      }
+    },
+    "properties": {
+      "Args": {
+        "name": "Args",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "Command": {
+        "name": "Command",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "TimeoutInSeconds": {
+        "name": "TimeoutInSeconds",
+        "valueType": {
+          "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.ExtensionKeyProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.ExtensionKeyProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.ExtensionKeyProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_ExtensionKeyProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.ExtensionKeyProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.ExtensionKeyProperty"
+      }
+    },
+    "properties": {
+      "AccessKeyId": {
+        "name": "AccessKeyId",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SecretKey": {
+        "name": "SecretKey",
+        "valueType": {
+          "named": "AWS::CloudExtensions::ProfileEntry.SecretKey"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.FilesystemProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.FilesystemProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.FilesystemProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_FilesystemProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.FilesystemProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.FilesystemProperty"
+      }
+    },
+    "properties": {
+      "AccessMode": {
+        "name": "AccessMode",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "CreateMode": {
+        "name": "CreateMode",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Directory": {
+        "name": "Directory",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Paths": {
+        "name": "Paths",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.HttpProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.HttpProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.HttpProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_HttpProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.HttpProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.HttpProperty"
+      }
+    },
+    "properties": {
+      "Authentication": {
+        "name": "Authentication",
+        "valueType": {
+          "named": "AWS::CloudExtensions::ProfileEntry.Authentication"
+        }
+      },
+      "BasePath": {
+        "name": "BasePath",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.InheritedAuthenticationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.InheritedAuthenticationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.InheritedAuthenticationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_InheritedAuthenticationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.InheritedAuthenticationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.InheritedAuthenticationProperty"
+      }
+    },
+    "properties": {
+      "ExtensionKey": {
+        "name": "ExtensionKey",
+        "valueType": {
+          "named": "AWS::CloudExtensions::ProfileEntry.InheritedExtensionKey"
+        }
+      },
+      "None": {
+        "name": "None",
+        "valueType": {
+          "primitive": "boolean"
+        }
+      },
+      "RuntimeCredentials": {
+        "name": "RuntimeCredentials",
+        "valueType": {
+          "primitive": "json"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.InheritedExtensionKeyProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.InheritedExtensionKeyProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.InheritedExtensionKeyProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_InheritedExtensionKeyProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.InheritedExtensionKeyProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.InheritedExtensionKeyProperty"
+      }
+    },
+    "properties": {
+      "AccessKeyId": {
+        "name": "AccessKeyId",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.InheritedHttpProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.InheritedHttpProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.InheritedHttpProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_InheritedHttpProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.InheritedHttpProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.InheritedHttpProperty"
+      }
+    },
+    "properties": {
+      "Authentication": {
+        "name": "Authentication",
+        "valueType": {
+          "named": "AWS::CloudExtensions::ProfileEntry.InheritedAuthentication"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.InheritedProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.InheritedProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.InheritedProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_InheritedProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.InheritedProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.InheritedProperty"
+      }
+    },
+    "properties": {
+      "ExecutionRole": {
+        "name": "ExecutionRole",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "InterfaceDefaults": {
+        "name": "InterfaceDefaults",
+        "valueType": {
+          "named": "AWS::CloudExtensions::ProfileEntry.InterfaceDefaults"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.InterfaceDefaultsProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.InterfaceDefaultsProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.InterfaceDefaultsProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_InterfaceDefaultsProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.InterfaceDefaultsProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.InterfaceDefaultsProperty"
+      }
+    },
+    "properties": {
+      "Http": {
+        "name": "Http",
+        "valueType": {
+          "named": "AWS::CloudExtensions::ProfileEntry.InheritedHttp"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.InterfaceProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.InterfaceProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.InterfaceProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_InterfaceProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.InterfaceProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.InterfaceProperty"
+      }
+    },
+    "properties": {
+      "Http": {
+        "name": "Http",
+        "valueType": {
+          "named": "AWS::CloudExtensions::ProfileEntry.Http"
+        },
+        "required": true
+      },
+      "InterfaceId": {
+        "name": "InterfaceId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.SecretKeyProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.SecretKeyProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.SecretKeyProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_SecretKeyProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.SecretKeyProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.SecretKeyProperty"
+      }
+    },
+    "properties": {
+      "Literal": {
+        "name": "Literal",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Reference": {
+        "name": "Reference",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::CloudExtensions::ProfileEntry.VersionPolicyProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudextensions",
+        "name": "CfnProfileEntry.VersionPolicyProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudExtensions",
+        "name": "CfnProfileEntry.VersionPolicyProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudextensions",
+        "package": "cloud_extensions",
+        "name": "CfnProfileEntry_VersionPolicyProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudextensions",
+        "name": "CfnProfileEntry.VersionPolicyProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudextensions",
+        "name": "CfnProfileEntry.VersionPolicyProperty"
+      }
+    },
+    "properties": {
+      "UpdateStrategy": {
+        "name": "UpdateStrategy",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "VersionSelector": {
+        "name": "VersionSelector",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
   "AWS::CloudFormation::ChangeSet.TagsItemsProperty": {
     "name": {
       "typescript": {
@@ -98178,6 +99409,262 @@
       }
     }
   },
+  "AWS::CloudWatch::Experiment.AgentCoreRuntimeDefinitionProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudwatch",
+        "name": "CfnExperiment.AgentCoreRuntimeDefinitionProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudWatch",
+        "name": "CfnExperiment.AgentCoreRuntimeDefinitionProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudwatch",
+        "package": "cloud_watch",
+        "name": "CfnExperiment_AgentCoreRuntimeDefinitionProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudwatch",
+        "name": "CfnExperiment.AgentCoreRuntimeDefinitionProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudwatch",
+        "name": "CfnExperiment.AgentCoreRuntimeDefinitionProperty"
+      }
+    },
+    "properties": {
+      "RuntimeArn": {
+        "name": "RuntimeArn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::CloudWatch::Experiment.DatasetExperimentConfigProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudwatch",
+        "name": "CfnExperiment.DatasetExperimentConfigProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudWatch",
+        "name": "CfnExperiment.DatasetExperimentConfigProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudwatch",
+        "package": "cloud_watch",
+        "name": "CfnExperiment_DatasetExperimentConfigProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudwatch",
+        "name": "CfnExperiment.DatasetExperimentConfigProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudwatch",
+        "name": "CfnExperiment.DatasetExperimentConfigProperty"
+      }
+    },
+    "properties": {
+      "CollectTraceStats": {
+        "name": "CollectTraceStats",
+        "valueType": {
+          "primitive": "boolean"
+        }
+      },
+      "ExecutionRoleArn": {
+        "name": "ExecutionRoleArn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "ResultsLogGroup": {
+        "name": "ResultsLogGroup",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "TraceLogGroups": {
+        "name": "TraceLogGroups",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      }
+    }
+  },
+  "AWS::CloudWatch::Experiment.ExperimentConfigProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudwatch",
+        "name": "CfnExperiment.ExperimentConfigProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudWatch",
+        "name": "CfnExperiment.ExperimentConfigProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudwatch",
+        "package": "cloud_watch",
+        "name": "CfnExperiment_ExperimentConfigProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudwatch",
+        "name": "CfnExperiment.ExperimentConfigProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudwatch",
+        "name": "CfnExperiment.ExperimentConfigProperty"
+      }
+    },
+    "properties": {
+      "Dataset": {
+        "name": "Dataset",
+        "valueType": {
+          "named": "AWS::CloudWatch::Experiment.DatasetExperimentConfig"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::CloudWatch::Experiment.ExperimentTargetProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudwatch",
+        "name": "CfnExperiment.ExperimentTargetProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudWatch",
+        "name": "CfnExperiment.ExperimentTargetProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudwatch",
+        "package": "cloud_watch",
+        "name": "CfnExperiment_ExperimentTargetProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudwatch",
+        "name": "CfnExperiment.ExperimentTargetProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudwatch",
+        "name": "CfnExperiment.ExperimentTargetProperty"
+      }
+    },
+    "properties": {
+      "Definition": {
+        "name": "Definition",
+        "valueType": {
+          "named": "AWS::CloudWatch::Experiment.TargetDefinition"
+        },
+        "required": true
+      },
+      "Environment": {
+        "name": "Environment",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Name": {
+        "name": "Name",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ServiceName": {
+        "name": "ServiceName",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::CloudWatch::Experiment.HttpsEndpointDefinitionProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudwatch",
+        "name": "CfnExperiment.HttpsEndpointDefinitionProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudWatch",
+        "name": "CfnExperiment.HttpsEndpointDefinitionProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudwatch",
+        "package": "cloud_watch",
+        "name": "CfnExperiment_HttpsEndpointDefinitionProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudwatch",
+        "name": "CfnExperiment.HttpsEndpointDefinitionProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudwatch",
+        "name": "CfnExperiment.HttpsEndpointDefinitionProperty"
+      }
+    },
+    "properties": {
+      "BaseUrl": {
+        "name": "BaseUrl",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::CloudWatch::Experiment.TargetDefinitionProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cloudwatch",
+        "name": "CfnExperiment.TargetDefinitionProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CloudWatch",
+        "name": "CfnExperiment.TargetDefinitionProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscloudwatch",
+        "package": "cloud_watch",
+        "name": "CfnExperiment_TargetDefinitionProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cloudwatch",
+        "name": "CfnExperiment.TargetDefinitionProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cloudwatch",
+        "name": "CfnExperiment.TargetDefinitionProperty"
+      }
+    },
+    "properties": {
+      "AgentCoreRuntime": {
+        "name": "AgentCoreRuntime",
+        "valueType": {
+          "named": "AWS::CloudWatch::Experiment.AgentCoreRuntimeDefinition"
+        }
+      },
+      "Custom": {
+        "name": "Custom",
+        "valueType": {
+          "primitive": "json"
+        }
+      },
+      "HttpsEndpoint": {
+        "name": "HttpsEndpoint",
+        "valueType": {
+          "named": "AWS::CloudWatch::Experiment.HttpsEndpointDefinition"
+        }
+      }
+    }
+  },
   "AWS::CloudWatch::Integration.ApiKeyCredentialProperty": {
     "name": {
       "typescript": {
@@ -104198,6 +105685,91 @@
       }
     }
   },
+  "AWS::Cognito::UserPool.AcrConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cognito",
+        "name": "CfnUserPool.AcrConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Cognito",
+        "name": "CfnUserPool.AcrConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscognito",
+        "package": "cognito",
+        "name": "CfnUserPool_AcrConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cognito",
+        "name": "CfnUserPool.AcrConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cognito",
+        "name": "CfnUserPool.AcrConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Level1": {
+        "name": "Level1",
+        "valueType": {
+          "named": "AWS::Cognito::UserPool.AcrLevelConfig"
+        }
+      },
+      "Level2": {
+        "name": "Level2",
+        "valueType": {
+          "named": "AWS::Cognito::UserPool.AcrLevelConfig"
+        }
+      },
+      "Level3": {
+        "name": "Level3",
+        "valueType": {
+          "named": "AWS::Cognito::UserPool.AcrLevelConfig"
+        }
+      },
+      "Level4": {
+        "name": "Level4",
+        "valueType": {
+          "named": "AWS::Cognito::UserPool.AcrLevelConfig"
+        }
+      }
+    }
+  },
+  "AWS::Cognito::UserPool.AcrLevelConfigProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cognito",
+        "name": "CfnUserPool.AcrLevelConfigProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Cognito",
+        "name": "CfnUserPool.AcrLevelConfigProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscognito",
+        "package": "cognito",
+        "name": "CfnUserPool_AcrLevelConfigProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cognito",
+        "name": "CfnUserPool.AcrLevelConfigProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cognito",
+        "name": "CfnUserPool.AcrLevelConfigProperty"
+      }
+    },
+    "properties": {
+      "AcrValue": {
+        "name": "AcrValue",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::Cognito::UserPool.AdminCreateUserConfigProperty": {
     "name": {
       "typescript": {
@@ -105730,6 +107302,57 @@
         "name": "Failover",
         "valueType": {
           "named": "AWS::Cognito::UserPoolDomain.FailoverType"
+        }
+      }
+    }
+  },
+  "AWS::Cognito::UserPoolIdentityProvider.AcrMappingProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cognito",
+        "name": "CfnUserPoolIdentityProvider.AcrMappingProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Cognito",
+        "name": "CfnUserPoolIdentityProvider.AcrMappingProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscognito",
+        "package": "cognito",
+        "name": "CfnUserPoolIdentityProvider_AcrMappingProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cognito",
+        "name": "CfnUserPoolIdentityProvider.AcrMappingProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cognito",
+        "name": "CfnUserPoolIdentityProvider.AcrMappingProperty"
+      }
+    },
+    "properties": {
+      "Level1": {
+        "name": "Level1",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Level2": {
+        "name": "Level2",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Level3": {
+        "name": "Level3",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Level4": {
+        "name": "Level4",
+        "valueType": {
+          "primitive": "string"
         }
       }
     }
@@ -117838,6 +119461,52 @@
         "name": "AgentlessConfig",
         "valueType": {
           "primitive": "json"
+        }
+      }
+    }
+  },
+  "AWS::ConnectCampaignsV2::InstanceOnboarding.EncryptionConfigProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-connectcampaignsv2",
+        "name": "CfnInstanceOnboarding.EncryptionConfigProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ConnectCampaignsV2",
+        "name": "CfnInstanceOnboarding.EncryptionConfigProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsconnectcampaignsv2",
+        "package": "connect_campaigns_v2",
+        "name": "CfnInstanceOnboarding_EncryptionConfigProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.connectcampaignsv2",
+        "name": "CfnInstanceOnboarding.EncryptionConfigProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_connectcampaignsv2",
+        "name": "CfnInstanceOnboarding.EncryptionConfigProperty"
+      }
+    },
+    "properties": {
+      "Enabled": {
+        "name": "Enabled",
+        "valueType": {
+          "primitive": "boolean"
+        },
+        "required": true
+      },
+      "EncryptionType": {
+        "name": "EncryptionType",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "KeyArn": {
+        "name": "KeyArn",
+        "valueType": {
+          "primitive": "string"
         }
       }
     }
@@ -149952,6 +151621,12 @@
           "primitive": "string"
         }
       },
+      "Throughput": {
+        "name": "Throughput",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
       "VolumeSize": {
         "name": "VolumeSize",
         "valueType": {
@@ -158104,6 +159779,12 @@
       }
     },
     "properties": {
+      "ApiGatewayV2": {
+        "name": "ApiGatewayV2",
+        "valueType": {
+          "named": "AWS::EC2::VPCEncryptionControl.VpcEncryptionControlExclusion"
+        }
+      },
       "EgressOnlyInternetGateway": {
         "name": "EgressOnlyInternetGateway",
         "valueType": {
@@ -158112,6 +159793,12 @@
       },
       "ElasticFileSystem": {
         "name": "ElasticFileSystem",
+        "valueType": {
+          "named": "AWS::EC2::VPCEncryptionControl.VpcEncryptionControlExclusion"
+        }
+      },
+      "GlobalAccelerator": {
+        "name": "GlobalAccelerator",
         "valueType": {
           "named": "AWS::EC2::VPCEncryptionControl.VpcEncryptionControlExclusion"
         }
@@ -274245,6 +275932,57 @@
           "primitive": "string"
         },
         "required": true
+      },
+      "SwitchingConfiguration": {
+        "name": "SwitchingConfiguration",
+        "valueType": {
+          "named": "AWS::MediaConnect::RouterOutput.FabricSwitchingConfiguration"
+        }
+      },
+      "SwitchingMode": {
+        "name": "SwitchingMode",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::MediaConnect::RouterOutput.FabricSwitchingConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-mediaconnect",
+        "name": "CfnRouterOutput.FabricSwitchingConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.MediaConnect",
+        "name": "CfnRouterOutput.FabricSwitchingConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsmediaconnect",
+        "package": "media_connect",
+        "name": "CfnRouterOutput_FabricSwitchingConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.mediaconnect",
+        "name": "CfnRouterOutput.FabricSwitchingConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_mediaconnect",
+        "name": "CfnRouterOutput.FabricSwitchingConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Immediate": {
+        "name": "Immediate",
+        "valueType": {
+          "primitive": "json"
+        }
+      },
+      "KeyFrame": {
+        "name": "KeyFrame",
+        "valueType": {
+          "named": "AWS::MediaConnect::RouterOutput.KeyFrameFabricSwitchingConfiguration"
+        }
       }
     }
   },
@@ -274323,6 +276061,39 @@
         "name": "EncryptionKeyType",
         "valueType": {
           "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::MediaConnect::RouterOutput.KeyFrameFabricSwitchingConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-mediaconnect",
+        "name": "CfnRouterOutput.KeyFrameFabricSwitchingConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.MediaConnect",
+        "name": "CfnRouterOutput.KeyFrameFabricSwitchingConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsmediaconnect",
+        "package": "media_connect",
+        "name": "CfnRouterOutput_KeyFrameFabricSwitchingConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.mediaconnect",
+        "name": "CfnRouterOutput.KeyFrameFabricSwitchingConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_mediaconnect",
+        "name": "CfnRouterOutput.KeyFrameFabricSwitchingConfigurationProperty"
+      }
+    },
+    "properties": {
+      "KeyFrameWaitMilliseconds": {
+        "name": "KeyFrameWaitMilliseconds",
+        "valueType": {
+          "primitive": "number"
         }
       }
     }
@@ -296798,6 +298569,57 @@
       }
     }
   },
+  "AWS::NetworkFirewall::Firewall.NatGatewayCreateMappingProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-networkfirewall",
+        "name": "CfnFirewall.NatGatewayCreateMappingProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.NetworkFirewall",
+        "name": "CfnFirewall.NatGatewayCreateMappingProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsnetworkfirewall",
+        "package": "network_firewall",
+        "name": "CfnFirewall_NatGatewayCreateMappingProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.networkfirewall",
+        "name": "CfnFirewall.NatGatewayCreateMappingProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_networkfirewall",
+        "name": "CfnFirewall.NatGatewayCreateMappingProperty"
+      }
+    },
+    "properties": {
+      "AllocationIds": {
+        "name": "AllocationIds",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        },
+        "required": true
+      },
+      "PrivateIps": {
+        "name": "PrivateIps",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "SubnetId": {
+        "name": "SubnetId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::NetworkFirewall::Firewall.NatGatewayMappingProperty": {
     "name": {
       "typescript": {
@@ -297724,6 +299546,42 @@
       }
     }
   },
+  "AWS::NetworkFirewall::RuleGroup.ContextSetProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-networkfirewall",
+        "name": "CfnRuleGroup.ContextSetProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.NetworkFirewall",
+        "name": "CfnRuleGroup.ContextSetProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsnetworkfirewall",
+        "package": "network_firewall",
+        "name": "CfnRuleGroup_ContextSetProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.networkfirewall",
+        "name": "CfnRuleGroup.ContextSetProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_networkfirewall",
+        "name": "CfnRuleGroup.ContextSetProperty"
+      }
+    },
+    "properties": {
+      "Definition": {
+        "name": "Definition",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::NetworkFirewall::RuleGroup.CustomActionProperty": {
     "name": {
       "typescript": {
@@ -298320,6 +300178,14 @@
       }
     },
     "properties": {
+      "ContextSets": {
+        "name": "ContextSets",
+        "valueType": {
+          "mapOf": {
+            "named": "AWS::NetworkFirewall::RuleGroup.ContextSet"
+          }
+        }
+      },
       "IPSets": {
         "name": "IPSets",
         "valueType": {
@@ -298917,6 +300783,12 @@
       }
     },
     "properties": {
+      "DeploymentMode": {
+        "name": "DeploymentMode",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
       "DestinationPorts": {
         "name": "DestinationPorts",
         "valueType": {
@@ -425196,6 +427068,212 @@
       }
     }
   },
+  "AWS::RedshiftServerless::ExpressConfiguration.ConfigParameterProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-redshiftserverless",
+        "name": "CfnExpressConfiguration.ConfigParameterProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.RedshiftServerless",
+        "name": "CfnExpressConfiguration.ConfigParameterProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsredshiftserverless",
+        "package": "redshift_serverless",
+        "name": "CfnExpressConfiguration_ConfigParameterProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.redshiftserverless",
+        "name": "CfnExpressConfiguration.ConfigParameterProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_redshiftserverless",
+        "name": "CfnExpressConfiguration.ConfigParameterProperty"
+      }
+    },
+    "properties": {
+      "ParameterKey": {
+        "name": "ParameterKey",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ParameterValue": {
+        "name": "ParameterValue",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::RedshiftServerless::ExpressConfiguration.EndpointProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-redshiftserverless",
+        "name": "CfnExpressConfiguration.EndpointProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.RedshiftServerless",
+        "name": "CfnExpressConfiguration.EndpointProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsredshiftserverless",
+        "package": "redshift_serverless",
+        "name": "CfnExpressConfiguration_EndpointProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.redshiftserverless",
+        "name": "CfnExpressConfiguration.EndpointProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_redshiftserverless",
+        "name": "CfnExpressConfiguration.EndpointProperty"
+      }
+    },
+    "properties": {
+      "Address": {
+        "name": "Address",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Port": {
+        "name": "Port",
+        "valueType": {
+          "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::RedshiftServerless::ExpressConfiguration.LoggingConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-redshiftserverless",
+        "name": "CfnExpressConfiguration.LoggingConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.RedshiftServerless",
+        "name": "CfnExpressConfiguration.LoggingConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsredshiftserverless",
+        "package": "redshift_serverless",
+        "name": "CfnExpressConfiguration_LoggingConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.redshiftserverless",
+        "name": "CfnExpressConfiguration.LoggingConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_redshiftserverless",
+        "name": "CfnExpressConfiguration.LoggingConfigurationProperty"
+      }
+    },
+    "properties": {
+      "LogDestinationType": {
+        "name": "LogDestinationType",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "LogExports": {
+        "name": "LogExports",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "S3TableAction": {
+        "name": "S3TableAction",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "S3TableGranularity": {
+        "name": "S3TableGranularity",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "S3TableKmsKeyId": {
+        "name": "S3TableKmsKeyId",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "S3TableNames": {
+        "name": "S3TableNames",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "S3TablePublishStatus": {
+        "name": "S3TablePublishStatus",
+        "valueType": {
+          "named": "AWS::RedshiftServerless::ExpressConfiguration.S3TablePublishStatus"
+        }
+      }
+    }
+  },
+  "AWS::RedshiftServerless::ExpressConfiguration.S3TablePublishStatusProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-redshiftserverless",
+        "name": "CfnExpressConfiguration.S3TablePublishStatusProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.RedshiftServerless",
+        "name": "CfnExpressConfiguration.S3TablePublishStatusProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsredshiftserverless",
+        "package": "redshift_serverless",
+        "name": "CfnExpressConfiguration_S3TablePublishStatusProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.redshiftserverless",
+        "name": "CfnExpressConfiguration.S3TablePublishStatusProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_redshiftserverless",
+        "name": "CfnExpressConfiguration.S3TablePublishStatusProperty"
+      }
+    },
+    "properties": {
+      "EnabledAll": {
+        "name": "EnabledAll",
+        "valueType": {
+          "primitive": "boolean"
+        }
+      },
+      "LastIngestionTimes": {
+        "name": "LastIngestionTimes",
+        "valueType": {
+          "mapOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "S3TableNamespace": {
+        "name": "S3TableNamespace",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "S3Tables": {
+        "name": "S3Tables",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      }
+    }
+  },
   "AWS::RedshiftServerless::Namespace.NamespaceProperty": {
     "name": {
       "typescript": {
@@ -467549,6 +469627,12 @@
       },
       "MasterSecretKmsKeyArn": {
         "name": "MasterSecretKmsKeyArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "PermissionsBoundaryArn": {
+        "name": "PermissionsBoundaryArn",
         "valueType": {
           "primitive": "string"
         }
