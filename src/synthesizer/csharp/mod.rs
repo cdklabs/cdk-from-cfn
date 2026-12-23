@@ -177,9 +177,7 @@ impl Synthesizer for CSharp<'_> {
             for param in have_default_or_special_type_params {
                 let name = pascal_case(&param.name);
                 // example: AWS::EC2::Image::Id, List<AWS::EC2::VPC::Id>, AWS::SSM::Parameter::Value<List<String>>
-                if param.constructor_type.contains("AWS::")
-                    || param.no_echo.as_ref().is_some_and(|x| x == "true")
-                {
+                if param.is_cfn_parameter() {
                     let value_as = match &param.constructor_type {
                         t if t.contains("List") => "ValueAsList",
                         _ => "ValueAsString",
@@ -353,7 +351,7 @@ impl Synthesizer for CSharp<'_> {
                 map.line("},");
             }
 
-            if ir.has_deploy_time_lookup(&mapping.name) {
+            if ir.has_deploy_time_lookup(&mapping.name, ResourceIr::is_deploy_time_lookup) {
                 let var = camel_case(&mapping.name);
                 ctor.line(format!(
                     "var {var}CfnMapping = new CfnMapping(this, \"{}\");",

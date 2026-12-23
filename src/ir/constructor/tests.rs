@@ -6,6 +6,16 @@ use crate::parser;
 use parser::parameters::ParameterType;
 
 #[test]
+fn test_is_cfn_parameter() {
+    assert!(is_cfn_parameter("AWS::EC2::VPC::Id", None));
+    assert!(is_cfn_parameter("AWS::SSM::Parameter::Value<String>", None));
+    assert!(is_cfn_parameter("String", Some("true")));
+    assert!(is_cfn_parameter("String", Some("True")));
+    assert!(!is_cfn_parameter("String", Some("false")));
+    assert!(!is_cfn_parameter("List<Number>", None));
+}
+
+#[test]
 fn test_constructor_from() {
     let mut parse_tree = IndexMap::default();
     parse_tree.insert(

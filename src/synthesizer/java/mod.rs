@@ -4,6 +4,7 @@ use super::{ClassType, Synthesizer};
 use crate::cdk::{ItemType, Schema, TypeReference};
 use crate::code::{CodeBuffer, IndentOptions};
 use crate::ir::conditions::ConditionIr;
+use crate::ir::constructor::is_cfn_parameter;
 use crate::ir::importer::ImportInstruction;
 use crate::ir::reference::{Origin, PseudoParameter, Reference};
 use crate::ir::resources::{ResourceInstruction, ResourceIr, CFN_CUSTOM_RESOURCE};
@@ -363,10 +364,7 @@ impl<'a> Java<'a> {
         for prop in props {
             match &prop.default_value {
                 None => writer.newline(),
-                Some(v)
-                    if prop.constructor_type.contains("AWS::")
-                        || prop.no_echo.as_ref().is_some_and(|x| x == "true") =>
-                {
+                Some(v) if is_cfn_parameter(&prop.constructor_type, prop.no_echo.as_deref()) => {
                     let value_as = match &prop.constructor_type {
                         t if t.contains("List") => "getValueAsList",
                         _ => "getValueAsString",

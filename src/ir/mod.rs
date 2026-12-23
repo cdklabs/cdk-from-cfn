@@ -4,11 +4,11 @@ use std::collections::HashMap;
 
 use crate::cdk::Schema;
 use crate::ir::conditions::ConditionInstruction;
-use crate::ir::constructor::Constructor;
+use crate::ir::constructor::{is_cfn_parameter, Constructor};
 use crate::ir::importer::ImportInstruction;
 use crate::ir::mappings::MappingInstruction;
 use crate::ir::outputs::OutputInstruction;
-use crate::ir::resources::ResourceInstruction;
+use crate::ir::resources::{ResourceInstruction, ResourceIr};
 use crate::parser::resource::ResourceValue;
 use crate::{CloudformationParseTree, Error};
 
@@ -69,19 +69,23 @@ impl CloudformationProgramIr {
     /// Whether a resource or output looks up the named mapping with a key that is only known at
     /// deploy time. Such lookups are emitted as `Fn::FindInMap`, so the mapping has to be added to
     /// the template as a `CfnMapping`.
-    pub fn has_deploy_time_lookup(&self, mapping: &str) -> bool {
+    pub fn has_deploy_time_lookup(
+        &self,
+        mapping: &str,
+        is_deploy_time: fn(&ResourceIr, &ResourceIr) -> bool,
+    ) -> bool {
         self.resources.iter().any(|res| {
             res.properties
                 .values()
                 .chain(res.metadata.iter())
                 .chain(res.update_policy.iter())
-                .any(|val| val.has_deploy_time_lookup(mapping))
+                .any(|val| val.has_deploy_time_lookup(mapping, is_deploy_time))
         }) || self.outputs.iter().any(|out| {
-            out.value.has_deploy_time_lookup(mapping)
+            out.value.has_deploy_time_lookup(mapping, is_deploy_time)
                 || out
                     .export
                     .as_ref()
-                    .is_some_and(|val| val.has_deploy_time_lookup(mapping))
+                    .is_some_and(|val| val.has_deploy_time_lookup(mapping, is_deploy_time))
         })
     }
 }
@@ -96,11 +100,7 @@ impl ReferenceOrigins {
         let mut origins = HashMap::default();
 
         origins.extend(parse_tree.parameters.iter().map(|(name, param)| {
-            if param
-                .no_echo
-                .as_ref()
-                .is_some_and(|x| x.to_lowercase() == "true")
-            {
+            if is_cfn_parameter(&param.parameter_type.to_string(), param.no_echo.as_deref()) {
                 (name.clone(), Origin::CfnParameter)
             } else {
                 (name.clone(), Origin::Parameter)
