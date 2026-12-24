@@ -474,7 +474,8 @@ fn test_cfn_custom_resource_no_type_override() {
 
 const FIND_IN_MAP_TEMPLATE: &str = r#"{
     "Parameters": {
-        "Stage": { "Type": "String", "Default": "dev" }
+        "Stage": { "Type": "String", "Default": "dev" },
+        "Region": { "Type": "AWS::SSM::Parameter::Value<String>", "Default": "/app/region" }
     },
     "Mappings": {
         "EnvMap": {
@@ -492,6 +493,12 @@ const FIND_IN_MAP_TEMPLATE: &str = r#"{
             "Properties": {
                 "DelaySeconds": { "Fn::FindInMap": ["EnvMap", { "Ref": "Stage" }, "Size"] },
                 "QueueName": { "Fn::FindInMap": ["RegionMapping", { "Ref": "AWS::Region" }, "Name"] }
+            }
+        },
+        "Topic": {
+            "Type": "AWS::SNS::Topic",
+            "Properties": {
+                "TopicName": { "Fn::FindInMap": ["RegionMapping", { "Ref": "Region" }, "Name"] }
             }
         }
     }
@@ -520,6 +527,8 @@ fn find_in_map_with_token_key_uses_cfn_mapping() {
         "const regionMappingCfnMapping = new cdk.CfnMapping(this, 'RegionMapping', { mapping: regionMapping });"
     ));
     assert!(code.contains("queueName: regionMappingCfnMapping.findInMap(this.region, 'Name'),"));
+    // An SSM parameter is a CfnParameter, so its value is a token too.
+    assert!(code.contains("topicName: regionMappingCfnMapping.findInMap(props.region!, 'Name'),"));
 
     // In a construct the CfnMapping gets a generated logical id, so lookups must go through the
     // CfnMapping object rather than a hard-coded mapping name.
@@ -830,7 +839,7 @@ const PARAMETER_CONSTRAINTS_TEMPLATE: &str = r#"{
         },
         "Port": {
             "Type": "Number",
-            "NoEcho": "true",
+            "NoEcho": "True",
             "Default": "5432",
             "MinValue": "01024",
             "MaxValue": "4294967294"

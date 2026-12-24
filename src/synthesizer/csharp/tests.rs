@@ -1068,7 +1068,7 @@ const PARAMETER_CONSTRAINTS_TEMPLATE: &str = r#"{
         },
         "Port": {
             "Type": "Number",
-            "NoEcho": "true",
+            "NoEcho": "True",
             "Default": "5432",
             "MinValue": "01024",
             "MaxValue": "4294967294"

@@ -74,34 +74,39 @@ impl ResourceIr {
         !(is_synth_time(top_level_key) && is_synth_time(second_level_key))
     }
 
-    /// Whether this value contains a deploy-time lookup into the named mapping.
-    pub fn has_deploy_time_lookup(&self, mapping: &str) -> bool {
+    /// Whether this value contains a deploy-time lookup into the named mapping, as
+    /// `is_deploy_time` decides for each lookup's keys.
+    pub fn has_deploy_time_lookup(
+        &self,
+        mapping: &str,
+        is_deploy_time: fn(&ResourceIr, &ResourceIr) -> bool,
+    ) -> bool {
         match self {
             Self::Map(name, tlk, slk) => {
-                (name == mapping && Self::is_deploy_time_lookup(tlk, slk))
-                    || tlk.has_deploy_time_lookup(mapping)
-                    || slk.has_deploy_time_lookup(mapping)
+                (name == mapping && is_deploy_time(tlk, slk))
+                    || tlk.has_deploy_time_lookup(mapping, is_deploy_time)
+                    || slk.has_deploy_time_lookup(mapping, is_deploy_time)
             }
-            Self::Array(_, list) | Self::Join(_, list) | Self::Sub(list) => {
-                list.iter().any(|val| val.has_deploy_time_lookup(mapping))
-            }
+            Self::Array(_, list) | Self::Join(_, list) | Self::Sub(list) => list
+                .iter()
+                .any(|val| val.has_deploy_time_lookup(mapping, is_deploy_time)),
             Self::Object(_, props) => props
                 .values()
-                .any(|val| val.has_deploy_time_lookup(mapping)),
+                .any(|val| val.has_deploy_time_lookup(mapping, is_deploy_time)),
             Self::If(_, when_true, when_false) => {
-                when_true.has_deploy_time_lookup(mapping)
-                    || when_false.has_deploy_time_lookup(mapping)
+                when_true.has_deploy_time_lookup(mapping, is_deploy_time)
+                    || when_false.has_deploy_time_lookup(mapping, is_deploy_time)
             }
             Self::Cidr(range, count, mask) => {
-                range.has_deploy_time_lookup(mapping)
-                    || count.has_deploy_time_lookup(mapping)
-                    || mask.has_deploy_time_lookup(mapping)
+                range.has_deploy_time_lookup(mapping, is_deploy_time)
+                    || count.has_deploy_time_lookup(mapping, is_deploy_time)
+                    || mask.has_deploy_time_lookup(mapping, is_deploy_time)
             }
             Self::Split(_, val)
             | Self::Base64(val)
             | Self::ImportValue(val)
             | Self::GetAZs(val)
-            | Self::Select(_, val) => val.has_deploy_time_lookup(mapping),
+            | Self::Select(_, val) => val.has_deploy_time_lookup(mapping, is_deploy_time),
             Self::Null
             | Self::Bool(_)
             | Self::Number(_)

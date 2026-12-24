@@ -73,5 +73,29 @@ pub struct ConstructorParameter {
     pub no_echo: Option<String>,
 }
 
+impl ConstructorParameter {
+    /// Whether this parameter is a `CfnParameter`, as [`is_cfn_parameter`] decides.
+    pub fn is_cfn_parameter(&self) -> bool {
+        is_cfn_parameter(&self.constructor_type, self.no_echo.as_deref())
+    }
+
+    /// Whether this parameter sets `NoEcho`, as [`is_no_echo`] decides.
+    pub fn is_no_echo(&self) -> bool {
+        is_no_echo(self.no_echo.as_deref())
+    }
+}
+
+/// Whether a parameter is a `CfnParameter`, whose value is a token when the CDK app runs: an
+/// AWS-specific type such as `AWS::EC2::VPC::Id` or `AWS::SSM::Parameter::Value<String>`, or a
+/// `NoEcho` parameter.
+pub fn is_cfn_parameter(parameter_type: &str, no_echo: Option<&str>) -> bool {
+    parameter_type.contains("AWS::") || is_no_echo(no_echo)
+}
+
+/// Whether a parameter's `NoEcho` value is `true`, in any letter case.
+pub fn is_no_echo(no_echo: Option<&str>) -> bool {
+    no_echo.is_some_and(|x| x.eq_ignore_ascii_case("true"))
+}
+
 #[cfg(test)]
 mod tests;
