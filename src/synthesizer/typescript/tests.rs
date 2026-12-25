@@ -296,7 +296,7 @@ fn test_stack_mode_with_props() {
 
     // Should call super with props
     assert!(
-        code.contains("super(scope, id, props)"),
+        code.contains("super(scope, id, originalProps)"),
         "Should call super with props"
     );
 }
@@ -509,7 +509,7 @@ fn synthesize_find_in_map(class_type: ClassType) -> String {
 #[test]
 fn find_in_map_with_parameter_key_uses_dictionary() {
     let code = synthesize_find_in_map(ClassType::Stack);
-    assert!(code.contains("delaySeconds: envMap[props.stage!]['Size'],"));
+    assert!(code.contains("delaySeconds: envMap[props.stage]['Size'],"));
     assert!(!code.contains("envMapCfnMapping"));
 }
 
@@ -811,7 +811,7 @@ fn test_comment_end_in_descriptions_is_escaped() {
         r#"   * @default '*\/5 * * * *'"#,
         r#" * Runs the *\/5 job"#,
         r#"   * ARN *\/ of the queue"#,
-        r#"schedule: props.schedule ?? '*/5 * * * *',"#,
+        r#"schedule: originalProps.schedule ?? '*/5 * * * *',"#,
     ] {
         assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
     }
@@ -868,4 +868,77 @@ fn test_cfn_parameter_keeps_constraints() {
     ] {
         assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
     }
+}
+
+const DEFAULT_PARAMETER_TEMPLATE: &str = r#"{
+    "AWSTemplateFormatVersion": "2010-09-09",
+    "Parameters": {
+        "BucketPrefix": {
+            "Type": "String",
+            "Default": "my-prefix"
+        }
+    },
+    "Resources": {
+        "MyBucket": {
+            "Type": "AWS::S3::Bucket",
+            "Properties": {
+                "BucketName": { "Ref": "BucketPrefix" }
+            }
+        }
+    }
+}"#;
+
+#[test]
+fn test_default_props_do_not_need_non_null_assertions() {
+    let cfn: CloudformationParseTree = serde_json::from_str(DEFAULT_PARAMETER_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("typescript", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    for expected in [
+        "id: string, originalProps: TestStackProps = {}) {",
+        "super(scope, id, originalProps);",
+        "const props = {",
+        "...originalProps,",
+        "bucketPrefix: originalProps.bucketPrefix ?? 'my-prefix',",
+        "bucketName: props.bucketPrefix,",
+    ] {
+        assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+    }
+    assert!(
+        !code.contains("props.bucketPrefix!"),
+        "unexpected non-null assertion in:\n{code}"
+    );
+}
+
+#[test]
+fn test_default_props_in_construct_mode() {
+    let cfn: CloudformationParseTree = serde_json::from_str(DEFAULT_PARAMETER_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize(
+        "typescript",
+        &mut output,
+        "TestConstruct",
+        ClassType::Construct,
+    )
+    .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    for expected in [
+        "originalProps: TestConstructProps = {}) {",
+        "super(scope, id);",
+        "const props = {",
+        "bucketPrefix: originalProps.bucketPrefix ?? 'my-prefix',",
+    ] {
+        assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+    }
+    assert!(
+        !code.contains("props.bucketPrefix!"),
+        "unexpected non-null assertion in:\n{code}"
+    );
 }

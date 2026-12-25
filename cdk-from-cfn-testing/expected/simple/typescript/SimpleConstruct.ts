@@ -39,18 +39,18 @@ export class SimpleConstruct extends Construct {
    */
   public readonly isLarge;
 
-  public constructor(scope: Construct, id: string, props: SimpleConstructProps = {}) {
+  public constructor(scope: Construct, id: string, originalProps: SimpleConstructProps = {}) {
     super(scope, id);
 
     // Applying default props
-    props = {
-      ...props,
-      bucketNamePrefix: props.bucketNamePrefix ?? 'bucket',
+    const props = {
+      ...originalProps,
+      bucketNamePrefix: originalProps.bucketNamePrefix ?? 'bucket',
       logDestinationBucketName: new cdk.CfnParameter(this, 'LogDestinationBucketName', {
         type: 'AWS::SSM::Parameter::Value<String>',
-        default: props.logDestinationBucketName?.toString() ?? '/logging/bucket/name',
+        default: originalProps.logDestinationBucketName?.toString() ?? '/logging/bucket/name',
       }).valueAsString,
-      numberParam: props.numberParam ?? 42,
+      numberParam: originalProps.numberParam ?? 42,
     };
 
     // Mappings
@@ -120,7 +120,7 @@ export class SimpleConstruct extends Construct {
       ? new s3.CfnBucket(this, 'Bucket', {
           accessControl: 'Private',
           loggingConfiguration: {
-            destinationBucketName: props.logDestinationBucketName!,
+            destinationBucketName: props.logDestinationBucketName,
           },
           websiteConfiguration: {
             redirectAllRequestsTo: {

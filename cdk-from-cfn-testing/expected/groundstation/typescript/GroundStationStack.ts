@@ -56,31 +56,31 @@ export interface GroundStationStackProps extends cdk.StackProps {
 export class GroundStationStack extends cdk.Stack {
   public readonly snsTopicArn;
 
-  public constructor(scope: cdk.App, id: string, props: GroundStationStackProps = {}) {
-    super(scope, id, props);
+  public constructor(scope: cdk.App, id: string, originalProps: GroundStationStackProps = {}) {
+    super(scope, id, originalProps);
 
     // Applying default props
-    props = {
-      ...props,
-      groundStationS3DataDeliveryBucketName: props.groundStationS3DataDeliveryBucketName ?? 'aws-groundstation-s3dd-your-bucket',
-      notificationEmail: props.notificationEmail ?? 'someone@somewhere.com',
-      satelliteName: props.satelliteName ?? 'JPSS1',
-      softwareS3Bucket: props.softwareS3Bucket ?? 'your-software-bucket',
-      sshCidrBlock: props.sshCidrBlock ?? '15.16.17.18/32',
+    const props = {
+      ...originalProps,
+      groundStationS3DataDeliveryBucketName: originalProps.groundStationS3DataDeliveryBucketName ?? 'aws-groundstation-s3dd-your-bucket',
+      notificationEmail: originalProps.notificationEmail ?? 'someone@somewhere.com',
+      satelliteName: originalProps.satelliteName ?? 'JPSS1',
+      softwareS3Bucket: originalProps.softwareS3Bucket ?? 'your-software-bucket',
+      sshCidrBlock: originalProps.sshCidrBlock ?? '15.16.17.18/32',
       sshKeyName: new cdk.CfnParameter(this, 'SSHKeyName', {
         type: 'AWS::EC2::KeyPair::KeyName',
-        default: props.sshKeyName?.toString() ?? '',
+        default: originalProps.sshKeyName?.toString() ?? '',
         description: 'Name of the ssh key used to access ec2 hosts. Set this up ahead of time.',
         constraintDescription: 'must be the name of an existing EC2 KeyPair.',
       }).valueAsString,
       vpcId: new cdk.CfnParameter(this, 'VpcId', {
         type: 'AWS::EC2::VPC::Id',
-        default: props.vpcId?.toString() ?? '',
+        default: originalProps.vpcId?.toString() ?? '',
         description: 'VPC to launch instances in.',
       }).valueAsString,
       subnetId: new cdk.CfnParameter(this, 'SubnetId', {
         type: 'AWS::EC2::Subnet::Id',
-        default: props.subnetId?.toString() ?? '',
+        default: originalProps.subnetId?.toString() ?? '',
         description: 'Subnet to launch instances in',
       }).valueAsString,
     };
@@ -131,7 +131,7 @@ export class GroundStationStack extends cdk.Stack {
 
     // Resources
     const groundStationS3DataDeliveryBucket = new s3.CfnBucket(this, 'GroundStationS3DataDeliveryBucket', {
-      bucketName: props.groundStationS3DataDeliveryBucketName!,
+      bucketName: props.groundStationS3DataDeliveryBucketName,
     });
     groundStationS3DataDeliveryBucket.cfnOptions.deletionPolicy = cdk.CfnDeletionPolicy.RETAIN;
 
@@ -191,13 +191,13 @@ export class GroundStationStack extends cdk.Stack {
 
     const instanceSecurityGroup = new ec2.CfnSecurityGroup(this, 'InstanceSecurityGroup', {
       groupDescription: 'AWS Ground Station receiver instance security group.',
-      vpcId: props.vpcId!,
+      vpcId: props.vpcId,
       securityGroupIngress: [
         {
           ipProtocol: 'tcp',
           fromPort: 22,
           toPort: 22,
-          cidrIp: props.sshCidrBlock!,
+          cidrIp: props.sshCidrBlock,
           description: 'Inbound SSH access',
         },
       ],
@@ -240,11 +240,11 @@ export class GroundStationStack extends cdk.Stack {
     const snsTopic = new sns.CfnTopic(this, 'snsTopic', {
       displayName: [
         'GS-S3-Data-Delivery',
-        props.satelliteName!,
+        props.satelliteName,
       ].join('-'),
       subscription: [
         {
-          endpoint: props.notificationEmail!,
+          endpoint: props.notificationEmail,
           protocol: 'email',
         },
       ],
@@ -269,7 +269,7 @@ export class GroundStationStack extends cdk.Stack {
             Resource: [
               [
                 'arn:aws:s3:::',
-                props.groundStationS3DataDeliveryBucketName!,
+                props.groundStationS3DataDeliveryBucketName,
               ].join(''),
             ],
           },
@@ -281,7 +281,7 @@ export class GroundStationStack extends cdk.Stack {
             Resource: [
               [
                 'arn:aws:s3:::',
-                props.groundStationS3DataDeliveryBucketName!,
+                props.groundStationS3DataDeliveryBucketName,
                 '/*',
               ].join(''),
             ],
@@ -324,7 +324,7 @@ export class GroundStationStack extends cdk.Stack {
             Effect: 'Allow',
             Resource: [
               'arn:aws:s3:::',
-              props.softwareS3Bucket!,
+              props.softwareS3Bucket,
               '/*',
             ].join(''),
           },
@@ -359,7 +359,7 @@ export class GroundStationStack extends cdk.Stack {
             Effect: 'Allow',
             Resource: [
               'arn:aws:s3:::',
-              props.softwareS3Bucket!,
+              props.softwareS3Bucket,
             ].join(''),
           },
           {
@@ -414,7 +414,7 @@ export class GroundStationStack extends cdk.Stack {
       groupSet: [
         instanceSecurityGroup.ref,
       ],
-      subnetId: props.subnetId!,
+      subnetId: props.subnetId,
     });
 
     const instanceEipAsscociation = new ec2.CfnEIPAssociation(this, 'InstanceEIPAsscociation', {
@@ -427,7 +427,7 @@ export class GroundStationStack extends cdk.Stack {
       iamInstanceProfile: generalInstanceProfile.ref,
       imageId: amiMapCfnMapping.findInMap(this.region, 'ami'),
       instanceType: 'c5.4xlarge',
-      keyName: props.sshKeyName!,
+      keyName: props.sshKeyName,
       monitoring: true,
       networkInterfaces: [
         {
@@ -476,13 +476,13 @@ echo "Creating $GROUND_STATION_BIN_DIR"
 mkdir -p "$GROUND_STATION_BIN_DIR"
 
 echo "Getting Assets from S3"
-aws s3 cp --region ${this.region} "s3://${props.softwareS3Bucket!}/software/RT-STPS/rt-stps-process.sh" "$PROCESS_SCRIPT"
+aws s3 cp --region ${this.region} "s3://${props.softwareS3Bucket}/software/RT-STPS/rt-stps-process.sh" "$PROCESS_SCRIPT"
 chmod +x "$PROCESS_SCRIPT"
 chown ec2-user:ec2-user "$PROCESS_SCRIPT"
 
 echo "Adding call to $PROCESS_SCRIPT into /etc/rc.local"
 echo "TIMESTR=\\$(date '+%Y%m%d-%H%M')" >> /etc/rc.local
-echo "$PROCESS_SCRIPT ${props.satelliteName!} ${props.softwareS3Bucket!} ${props.groundStationS3DataDeliveryBucketName!} 2>&1 | tee $GROUND_STATION_BIN_DIR/data-capture_\\$TIMESTR.log" >> /etc/rc.local
+echo "$PROCESS_SCRIPT ${props.satelliteName} ${props.softwareS3Bucket} ${props.groundStationS3DataDeliveryBucketName} 2>&1 | tee $GROUND_STATION_BIN_DIR/data-capture_\\$TIMESTR.log" >> /etc/rc.local
 chmod +x /etc/rc.d/rc.local
 
 echo "Creating /opt/aws/groundstation/bin/getSNSTopic.sh"
@@ -490,7 +490,7 @@ echo "export SNS_TOPIC=${snsTopic.ref}" > /opt/aws/groundstation/bin/getSNSTopic
 chmod +x /opt/aws/groundstation/bin/getSNSTopic.sh
 
 echo "Sending completion SNS notification"
-export MESSAGE="GroundStation setup is complete for Satellite: ${props.satelliteName!}.  The RT-STPS processor EC2 instance is all setup and ready to go! It will be automatically started after data from a satellite pass has been deposited in your S3 bucket.  Data will be processed using RT-STPS, then copied to the following S3 Bucket: ${props.groundStationS3DataDeliveryBucketName!}.  A summary of the contact will be emailed to ${props.notificationEmail!}. The EC2 instance will now be stopped."
+export MESSAGE="GroundStation setup is complete for Satellite: ${props.satelliteName}.  The RT-STPS processor EC2 instance is all setup and ready to go! It will be automatically started after data from a satellite pass has been deposited in your S3 bucket.  Data will be processed using RT-STPS, then copied to the following S3 Bucket: ${props.groundStationS3DataDeliveryBucketName}.  A summary of the contact will be emailed to ${props.notificationEmail}. The EC2 instance will now be stopped."
 aws sns publish --topic-arn ${snsTopic.ref} --message "$MESSAGE" --region ${this.region}
 
 echo "Shutting down the EC2 instance"
@@ -508,7 +508,7 @@ exit 0
         s3RecordingConfig: {
           bucketArn: [
             'arn:aws:s3:::',
-            props.groundStationS3DataDeliveryBucketName!,
+            props.groundStationS3DataDeliveryBucketName,
           ].join(''),
           roleArn: groundStationS3DataDeliveryRole.attrArn,
           prefix: 'data/JPSS1/{year}/{month}/{day}',
@@ -562,7 +562,7 @@ exit 0
             Resource: [
               [
                 'arn:aws:s3:::',
-                props.groundStationS3DataDeliveryBucketName!,
+                props.groundStationS3DataDeliveryBucketName,
                 '/*',
               ].join(''),
             ],
@@ -575,7 +575,7 @@ exit 0
             Resource: [
               [
                 'arn:aws:s3:::',
-                props.groundStationS3DataDeliveryBucketName!,
+                props.groundStationS3DataDeliveryBucketName,
               ].join(''),
             ],
           },
@@ -634,7 +634,7 @@ exit 0
       timeout: 300,
       role: groundStationS3ddLambdaRole.attrArn,
       code: {
-        s3Bucket: props.softwareS3Bucket!,
+        s3Bucket: props.softwareS3Bucket,
         s3Key: 'software/RT-STPS/lambda.zip',
       },
     });
