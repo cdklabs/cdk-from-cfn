@@ -1121,3 +1121,41 @@ fn test_output_description_cannot_close_the_docstring() {
     );
     assert!(!code.contains(r#"say """"#), "got:\n{code}");
 }
+
+#[test]
+fn test_update_policy_keeps_cloudformation_keys() {
+    let code = synthesize_python(
+        r#"{
+        "Resources": {
+            "ASG": {
+                "Type": "AWS::AutoScaling::AutoScalingGroup",
+                "DeletionPolicy": "Retain",
+                "UpdatePolicy": {
+                    "AutoScalingRollingUpdate": {
+                        "MinInstancesInService": 1
+                    }
+                },
+                "Properties": {
+                    "MaxSize": "2",
+                    "MinSize": "1"
+                }
+            }
+        }
+    }"#,
+    );
+
+    // A dict of PascalCase keys is not a CfnUpdatePolicy, so the policy must go
+    // through add_override, and the next statement must start on its own line.
+    assert!(
+        code.contains(concat!(
+            "    asg.add_override('UpdatePolicy', {\n",
+            "      'AutoScalingRollingUpdate': {\n",
+            "        'MinInstancesInService': 1,\n",
+            "      },\n",
+            "    })\n",
+            "    asg.cfn_options.deletion_policy = cdk.CfnDeletionPolicy.RETAIN\n",
+        )),
+        "got:\n{code}"
+    );
+    assert!(!code.contains("cfn_options.update_policy"), "got:\n{code}");
+}

@@ -936,7 +936,13 @@ fn test_custom_resource_update_policy() {
         .unwrap();
     let code = String::from_utf8(output).unwrap();
 
-    assert!(code.contains("myCustomResource.getCfnOptions().setUpdatePolicy("));
+    assert!(
+        code.contains(
+            "myCustomResource.addOverride(\"UpdatePolicy\", Map.of(\"AutoScalingRollingUpdate\""
+        ),
+        "got:\n{code}"
+    );
+    assert!(!code.contains("setUpdatePolicy("), "got:\n{code}");
 }
 
 #[test]
@@ -1259,4 +1265,40 @@ fn test_cfn_parameter_keeps_constraints() {
     ] {
         assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
     }
+}
+
+const REGULAR_RESOURCE_UPDATE_POLICY_TEMPLATE: &str = r#"{
+    "Resources": {
+        "ASG": {
+            "Type": "AWS::AutoScaling::AutoScalingGroup",
+            "UpdatePolicy": {
+                "AutoScalingRollingUpdate": {
+                    "MinInstancesInService": 1
+                }
+            },
+            "Properties": {
+                "MaxSize": "2",
+                "MinSize": "1"
+            }
+        }
+    }
+}"#;
+
+#[test]
+fn test_regular_resource_update_policy() {
+    let cfn: CloudformationParseTree =
+        serde_json::from_str(REGULAR_RESOURCE_UPDATE_POLICY_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("java", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    // setUpdatePolicy takes a CfnUpdatePolicy, which a Map does not satisfy.
+    assert!(
+        code.contains("asg.addOverride(\"UpdatePolicy\", Map.of(\"AutoScalingRollingUpdate\", Map.of(\"MinInstancesInService\", 1)));"),
+        "got:\n{code}"
+    );
+    assert!(!code.contains("setUpdatePolicy("), "got:\n{code}");
 }

@@ -869,3 +869,47 @@ fn test_cfn_parameter_keeps_constraints() {
         assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
     }
 }
+
+const UPDATE_POLICY_TEMPLATE: &str = r#"{
+    "Resources": {
+        "ASG": {
+            "Type": "AWS::AutoScaling::AutoScalingGroup",
+            "DeletionPolicy": "Retain",
+            "UpdatePolicy": {
+                "AutoScalingRollingUpdate": {
+                    "MinInstancesInService": 1
+                }
+            },
+            "Properties": {
+                "MaxSize": "2",
+                "MinSize": "1"
+            }
+        }
+    }
+}"#;
+
+#[test]
+fn test_update_policy_keeps_cloudformation_keys() {
+    let cfn: CloudformationParseTree = serde_json::from_str(UPDATE_POLICY_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("typescript", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    // CfnUpdatePolicy's fields are camelCase, so the PascalCase keys must go
+    // through addOverride, and the next statement must start on its own line.
+    assert!(
+        code.contains(concat!(
+            "    asg.addOverride('UpdatePolicy', {\n",
+            "      AutoScalingRollingUpdate: {\n",
+            "        MinInstancesInService: 1,\n",
+            "      },\n",
+            "    });\n",
+            "    asg.cfnOptions.deletionPolicy = cdk.CfnDeletionPolicy.RETAIN;\n",
+        )),
+        "got:\n{code}"
+    );
+    assert!(!code.contains("cfnOptions.updatePolicy"), "got:\n{code}");
+}
