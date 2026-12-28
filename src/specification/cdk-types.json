@@ -1333,6 +1333,40 @@
       }
     }
   },
+  "AWS::ACMPCA::CertificateAuthority.ServiceAffiliationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-acmpca",
+        "name": "CfnCertificateAuthority.ServiceAffiliationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ACMPCA",
+        "name": "CfnCertificateAuthority.ServiceAffiliationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsacmpca",
+        "package": "acmpca",
+        "name": "CfnCertificateAuthority_ServiceAffiliationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.acmpca",
+        "name": "CfnCertificateAuthority.ServiceAffiliationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_acmpca",
+        "name": "CfnCertificateAuthority.ServiceAffiliationProperty"
+      }
+    },
+    "properties": {
+      "ServiceAffiliationCode": {
+        "name": "ServiceAffiliationCode",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::ACMPCA::CertificateAuthority.SubjectProperty": {
     "name": {
       "typescript": {
@@ -45095,6 +45129,1221 @@
       }
     }
   },
+  "AWS::BackupExternal::Appliance.NetworkConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnAppliance.NetworkConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnAppliance.NetworkConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnAppliance_NetworkConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnAppliance.NetworkConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnAppliance.NetworkConfigurationProperty"
+      }
+    },
+    "properties": {
+      "DnsServers": {
+        "name": "DnsServers",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "DomainName": {
+        "name": "DomainName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "NtpServers": {
+        "name": "NtpServers",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "SearchDomains": {
+        "name": "SearchDomains",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "SubnetGateway": {
+        "name": "SubnetGateway",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "SubnetMask": {
+        "name": "SubnetMask",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.MssqlDatabaseTargetConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.MssqlDatabaseTargetConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.MssqlDatabaseTargetConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_MssqlDatabaseTargetConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.MssqlDatabaseTargetConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.MssqlDatabaseTargetConfigurationProperty"
+      }
+    },
+    "properties": {
+      "BackupStreamCount": {
+        "name": "BackupStreamCount",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "FullBackupAfterDays": {
+        "name": "FullBackupAfterDays",
+        "valueType": {
+          "primitive": "number"
+        },
+        "required": true
+      },
+      "FullBackupAfterScheduleExpression": {
+        "name": "FullBackupAfterScheduleExpression",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "IsCopyOnlyFull": {
+        "name": "IsCopyOnlyFull",
+        "valueType": {
+          "primitive": "boolean"
+        },
+        "required": true
+      },
+      "LogBackupFrequencyInMinutes": {
+        "name": "LogBackupFrequencyInMinutes",
+        "valueType": {
+          "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.MssqlServerConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.MssqlServerConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.MssqlServerConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_MssqlServerConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.MssqlServerConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.MssqlServerConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Endpoint": {
+        "name": "Endpoint",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.NasFilesystemTargetConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.NasFilesystemTargetConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.NasFilesystemTargetConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_NasFilesystemTargetConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.NasFilesystemTargetConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.NasFilesystemTargetConfigurationProperty"
+      }
+    },
+    "properties": {
+      "AllowUnencryptedDataTransfer": {
+        "name": "AllowUnencryptedDataTransfer",
+        "valueType": {
+          "primitive": "boolean"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.NasShareConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.NasShareConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.NasShareConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_NasShareConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.NasShareConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.NasShareConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Protocol": {
+        "name": "Protocol",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "SharePath": {
+        "name": "SharePath",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.OracledbClusterConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.OracledbClusterConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.OracledbClusterConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_OracledbClusterConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.OracledbClusterConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.OracledbClusterConfigurationProperty"
+      }
+    },
+    "properties": {
+      "AlternativeEndpoint": {
+        "name": "AlternativeEndpoint",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "Endpoint": {
+        "name": "Endpoint",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.OracledbDatabaseTargetConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.OracledbDatabaseTargetConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.OracledbDatabaseTargetConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_OracledbDatabaseTargetConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.OracledbDatabaseTargetConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.OracledbDatabaseTargetConfigurationProperty"
+      }
+    },
+    "properties": {
+      "BackupChannelCount": {
+        "name": "BackupChannelCount",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "BackupNodeHostName": {
+        "name": "BackupNodeHostName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "FullBackupAfterDays": {
+        "name": "FullBackupAfterDays",
+        "valueType": {
+          "primitive": "number"
+        },
+        "required": true
+      },
+      "FullBackupAfterScheduleExpression": {
+        "name": "FullBackupAfterScheduleExpression",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "LogBackupFrequencyInMinutes": {
+        "name": "LogBackupFrequencyInMinutes",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "LogRetentionOnHostInHours": {
+        "name": "LogRetentionOnHostInHours",
+        "valueType": {
+          "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.OracledbServerConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.OracledbServerConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.OracledbServerConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_OracledbServerConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.OracledbServerConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.OracledbServerConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Endpoint": {
+        "name": "Endpoint",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.PostBackupScriptProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.PostBackupScriptProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.PostBackupScriptProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_PostBackupScriptProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.PostBackupScriptProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.PostBackupScriptProperty"
+      }
+    },
+    "properties": {
+      "ScriptParams": {
+        "name": "ScriptParams",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ScriptPath": {
+        "name": "ScriptPath",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "TimeoutInMinutes": {
+        "name": "TimeoutInMinutes",
+        "valueType": {
+          "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.PreBackupScriptProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.PreBackupScriptProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.PreBackupScriptProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_PreBackupScriptProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.PreBackupScriptProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.PreBackupScriptProperty"
+      }
+    },
+    "properties": {
+      "ContinueBackupOnScriptFailure": {
+        "name": "ContinueBackupOnScriptFailure",
+        "valueType": {
+          "primitive": "boolean"
+        },
+        "required": true
+      },
+      "ScriptParams": {
+        "name": "ScriptParams",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ScriptPath": {
+        "name": "ScriptPath",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "TimeoutInMinutes": {
+        "name": "TimeoutInMinutes",
+        "valueType": {
+          "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.ResourceProviderConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.ResourceProviderConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.ResourceProviderConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_ResourceProviderConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.ResourceProviderConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.ResourceProviderConfigurationProperty"
+      }
+    },
+    "properties": {
+      "MssqlServer": {
+        "name": "MssqlServer",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.MssqlServerConfiguration"
+        }
+      },
+      "NasShare": {
+        "name": "NasShare",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.NasShareConfiguration"
+        }
+      },
+      "OracledbCluster": {
+        "name": "OracledbCluster",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.OracledbClusterConfiguration"
+        }
+      },
+      "OracledbServer": {
+        "name": "OracledbServer",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.OracledbServerConfiguration"
+        }
+      },
+      "ServerHost": {
+        "name": "ServerHost",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.ServerHostConfiguration"
+        }
+      },
+      "VmwareEsxi": {
+        "name": "VmwareEsxi",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.VmwareEsxiConfiguration"
+        }
+      },
+      "VmwareVcenter": {
+        "name": "VmwareVcenter",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.VmwareVcenterConfiguration"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.ResourceTargetConfigurationsProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.ResourceTargetConfigurationsProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.ResourceTargetConfigurationsProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_ResourceTargetConfigurationsProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.ResourceTargetConfigurationsProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.ResourceTargetConfigurationsProperty"
+      }
+    },
+    "properties": {
+      "MssqlDatabase": {
+        "name": "MssqlDatabase",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.MssqlDatabaseTargetConfiguration"
+        }
+      },
+      "NasFilesystem": {
+        "name": "NasFilesystem",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.NasFilesystemTargetConfiguration"
+        }
+      },
+      "OracledbDatabase": {
+        "name": "OracledbDatabase",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.OracledbDatabaseTargetConfiguration"
+        }
+      },
+      "ServerFilesystem": {
+        "name": "ServerFilesystem",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.ServerFilesystemTargetConfiguration"
+        }
+      },
+      "VmwareVm": {
+        "name": "VmwareVm",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.VmwareVmTargetConfiguration"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.ServerFilesystemTargetConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.ServerFilesystemTargetConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.ServerFilesystemTargetConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_ServerFilesystemTargetConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.ServerFilesystemTargetConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.ServerFilesystemTargetConfigurationProperty"
+      }
+    },
+    "properties": {
+      "BackupConsistency": {
+        "name": "BackupConsistency",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "PostBackupScript": {
+        "name": "PostBackupScript",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.PostBackupScript"
+        }
+      },
+      "PreBackupScript": {
+        "name": "PreBackupScript",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceProvider.PreBackupScript"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.ServerHostConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.ServerHostConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.ServerHostConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_ServerHostConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.ServerHostConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.ServerHostConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Endpoint": {
+        "name": "Endpoint",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.VmwareEsxiConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.VmwareEsxiConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.VmwareEsxiConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_VmwareEsxiConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.VmwareEsxiConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.VmwareEsxiConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Endpoint": {
+        "name": "Endpoint",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "MaxConcurrentStreamsPerDatastore": {
+        "name": "MaxConcurrentStreamsPerDatastore",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "MinFreeDatastoreSpaceForBackupGB": {
+        "name": "MinFreeDatastoreSpaceForBackupGB",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "MinFreeDatastoreSpaceForBackupPercentage": {
+        "name": "MinFreeDatastoreSpaceForBackupPercentage",
+        "valueType": {
+          "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.VmwareVcenterConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.VmwareVcenterConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.VmwareVcenterConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_VmwareVcenterConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.VmwareVcenterConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.VmwareVcenterConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Endpoint": {
+        "name": "Endpoint",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "MaxConcurrentStreamsPerDatastore": {
+        "name": "MaxConcurrentStreamsPerDatastore",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "MaxConcurrentVmBackups": {
+        "name": "MaxConcurrentVmBackups",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "MinFreeDatastoreSpaceForBackupGB": {
+        "name": "MinFreeDatastoreSpaceForBackupGB",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "MinFreeDatastoreSpaceForBackupPercentage": {
+        "name": "MinFreeDatastoreSpaceForBackupPercentage",
+        "valueType": {
+          "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceProvider.VmwareVmTargetConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceProvider.VmwareVmTargetConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceProvider.VmwareVmTargetConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceProvider_VmwareVmTargetConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceProvider.VmwareVmTargetConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceProvider.VmwareVmTargetConfigurationProperty"
+      }
+    },
+    "properties": {
+      "BackupConsistency": {
+        "name": "BackupConsistency",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceTarget.MssqlDatabaseTargetConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceTarget.MssqlDatabaseTargetConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceTarget.MssqlDatabaseTargetConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceTarget_MssqlDatabaseTargetConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceTarget.MssqlDatabaseTargetConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceTarget.MssqlDatabaseTargetConfigurationProperty"
+      }
+    },
+    "properties": {
+      "BackupStreamCount": {
+        "name": "BackupStreamCount",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "FullBackupAfterDays": {
+        "name": "FullBackupAfterDays",
+        "valueType": {
+          "primitive": "number"
+        },
+        "required": true
+      },
+      "FullBackupAfterScheduleExpression": {
+        "name": "FullBackupAfterScheduleExpression",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "IsCopyOnlyFull": {
+        "name": "IsCopyOnlyFull",
+        "valueType": {
+          "primitive": "boolean"
+        },
+        "required": true
+      },
+      "LogBackupFrequencyInMinutes": {
+        "name": "LogBackupFrequencyInMinutes",
+        "valueType": {
+          "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceTarget.NasFilesystemTargetConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceTarget.NasFilesystemTargetConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceTarget.NasFilesystemTargetConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceTarget_NasFilesystemTargetConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceTarget.NasFilesystemTargetConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceTarget.NasFilesystemTargetConfigurationProperty"
+      }
+    },
+    "properties": {
+      "AllowUnencryptedDataTransfer": {
+        "name": "AllowUnencryptedDataTransfer",
+        "valueType": {
+          "primitive": "boolean"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceTarget.OracledbDatabaseTargetConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceTarget.OracledbDatabaseTargetConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceTarget.OracledbDatabaseTargetConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceTarget_OracledbDatabaseTargetConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceTarget.OracledbDatabaseTargetConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceTarget.OracledbDatabaseTargetConfigurationProperty"
+      }
+    },
+    "properties": {
+      "BackupChannelCount": {
+        "name": "BackupChannelCount",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "BackupNodeHostName": {
+        "name": "BackupNodeHostName",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "FullBackupAfterDays": {
+        "name": "FullBackupAfterDays",
+        "valueType": {
+          "primitive": "number"
+        },
+        "required": true
+      },
+      "FullBackupAfterScheduleExpression": {
+        "name": "FullBackupAfterScheduleExpression",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "LogBackupFrequencyInMinutes": {
+        "name": "LogBackupFrequencyInMinutes",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "LogRetentionOnHostInHours": {
+        "name": "LogRetentionOnHostInHours",
+        "valueType": {
+          "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceTarget.PostBackupScriptProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceTarget.PostBackupScriptProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceTarget.PostBackupScriptProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceTarget_PostBackupScriptProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceTarget.PostBackupScriptProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceTarget.PostBackupScriptProperty"
+      }
+    },
+    "properties": {
+      "ScriptParams": {
+        "name": "ScriptParams",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ScriptPath": {
+        "name": "ScriptPath",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "TimeoutInMinutes": {
+        "name": "TimeoutInMinutes",
+        "valueType": {
+          "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceTarget.PreBackupScriptProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceTarget.PreBackupScriptProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceTarget.PreBackupScriptProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceTarget_PreBackupScriptProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceTarget.PreBackupScriptProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceTarget.PreBackupScriptProperty"
+      }
+    },
+    "properties": {
+      "ContinueBackupOnScriptFailure": {
+        "name": "ContinueBackupOnScriptFailure",
+        "valueType": {
+          "primitive": "boolean"
+        },
+        "required": true
+      },
+      "ScriptParams": {
+        "name": "ScriptParams",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ScriptPath": {
+        "name": "ScriptPath",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "TimeoutInMinutes": {
+        "name": "TimeoutInMinutes",
+        "valueType": {
+          "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceTarget.ResourceTargetConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceTarget.ResourceTargetConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceTarget.ResourceTargetConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceTarget_ResourceTargetConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceTarget.ResourceTargetConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceTarget.ResourceTargetConfigurationProperty"
+      }
+    },
+    "properties": {
+      "MssqlDatabase": {
+        "name": "MssqlDatabase",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceTarget.MssqlDatabaseTargetConfiguration"
+        }
+      },
+      "NasFilesystem": {
+        "name": "NasFilesystem",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceTarget.NasFilesystemTargetConfiguration"
+        }
+      },
+      "OracledbDatabase": {
+        "name": "OracledbDatabase",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceTarget.OracledbDatabaseTargetConfiguration"
+        }
+      },
+      "ServerFilesystem": {
+        "name": "ServerFilesystem",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceTarget.ServerFilesystemTargetConfiguration"
+        }
+      },
+      "VmwareVm": {
+        "name": "VmwareVm",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceTarget.VmwareVmTargetConfiguration"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceTarget.ServerFilesystemTargetConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceTarget.ServerFilesystemTargetConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceTarget.ServerFilesystemTargetConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceTarget_ServerFilesystemTargetConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceTarget.ServerFilesystemTargetConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceTarget.ServerFilesystemTargetConfigurationProperty"
+      }
+    },
+    "properties": {
+      "BackupConsistency": {
+        "name": "BackupConsistency",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "PostBackupScript": {
+        "name": "PostBackupScript",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceTarget.PostBackupScript"
+        }
+      },
+      "PreBackupScript": {
+        "name": "PreBackupScript",
+        "valueType": {
+          "named": "AWS::BackupExternal::ResourceTarget.PreBackupScript"
+        }
+      }
+    }
+  },
+  "AWS::BackupExternal::ResourceTarget.VmwareVmTargetConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-backupexternal",
+        "name": "CfnResourceTarget.VmwareVmTargetConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BackupExternal",
+        "name": "CfnResourceTarget.VmwareVmTargetConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbackupexternal",
+        "package": "backup_external",
+        "name": "CfnResourceTarget_VmwareVmTargetConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.backupexternal",
+        "name": "CfnResourceTarget.VmwareVmTargetConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_backupexternal",
+        "name": "CfnResourceTarget.VmwareVmTargetConfigurationProperty"
+      }
+    },
+    "properties": {
+      "BackupConsistency": {
+        "name": "BackupConsistency",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
   "AWS::Batch::ComputeEnvironment.CapacityReservationsProperty": {
     "name": {
       "typescript": {
@@ -68252,6 +69501,12 @@
         "valueType": {
           "named": "AWS::BedrockAgentCore::GatewayTarget.OAuthCredentialProvider"
         }
+      },
+      "SvidCredentialProvider": {
+        "name": "SvidCredentialProvider",
+        "valueType": {
+          "named": "AWS::BedrockAgentCore::GatewayTarget.SvidCredentialProvider"
+        }
       }
     }
   },
@@ -69608,6 +70863,47 @@
         "name": "Timeout",
         "valueType": {
           "primitive": "number"
+        }
+      }
+    }
+  },
+  "AWS::BedrockAgentCore::GatewayTarget.SvidCredentialProviderProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-bedrockagentcore",
+        "name": "CfnGatewayTarget.SvidCredentialProviderProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.BedrockAgentCore",
+        "name": "CfnGatewayTarget.SvidCredentialProviderProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsbedrockagentcore",
+        "package": "bedrock_agent_core",
+        "name": "CfnGatewayTarget_SvidCredentialProviderProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.bedrockagentcore",
+        "name": "CfnGatewayTarget.SvidCredentialProviderProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_bedrockagentcore",
+        "name": "CfnGatewayTarget.SvidCredentialProviderProperty"
+      }
+    },
+    "properties": {
+      "Audiences": {
+        "name": "Audiences",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "SigningAlgorithm": {
+        "name": "SigningAlgorithm",
+        "valueType": {
+          "primitive": "string"
         }
       }
     }
@@ -87429,11 +88725,51 @@
       }
     },
     "properties": {
+      "JobParameters": {
+        "name": "JobParameters",
+        "valueType": {
+          "named": "AWS::CleanRooms::IntermediateTable.PopulationAnalysisJobParameters"
+        }
+      },
       "SqlParameters": {
         "name": "SqlParameters",
         "valueType": {
           "named": "AWS::CleanRooms::IntermediateTable.PopulationAnalysisSqlParameters"
         }
+      }
+    }
+  },
+  "AWS::CleanRooms::IntermediateTable.PopulationAnalysisJobParametersProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-cleanrooms",
+        "name": "CfnIntermediateTable.PopulationAnalysisJobParametersProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CleanRooms",
+        "name": "CfnIntermediateTable.PopulationAnalysisJobParametersProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscleanrooms",
+        "package": "clean_rooms",
+        "name": "CfnIntermediateTable_PopulationAnalysisJobParametersProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.cleanrooms",
+        "name": "CfnIntermediateTable.PopulationAnalysisJobParametersProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_cleanrooms",
+        "name": "CfnIntermediateTable.PopulationAnalysisJobParametersProperty"
+      }
+    },
+    "properties": {
+      "AnalysisTemplateArn": {
+        "name": "AnalysisTemplateArn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
       }
     }
   },
@@ -124108,6 +125444,91 @@
       }
     }
   },
+  "AWS::CustomerProfiles::IntentDefinition.IntentConfigProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-customerprofiles",
+        "name": "CfnIntentDefinition.IntentConfigProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CustomerProfiles",
+        "name": "CfnIntentDefinition.IntentConfigProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscustomerprofiles",
+        "package": "customer_profiles",
+        "name": "CfnIntentDefinition_IntentConfigProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.customerprofiles",
+        "name": "CfnIntentDefinition.IntentConfigProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_customerprofiles",
+        "name": "CfnIntentDefinition.IntentConfigProperty"
+      }
+    },
+    "properties": {
+      "LastSearchIntentConfig": {
+        "name": "LastSearchIntentConfig",
+        "valueType": {
+          "named": "AWS::CustomerProfiles::IntentDefinition.IntentTypeConfig"
+        }
+      },
+      "PriceSensitivityConfig": {
+        "name": "PriceSensitivityConfig",
+        "valueType": {
+          "named": "AWS::CustomerProfiles::IntentDefinition.IntentTypeConfig"
+        }
+      },
+      "UpgradeUpsellPropensityConfig": {
+        "name": "UpgradeUpsellPropensityConfig",
+        "valueType": {
+          "named": "AWS::CustomerProfiles::IntentDefinition.IntentTypeConfig"
+        }
+      },
+      "WebSessionSummaryConfig": {
+        "name": "WebSessionSummaryConfig",
+        "valueType": {
+          "named": "AWS::CustomerProfiles::IntentDefinition.IntentTypeConfig"
+        }
+      }
+    }
+  },
+  "AWS::CustomerProfiles::IntentDefinition.IntentTypeConfigProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-customerprofiles",
+        "name": "CfnIntentDefinition.IntentTypeConfigProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.CustomerProfiles",
+        "name": "CfnIntentDefinition.IntentTypeConfigProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awscustomerprofiles",
+        "package": "customer_profiles",
+        "name": "CfnIntentDefinition_IntentTypeConfigProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.customerprofiles",
+        "name": "CfnIntentDefinition.IntentTypeConfigProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_customerprofiles",
+        "name": "CfnIntentDefinition.IntentTypeConfigProperty"
+      }
+    },
+    "properties": {
+      "Enabled": {
+        "name": "Enabled",
+        "valueType": {
+          "primitive": "boolean"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::CustomerProfiles::ObjectType.FieldMapProperty": {
     "name": {
       "typescript": {
@@ -129879,6 +131300,235 @@
         "valueType": {
           "primitive": "string"
         }
+      }
+    }
+  },
+  "AWS::DSQL::Cluster.PointInTimeSourceProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-dsql",
+        "name": "CfnCluster.PointInTimeSourceProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.DSQL",
+        "name": "CfnCluster.PointInTimeSourceProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsdsql",
+        "package": "dsql",
+        "name": "CfnCluster_PointInTimeSourceProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.dsql",
+        "name": "CfnCluster.PointInTimeSourceProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_dsql",
+        "name": "CfnCluster.PointInTimeSourceProperty"
+      }
+    },
+    "properties": {
+      "SourceClusterIdentifier": {
+        "name": "SourceClusterIdentifier",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Target": {
+        "name": "Target",
+        "valueType": {
+          "named": "AWS::DSQL::Cluster.PointInTimeTarget"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::DSQL::Cluster.PointInTimeTargetProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-dsql",
+        "name": "CfnCluster.PointInTimeTargetProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.DSQL",
+        "name": "CfnCluster.PointInTimeTargetProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsdsql",
+        "package": "dsql",
+        "name": "CfnCluster_PointInTimeTargetProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.dsql",
+        "name": "CfnCluster.PointInTimeTargetProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_dsql",
+        "name": "CfnCluster.PointInTimeTargetProperty"
+      }
+    },
+    "properties": {
+      "Timespec": {
+        "name": "Timespec",
+        "valueType": {
+          "named": "AWS::DSQL::Cluster.Timespec"
+        }
+      },
+      "Timestamp": {
+        "name": "Timestamp",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::DSQL::Cluster.SourceProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-dsql",
+        "name": "CfnCluster.SourceProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.DSQL",
+        "name": "CfnCluster.SourceProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsdsql",
+        "package": "dsql",
+        "name": "CfnCluster_SourceProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.dsql",
+        "name": "CfnCluster.SourceProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_dsql",
+        "name": "CfnCluster.SourceProperty"
+      }
+    },
+    "properties": {
+      "PointInTime": {
+        "name": "PointInTime",
+        "valueType": {
+          "named": "AWS::DSQL::Cluster.PointInTimeSource"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::DSQL::Cluster.TimespecProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-dsql",
+        "name": "CfnCluster.TimespecProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.DSQL",
+        "name": "CfnCluster.TimespecProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsdsql",
+        "package": "dsql",
+        "name": "CfnCluster_TimespecProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.dsql",
+        "name": "CfnCluster.TimespecProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_dsql",
+        "name": "CfnCluster.TimespecProperty"
+      }
+    },
+    "properties": {
+      "Nanoseconds": {
+        "name": "Nanoseconds",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "Seconds": {
+        "name": "Seconds",
+        "valueType": {
+          "primitive": "number"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::DSQL::Stream.KinesisTargetDefinitionProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-dsql",
+        "name": "CfnStream.KinesisTargetDefinitionProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.DSQL",
+        "name": "CfnStream.KinesisTargetDefinitionProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsdsql",
+        "package": "dsql",
+        "name": "CfnStream_KinesisTargetDefinitionProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.dsql",
+        "name": "CfnStream.KinesisTargetDefinitionProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_dsql",
+        "name": "CfnStream.KinesisTargetDefinitionProperty"
+      }
+    },
+    "properties": {
+      "RoleArn": {
+        "name": "RoleArn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "StreamArn": {
+        "name": "StreamArn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::DSQL::Stream.TargetDefinitionProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-dsql",
+        "name": "CfnStream.TargetDefinitionProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.DSQL",
+        "name": "CfnStream.TargetDefinitionProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsdsql",
+        "package": "dsql",
+        "name": "CfnStream_TargetDefinitionProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.dsql",
+        "name": "CfnStream.TargetDefinitionProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_dsql",
+        "name": "CfnStream.TargetDefinitionProperty"
+      }
+    },
+    "properties": {
+      "Kinesis": {
+        "name": "Kinesis",
+        "valueType": {
+          "named": "AWS::DSQL::Stream.KinesisTargetDefinition"
+        },
+        "required": true
       }
     }
   },
@@ -140011,6 +141661,40 @@
       }
     }
   },
+  "AWS::Deadline::Fleet.MultiRegionConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-deadline",
+        "name": "CfnFleet.MultiRegionConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Deadline",
+        "name": "CfnFleet.MultiRegionConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsdeadline",
+        "package": "deadline",
+        "name": "CfnFleet_MultiRegionConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.deadline",
+        "name": "CfnFleet.MultiRegionConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_deadline",
+        "name": "CfnFleet.MultiRegionConfigurationProperty"
+      }
+    },
+    "properties": {
+      "RegionSelection": {
+        "name": "RegionSelection",
+        "valueType": {
+          "named": "AWS::Deadline::Fleet.RegionSelectionConfiguration"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::Deadline::Fleet.PersistentVolumeConfigurationProperty": {
     "name": {
       "typescript": {
@@ -140066,6 +141750,76 @@
         "valueType": {
           "primitive": "number"
         }
+      }
+    }
+  },
+  "AWS::Deadline::Fleet.RegionConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-deadline",
+        "name": "CfnFleet.RegionConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Deadline",
+        "name": "CfnFleet.RegionConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsdeadline",
+        "package": "deadline",
+        "name": "CfnFleet_RegionConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.deadline",
+        "name": "CfnFleet.RegionConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_deadline",
+        "name": "CfnFleet.RegionConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Region": {
+        "name": "Region",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::Deadline::Fleet.RegionSelectionConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-deadline",
+        "name": "CfnFleet.RegionSelectionConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Deadline",
+        "name": "CfnFleet.RegionSelectionConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsdeadline",
+        "package": "deadline",
+        "name": "CfnFleet_RegionSelectionConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.deadline",
+        "name": "CfnFleet.RegionSelectionConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_deadline",
+        "name": "CfnFleet.RegionSelectionConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Regions": {
+        "name": "Regions",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::Deadline::Fleet.RegionConfiguration"
+          }
+        },
+        "required": true
       }
     }
   },
@@ -140158,6 +141912,12 @@
           "named": "AWS::Deadline::Fleet.ServiceManagedEc2InstanceMarketOptions"
         },
         "required": true
+      },
+      "MultiRegionConfiguration": {
+        "name": "MultiRegionConfiguration",
+        "valueType": {
+          "named": "AWS::Deadline::Fleet.MultiRegionConfiguration"
+        }
       },
       "PersistentVolumeConfiguration": {
         "name": "PersistentVolumeConfiguration",
@@ -140420,6 +142180,12 @@
       }
     },
     "properties": {
+      "MultiRegionSettings": {
+        "name": "MultiRegionSettings",
+        "valueType": {
+          "named": "AWS::Deadline::Queue.MultiRegionJobAttachmentSettings"
+        }
+      },
       "RootPrefix": {
         "name": "RootPrefix",
         "valueType": {
@@ -140479,6 +142245,42 @@
         "valueType": {
           "named": "AWS::Deadline::Queue.WindowsUser"
         }
+      }
+    }
+  },
+  "AWS::Deadline::Queue.MultiRegionJobAttachmentSettingsProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-deadline",
+        "name": "CfnQueue.MultiRegionJobAttachmentSettingsProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Deadline",
+        "name": "CfnQueue.MultiRegionJobAttachmentSettingsProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsdeadline",
+        "package": "deadline",
+        "name": "CfnQueue_MultiRegionJobAttachmentSettingsProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.deadline",
+        "name": "CfnQueue.MultiRegionJobAttachmentSettingsProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_deadline",
+        "name": "CfnQueue.MultiRegionJobAttachmentSettingsProperty"
+      }
+    },
+    "properties": {
+      "Regions": {
+        "name": "Regions",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::Deadline::Queue.RegionalJobAttachmentSetting"
+          }
+        },
+        "required": true
       }
     }
   },
@@ -140553,6 +142355,54 @@
         "valueType": {
           "primitive": "number"
         }
+      }
+    }
+  },
+  "AWS::Deadline::Queue.RegionalJobAttachmentSettingProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-deadline",
+        "name": "CfnQueue.RegionalJobAttachmentSettingProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.Deadline",
+        "name": "CfnQueue.RegionalJobAttachmentSettingProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsdeadline",
+        "package": "deadline",
+        "name": "CfnQueue_RegionalJobAttachmentSettingProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.deadline",
+        "name": "CfnQueue.RegionalJobAttachmentSettingProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_deadline",
+        "name": "CfnQueue.RegionalJobAttachmentSettingProperty"
+      }
+    },
+    "properties": {
+      "Region": {
+        "name": "Region",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "RootPrefix": {
+        "name": "RootPrefix",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "S3BucketName": {
+        "name": "S3BucketName",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
       }
     }
   },
@@ -161349,6 +163199,92 @@
       },
       "KmsKeyArn": {
         "name": "KmsKeyArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::EC2::Volume.MultiAvailabilityZoneConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-ec2",
+        "name": "CfnVolume.MultiAvailabilityZoneConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.EC2",
+        "name": "CfnVolume.MultiAvailabilityZoneConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsec2",
+        "package": "ec2",
+        "name": "CfnVolume_MultiAvailabilityZoneConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.ec2",
+        "name": "CfnVolume.MultiAvailabilityZoneConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_ec2",
+        "name": "CfnVolume.MultiAvailabilityZoneConfigurationProperty"
+      }
+    },
+    "properties": {
+      "ConfigurationType": {
+        "name": "ConfigurationType",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ForceDetachStandby": {
+        "name": "ForceDetachStandby",
+        "valueType": {
+          "primitive": "boolean"
+        }
+      },
+      "StandbyAvailabilityZones": {
+        "name": "StandbyAvailabilityZones",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::EC2::Volume.StandbyAvailabilityZone"
+          }
+        }
+      }
+    }
+  },
+  "AWS::EC2::Volume.StandbyAvailabilityZoneProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-ec2",
+        "name": "CfnVolume.StandbyAvailabilityZoneProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.EC2",
+        "name": "CfnVolume.StandbyAvailabilityZoneProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsec2",
+        "package": "ec2",
+        "name": "CfnVolume_StandbyAvailabilityZoneProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.ec2",
+        "name": "CfnVolume.StandbyAvailabilityZoneProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_ec2",
+        "name": "CfnVolume.StandbyAvailabilityZoneProperty"
+      }
+    },
+    "properties": {
+      "AvailabilityZone": {
+        "name": "AvailabilityZone",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "AvailabilityZoneId": {
+        "name": "AvailabilityZoneId",
         "valueType": {
           "primitive": "string"
         }
@@ -211627,6 +213563,100 @@
       }
     }
   },
+  "AWS::IAM::OIDCProvider.ContextProviderKeyDefinitionProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-iam",
+        "name": "CfnOIDCProvider.ContextProviderKeyDefinitionProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.IAM",
+        "name": "CfnOIDCProvider.ContextProviderKeyDefinitionProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsiam",
+        "package": "iam",
+        "name": "CfnOIDCProvider_ContextProviderKeyDefinitionProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.iam",
+        "name": "CfnOIDCProvider.ContextProviderKeyDefinitionProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_iam",
+        "name": "CfnOIDCProvider.ContextProviderKeyDefinitionProperty"
+      }
+    },
+    "properties": {
+      "SourceKey": {
+        "name": "SourceKey",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "TargetKey": {
+        "name": "TargetKey",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::IAM::OIDCProvider.ContextProviderProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-iam",
+        "name": "CfnOIDCProvider.ContextProviderProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.IAM",
+        "name": "CfnOIDCProvider.ContextProviderProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsiam",
+        "package": "iam",
+        "name": "CfnOIDCProvider_ContextProviderProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.iam",
+        "name": "CfnOIDCProvider.ContextProviderProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_iam",
+        "name": "CfnOIDCProvider.ContextProviderProperty"
+      }
+    },
+    "properties": {
+      "KeyDefinitionList": {
+        "name": "KeyDefinitionList",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::IAM::OIDCProvider.ContextProviderKeyDefinition"
+          }
+        }
+      },
+      "SubjectSourceKey": {
+        "name": "SubjectSourceKey",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "SubjectTypeSourceKey": {
+        "name": "SubjectTypeSourceKey",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SubjectTypeValue": {
+        "name": "SubjectTypeValue",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
   "AWS::IAM::Role.PolicyProperty": {
     "name": {
       "typescript": {
@@ -211679,6 +213709,100 @@
           "primitive": "string"
         },
         "required": true
+      }
+    }
+  },
+  "AWS::IAM::SAMLProvider.ContextProviderKeyDefinitionProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-iam",
+        "name": "CfnSAMLProvider.ContextProviderKeyDefinitionProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.IAM",
+        "name": "CfnSAMLProvider.ContextProviderKeyDefinitionProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsiam",
+        "package": "iam",
+        "name": "CfnSAMLProvider_ContextProviderKeyDefinitionProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.iam",
+        "name": "CfnSAMLProvider.ContextProviderKeyDefinitionProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_iam",
+        "name": "CfnSAMLProvider.ContextProviderKeyDefinitionProperty"
+      }
+    },
+    "properties": {
+      "SourceKey": {
+        "name": "SourceKey",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "TargetKey": {
+        "name": "TargetKey",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::IAM::SAMLProvider.ContextProviderProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-iam",
+        "name": "CfnSAMLProvider.ContextProviderProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.IAM",
+        "name": "CfnSAMLProvider.ContextProviderProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsiam",
+        "package": "iam",
+        "name": "CfnSAMLProvider_ContextProviderProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.iam",
+        "name": "CfnSAMLProvider.ContextProviderProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_iam",
+        "name": "CfnSAMLProvider.ContextProviderProperty"
+      }
+    },
+    "properties": {
+      "KeyDefinitionList": {
+        "name": "KeyDefinitionList",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::IAM::SAMLProvider.ContextProviderKeyDefinition"
+          }
+        }
+      },
+      "SubjectSourceKey": {
+        "name": "SubjectSourceKey",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "SubjectTypeSourceKey": {
+        "name": "SubjectTypeSourceKey",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SubjectTypeValue": {
+        "name": "SubjectTypeValue",
+        "valueType": {
+          "primitive": "string"
+        }
       }
     }
   },
@@ -211748,6 +213872,12 @@
       }
     },
     "properties": {
+      "MaxSigninSessionDuration": {
+        "name": "MaxSigninSessionDuration",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
       "Password": {
         "name": "Password",
         "valueType": {
@@ -215962,6 +218092,75 @@
       }
     }
   },
+  "AWS::InspectorV2::CodeSecurityIntegration.CodeSecurityIntegrationVpcConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-inspectorv2",
+        "name": "CfnCodeSecurityIntegration.CodeSecurityIntegrationVpcConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.InspectorV2",
+        "name": "CfnCodeSecurityIntegration.CodeSecurityIntegrationVpcConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsinspectorv2",
+        "package": "inspector_v2",
+        "name": "CfnCodeSecurityIntegration_CodeSecurityIntegrationVpcConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.inspectorv2",
+        "name": "CfnCodeSecurityIntegration.CodeSecurityIntegrationVpcConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_inspectorv2",
+        "name": "CfnCodeSecurityIntegration.CodeSecurityIntegrationVpcConfigurationProperty"
+      }
+    },
+    "properties": {
+      "codeConnectionsHostArn": {
+        "name": "codeConnectionsHostArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "securityGroups": {
+        "name": "securityGroups",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "subnetIds": {
+        "name": "subnetIds",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "tlsCertificate": {
+        "name": "tlsCertificate",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "vpcEndpointId": {
+        "name": "vpcEndpointId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "vpcId": {
+        "name": "vpcId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::InspectorV2::CodeSecurityIntegration.CreateDetailsProperty": {
     "name": {
       "typescript": {
@@ -215987,12 +218186,57 @@
       }
     },
     "properties": {
+      "githubEnterprise": {
+        "name": "githubEnterprise",
+        "valueType": {
+          "named": "AWS::InspectorV2::CodeSecurityIntegration.CreateGitHubEnterpriseIntegrationDetail"
+        }
+      },
       "gitlabSelfManaged": {
         "name": "gitlabSelfManaged",
         "valueType": {
           "named": "AWS::InspectorV2::CodeSecurityIntegration.CreateGitLabSelfManagedIntegrationDetail"
+        }
+      }
+    }
+  },
+  "AWS::InspectorV2::CodeSecurityIntegration.CreateGitHubEnterpriseIntegrationDetailProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-inspectorv2",
+        "name": "CfnCodeSecurityIntegration.CreateGitHubEnterpriseIntegrationDetailProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.InspectorV2",
+        "name": "CfnCodeSecurityIntegration.CreateGitHubEnterpriseIntegrationDetailProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsinspectorv2",
+        "package": "inspector_v2",
+        "name": "CfnCodeSecurityIntegration_CreateGitHubEnterpriseIntegrationDetailProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.inspectorv2",
+        "name": "CfnCodeSecurityIntegration.CreateGitHubEnterpriseIntegrationDetailProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_inspectorv2",
+        "name": "CfnCodeSecurityIntegration.CreateGitHubEnterpriseIntegrationDetailProperty"
+      }
+    },
+    "properties": {
+      "instanceUrl": {
+        "name": "instanceUrl",
+        "valueType": {
+          "primitive": "string"
         },
         "required": true
+      },
+      "vpcConfiguration": {
+        "name": "vpcConfiguration",
+        "valueType": {
+          "named": "AWS::InspectorV2::CodeSecurityIntegration.CodeSecurityIntegrationVpcConfiguration"
+        }
       }
     }
   },
@@ -216034,6 +218278,46 @@
           "primitive": "string"
         },
         "required": true
+      },
+      "vpcConfiguration": {
+        "name": "vpcConfiguration",
+        "valueType": {
+          "named": "AWS::InspectorV2::CodeSecurityIntegration.CodeSecurityIntegrationVpcConfiguration"
+        }
+      }
+    }
+  },
+  "AWS::InspectorV2::CodeSecurityIntegration.GitHubEnterpriseServerAppRegistrationDetailProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-inspectorv2",
+        "name": "CfnCodeSecurityIntegration.GitHubEnterpriseServerAppRegistrationDetailProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.InspectorV2",
+        "name": "CfnCodeSecurityIntegration.GitHubEnterpriseServerAppRegistrationDetailProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsinspectorv2",
+        "package": "inspector_v2",
+        "name": "CfnCodeSecurityIntegration_GitHubEnterpriseServerAppRegistrationDetailProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.inspectorv2",
+        "name": "CfnCodeSecurityIntegration.GitHubEnterpriseServerAppRegistrationDetailProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_inspectorv2",
+        "name": "CfnCodeSecurityIntegration.GitHubEnterpriseServerAppRegistrationDetailProperty"
+      }
+    },
+    "properties": {
+      "manifestCode": {
+        "name": "manifestCode",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
       }
     }
   },
@@ -216068,10 +218352,102 @@
           "named": "AWS::InspectorV2::CodeSecurityIntegration.UpdateGitHubIntegrationDetail"
         }
       },
+      "githubEnterpriseServer": {
+        "name": "githubEnterpriseServer",
+        "valueType": {
+          "named": "AWS::InspectorV2::CodeSecurityIntegration.UpdateGitHubEnterpriseServerIntegrationDetail"
+        }
+      },
       "gitlabSelfManaged": {
         "name": "gitlabSelfManaged",
         "valueType": {
           "named": "AWS::InspectorV2::CodeSecurityIntegration.UpdateGitLabSelfManagedIntegrationDetail"
+        }
+      }
+    }
+  },
+  "AWS::InspectorV2::CodeSecurityIntegration.UpdateGitHubEnterpriseServerAppInstallationDetailProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-inspectorv2",
+        "name": "CfnCodeSecurityIntegration.UpdateGitHubEnterpriseServerAppInstallationDetailProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.InspectorV2",
+        "name": "CfnCodeSecurityIntegration.UpdateGitHubEnterpriseServerAppInstallationDetailProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsinspectorv2",
+        "package": "inspector_v2",
+        "name": "CfnCodeSecurityIntegration_UpdateGitHubEnterpriseServerAppInstallationDetailProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.inspectorv2",
+        "name": "CfnCodeSecurityIntegration.UpdateGitHubEnterpriseServerAppInstallationDetailProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_inspectorv2",
+        "name": "CfnCodeSecurityIntegration.UpdateGitHubEnterpriseServerAppInstallationDetailProperty"
+      }
+    },
+    "properties": {
+      "code": {
+        "name": "code",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "installationId": {
+        "name": "installationId",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "stateToken": {
+        "name": "stateToken",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::InspectorV2::CodeSecurityIntegration.UpdateGitHubEnterpriseServerIntegrationDetailProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-inspectorv2",
+        "name": "CfnCodeSecurityIntegration.UpdateGitHubEnterpriseServerIntegrationDetailProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.InspectorV2",
+        "name": "CfnCodeSecurityIntegration.UpdateGitHubEnterpriseServerIntegrationDetailProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsinspectorv2",
+        "package": "inspector_v2",
+        "name": "CfnCodeSecurityIntegration_UpdateGitHubEnterpriseServerIntegrationDetailProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.inspectorv2",
+        "name": "CfnCodeSecurityIntegration.UpdateGitHubEnterpriseServerIntegrationDetailProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_inspectorv2",
+        "name": "CfnCodeSecurityIntegration.UpdateGitHubEnterpriseServerIntegrationDetailProperty"
+      }
+    },
+    "properties": {
+      "appInstallation": {
+        "name": "appInstallation",
+        "valueType": {
+          "named": "AWS::InspectorV2::CodeSecurityIntegration.UpdateGitHubEnterpriseServerAppInstallationDetail"
+        }
+      },
+      "appRegistration": {
+        "name": "appRegistration",
+        "valueType": {
+          "named": "AWS::InspectorV2::CodeSecurityIntegration.GitHubEnterpriseServerAppRegistrationDetail"
         }
       }
     }
@@ -216114,6 +218490,12 @@
           "primitive": "string"
         },
         "required": true
+      },
+      "stateToken": {
+        "name": "stateToken",
+        "valueType": {
+          "primitive": "string"
+        }
       }
     }
   },
@@ -216148,6 +218530,12 @@
           "primitive": "string"
         },
         "required": true
+      },
+      "stateToken": {
+        "name": "stateToken",
+        "valueType": {
+          "primitive": "string"
+        }
       }
     }
   },
@@ -217191,10 +219579,28 @@
           "named": "AWS::InspectorV2::Filter.StringFilter"
         }
       },
+      "PurlQualifier": {
+        "name": "PurlQualifier",
+        "valueType": {
+          "named": "AWS::InspectorV2::Filter.PurlQualifierFilter"
+        }
+      },
       "Release": {
         "name": "Release",
         "valueType": {
           "named": "AWS::InspectorV2::Filter.StringFilter"
+        }
+      },
+      "RuntimeReachability": {
+        "name": "RuntimeReachability",
+        "valueType": {
+          "named": "AWS::InspectorV2::Filter.RuntimeReachabilityFilter"
+        }
+      },
+      "RuntimeReachabilityReason": {
+        "name": "RuntimeReachabilityReason",
+        "valueType": {
+          "named": "AWS::InspectorV2::Filter.RuntimeReachabilityReasonFilter"
         }
       },
       "SourceLambdaLayerArn": {
@@ -217253,6 +219659,135 @@
         "valueType": {
           "primitive": "number"
         }
+      }
+    }
+  },
+  "AWS::InspectorV2::Filter.PurlQualifierFilterProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-inspectorv2",
+        "name": "CfnFilter.PurlQualifierFilterProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.InspectorV2",
+        "name": "CfnFilter.PurlQualifierFilterProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsinspectorv2",
+        "package": "inspector_v2",
+        "name": "CfnFilter_PurlQualifierFilterProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.inspectorv2",
+        "name": "CfnFilter.PurlQualifierFilterProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_inspectorv2",
+        "name": "CfnFilter.PurlQualifierFilterProperty"
+      }
+    },
+    "properties": {
+      "Comparison": {
+        "name": "Comparison",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Key": {
+        "name": "Key",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Value": {
+        "name": "Value",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::InspectorV2::Filter.RuntimeReachabilityFilterProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-inspectorv2",
+        "name": "CfnFilter.RuntimeReachabilityFilterProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.InspectorV2",
+        "name": "CfnFilter.RuntimeReachabilityFilterProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsinspectorv2",
+        "package": "inspector_v2",
+        "name": "CfnFilter_RuntimeReachabilityFilterProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.inspectorv2",
+        "name": "CfnFilter.RuntimeReachabilityFilterProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_inspectorv2",
+        "name": "CfnFilter.RuntimeReachabilityFilterProperty"
+      }
+    },
+    "properties": {
+      "Comparison": {
+        "name": "Comparison",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Value": {
+        "name": "Value",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::InspectorV2::Filter.RuntimeReachabilityReasonFilterProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-inspectorv2",
+        "name": "CfnFilter.RuntimeReachabilityReasonFilterProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.InspectorV2",
+        "name": "CfnFilter.RuntimeReachabilityReasonFilterProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsinspectorv2",
+        "package": "inspector_v2",
+        "name": "CfnFilter_RuntimeReachabilityReasonFilterProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.inspectorv2",
+        "name": "CfnFilter.RuntimeReachabilityReasonFilterProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_inspectorv2",
+        "name": "CfnFilter.RuntimeReachabilityReasonFilterProperty"
+      }
+    },
+    "properties": {
+      "Comparison": {
+        "name": "Comparison",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Value": {
+        "name": "Value",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
       }
     }
   },
@@ -289969,6 +292504,18 @@
       }
     },
     "properties": {
+      "SecondarySourceIp": {
+        "name": "SecondarySourceIp",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "SecondaryUrl": {
+        "name": "SecondaryUrl",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
       "SourceIp": {
         "name": "SourceIp",
         "valueType": {
@@ -305916,6 +308463,666 @@
       }
     }
   },
+  "AWS::ObservabilityAdmin::Connector.AwsManagedProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.AwsManagedProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.AwsManagedProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_AwsManagedProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.AwsManagedProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.AwsManagedProperty"
+      }
+    },
+    "properties": {
+      "RetentionDays": {
+        "name": "RetentionDays",
+        "valueType": {
+          "primitive": "number"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.AzureConnectorConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.AzureConnectorConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.AzureConnectorConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_AzureConnectorConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.AzureConnectorConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.AzureConnectorConfigurationProperty"
+      }
+    },
+    "properties": {
+      "ClientIdentifier": {
+        "name": "ClientIdentifier",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "TenantIdentifier": {
+        "name": "TenantIdentifier",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.AzureEventHubConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.AzureEventHubConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.AzureEventHubConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_AzureEventHubConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.AzureEventHubConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.AzureEventHubConfigurationProperty"
+      }
+    },
+    "properties": {
+      "PartitionCount": {
+        "name": "PartitionCount",
+        "valueType": {
+          "primitive": "number"
+        },
+        "required": true
+      },
+      "Tier": {
+        "name": "Tier",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.AzureFlowLogStorageAccountScopeProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.AzureFlowLogStorageAccountScopeProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.AzureFlowLogStorageAccountScopeProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_AzureFlowLogStorageAccountScopeProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.AzureFlowLogStorageAccountScopeProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.AzureFlowLogStorageAccountScopeProperty"
+      }
+    },
+    "properties": {
+      "Region": {
+        "name": "Region",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "StorageAccountIds": {
+        "name": "StorageAccountIds",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.AzureFlowLogsInfrastructureProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.AzureFlowLogsInfrastructureProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.AzureFlowLogsInfrastructureProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_AzureFlowLogsInfrastructureProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.AzureFlowLogsInfrastructureProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.AzureFlowLogsInfrastructureProperty"
+      }
+    },
+    "properties": {
+      "AwsManaged": {
+        "name": "AwsManaged",
+        "valueType": {
+          "named": "AWS::ObservabilityAdmin::Connector.AwsManaged"
+        }
+      },
+      "CustomerManaged": {
+        "name": "CustomerManaged",
+        "valueType": {
+          "named": "AWS::ObservabilityAdmin::Connector.CustomerManaged"
+        }
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.AzureInfrastructureProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.AzureInfrastructureProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.AzureInfrastructureProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_AzureInfrastructureProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.AzureInfrastructureProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.AzureInfrastructureProperty"
+      }
+    },
+    "properties": {
+      "EventHubs": {
+        "name": "EventHubs",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::ObservabilityAdmin::Connector.AzureEventHubConfiguration"
+          }
+        }
+      },
+      "FlowLogs": {
+        "name": "FlowLogs",
+        "valueType": {
+          "named": "AWS::ObservabilityAdmin::Connector.AzureFlowLogsInfrastructure"
+        }
+      },
+      "SubscriptionId": {
+        "name": "SubscriptionId",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.AzureResourceIdScopeProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.AzureResourceIdScopeProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.AzureResourceIdScopeProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_AzureResourceIdScopeProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.AzureResourceIdScopeProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.AzureResourceIdScopeProperty"
+      }
+    },
+    "properties": {
+      "Region": {
+        "name": "Region",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "ResourceIds": {
+        "name": "ResourceIds",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.AzureScopeItemProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.AzureScopeItemProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.AzureScopeItemProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_AzureScopeItemProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.AzureScopeItemProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.AzureScopeItemProperty"
+      }
+    },
+    "properties": {
+      "Scope": {
+        "name": "Scope",
+        "valueType": {
+          "named": "AWS::ObservabilityAdmin::Connector.AzureScope"
+        },
+        "required": true
+      },
+      "TelemetryTypes": {
+        "name": "TelemetryTypes",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.AzureScopeProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.AzureScopeProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.AzureScopeProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_AzureScopeProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.AzureScopeProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.AzureScopeProperty"
+      }
+    },
+    "properties": {
+      "Regions": {
+        "name": "Regions",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "ResourceTypes": {
+        "name": "ResourceTypes",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      },
+      "Resources": {
+        "name": "Resources",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::ObservabilityAdmin::Connector.AzureResourceIdScope"
+          }
+        }
+      },
+      "Subscriptions": {
+        "name": "Subscriptions",
+        "valueType": {
+          "named": "AWS::ObservabilityAdmin::Connector.AzureSubscriptionScope"
+        }
+      },
+      "TagFilters": {
+        "name": "TagFilters",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::ObservabilityAdmin::Connector.TagFilter"
+          }
+        }
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.AzureSubscriptionScopeProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.AzureSubscriptionScopeProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.AzureSubscriptionScopeProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_AzureSubscriptionScopeProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.AzureSubscriptionScopeProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.AzureSubscriptionScopeProperty"
+      }
+    },
+    "properties": {
+      "All": {
+        "name": "All",
+        "valueType": {
+          "primitive": "json"
+        }
+      },
+      "Ids": {
+        "name": "Ids",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        }
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.ConnectorConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.ConnectorConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.ConnectorConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_ConnectorConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.ConnectorConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.ConnectorConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Azure": {
+        "name": "Azure",
+        "valueType": {
+          "named": "AWS::ObservabilityAdmin::Connector.AzureConnectorConfiguration"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.CustomerManagedProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.CustomerManagedProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.CustomerManagedProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_CustomerManagedProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.CustomerManagedProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.CustomerManagedProperty"
+      }
+    },
+    "properties": {
+      "StorageAccounts": {
+        "name": "StorageAccounts",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::ObservabilityAdmin::Connector.AzureFlowLogStorageAccountScope"
+          }
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.TagFilterProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.TagFilterProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.TagFilterProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_TagFilterProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.TagFilterProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.TagFilterProperty"
+      }
+    },
+    "properties": {
+      "Key": {
+        "name": "Key",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Values": {
+        "name": "Values",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.TelemetryManifestInfrastructureProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.TelemetryManifestInfrastructureProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.TelemetryManifestInfrastructureProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_TelemetryManifestInfrastructureProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.TelemetryManifestInfrastructureProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.TelemetryManifestInfrastructureProperty"
+      }
+    },
+    "properties": {
+      "Azure": {
+        "name": "Azure",
+        "valueType": {
+          "named": "AWS::ObservabilityAdmin::Connector.AzureInfrastructure"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.TelemetryManifestProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.TelemetryManifestProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.TelemetryManifestProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_TelemetryManifestProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.TelemetryManifestProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.TelemetryManifestProperty"
+      }
+    },
+    "properties": {
+      "Infrastructure": {
+        "name": "Infrastructure",
+        "valueType": {
+          "named": "AWS::ObservabilityAdmin::Connector.TelemetryManifestInfrastructure"
+        }
+      },
+      "Source": {
+        "name": "Source",
+        "valueType": {
+          "named": "AWS::ObservabilityAdmin::Connector.TelemetryManifestSource"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::Connector.TelemetryManifestSourceProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnConnector.TelemetryManifestSourceProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnConnector.TelemetryManifestSourceProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnConnector_TelemetryManifestSourceProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnConnector.TelemetryManifestSourceProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnConnector.TelemetryManifestSourceProperty"
+      }
+    },
+    "properties": {
+      "Azure": {
+        "name": "Azure",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::ObservabilityAdmin::Connector.AzureScopeItem"
+          }
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::ObservabilityAdmin::OrganizationCentralizationRule.CentralizationRuleDestinationProperty": {
     "name": {
       "typescript": {
@@ -305957,6 +309164,12 @@
         "name": "DestinationMetricsConfiguration",
         "valueType": {
           "named": "AWS::ObservabilityAdmin::OrganizationCentralizationRule.DestinationMetricsConfiguration"
+        }
+      },
+      "DestinationProfilesConfiguration": {
+        "name": "DestinationProfilesConfiguration",
+        "valueType": {
+          "named": "AWS::ObservabilityAdmin::OrganizationCentralizationRule.DestinationProfilesConfiguration"
         }
       },
       "Region": {
@@ -306060,6 +309273,12 @@
         "valueType": {
           "named": "AWS::ObservabilityAdmin::OrganizationCentralizationRule.SourceMetricsConfiguration"
         }
+      },
+      "SourceProfilesConfiguration": {
+        "name": "SourceProfilesConfiguration",
+        "valueType": {
+          "named": "AWS::ObservabilityAdmin::OrganizationCentralizationRule.SourceProfilesConfiguration"
+        }
       }
     }
   },
@@ -306092,6 +309311,12 @@
         "name": "BackupConfiguration",
         "valueType": {
           "named": "AWS::ObservabilityAdmin::OrganizationCentralizationRule.LogsBackupConfiguration"
+        }
+      },
+      "LogGroupDeletionProtection": {
+        "name": "LogGroupDeletionProtection",
+        "valueType": {
+          "primitive": "string"
         }
       },
       "LogGroupNameConfiguration": {
@@ -306143,6 +309368,39 @@
         "name": "BackupConfiguration",
         "valueType": {
           "named": "AWS::ObservabilityAdmin::OrganizationCentralizationRule.MetricsBackupConfiguration"
+        }
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::OrganizationCentralizationRule.DestinationProfilesConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnOrganizationCentralizationRule.DestinationProfilesConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnOrganizationCentralizationRule.DestinationProfilesConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnOrganizationCentralizationRule_DestinationProfilesConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnOrganizationCentralizationRule.DestinationProfilesConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnOrganizationCentralizationRule.DestinationProfilesConfigurationProperty"
+      }
+    },
+    "properties": {
+      "BackupConfiguration": {
+        "name": "BackupConfiguration",
+        "valueType": {
+          "named": "AWS::ObservabilityAdmin::OrganizationCentralizationRule.ProfilesBackupConfiguration"
         }
       }
     }
@@ -306307,6 +309565,40 @@
       }
     }
   },
+  "AWS::ObservabilityAdmin::OrganizationCentralizationRule.ProfilesBackupConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnOrganizationCentralizationRule.ProfilesBackupConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnOrganizationCentralizationRule.ProfilesBackupConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnOrganizationCentralizationRule_ProfilesBackupConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnOrganizationCentralizationRule.ProfilesBackupConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnOrganizationCentralizationRule.ProfilesBackupConfigurationProperty"
+      }
+    },
+    "properties": {
+      "Region": {
+        "name": "Region",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::ObservabilityAdmin::OrganizationCentralizationRule.SourceLogsConfigurationProperty": {
     "name": {
       "typescript": {
@@ -306332,6 +309624,12 @@
       }
     },
     "properties": {
+      "CentralizeWithDataProtection": {
+        "name": "CentralizeWithDataProtection",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
       "DataSourceSelectionCriteria": {
         "name": "DataSourceSelectionCriteria",
         "valueType": {
@@ -306380,6 +309678,39 @@
     "properties": {
       "MetricsSelectionCriteria": {
         "name": "MetricsSelectionCriteria",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::ObservabilityAdmin::OrganizationCentralizationRule.SourceProfilesConfigurationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-observabilityadmin",
+        "name": "CfnOrganizationCentralizationRule.SourceProfilesConfigurationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.ObservabilityAdmin",
+        "name": "CfnOrganizationCentralizationRule.SourceProfilesConfigurationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsobservabilityadmin",
+        "package": "observability_admin",
+        "name": "CfnOrganizationCentralizationRule_SourceProfilesConfigurationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.observabilityadmin",
+        "name": "CfnOrganizationCentralizationRule.SourceProfilesConfigurationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_observabilityadmin",
+        "name": "CfnOrganizationCentralizationRule.SourceProfilesConfigurationProperty"
+      }
+    },
+    "properties": {
+      "ProfilesSelectionCriteria": {
+        "name": "ProfilesSelectionCriteria",
         "valueType": {
           "primitive": "string"
         }
@@ -315010,6 +318341,100 @@
       }
     }
   },
+  "AWS::PCS::Cluster.JobSubmitPluginProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-pcs",
+        "name": "CfnCluster.JobSubmitPluginProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.PCS",
+        "name": "CfnCluster.JobSubmitPluginProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awspcs",
+        "package": "pcs",
+        "name": "CfnCluster_JobSubmitPluginProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.pcs",
+        "name": "CfnCluster.JobSubmitPluginProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_pcs",
+        "name": "CfnCluster.JobSubmitPluginProperty"
+      }
+    },
+    "properties": {
+      "Name": {
+        "name": "Name",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "ScriptSource": {
+        "name": "ScriptSource",
+        "valueType": {
+          "named": "AWS::PCS::Cluster.JobSubmitScriptSource"
+        },
+        "required": true
+      },
+      "Type": {
+        "name": "Type",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::PCS::Cluster.JobSubmitScriptSourceProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-pcs",
+        "name": "CfnCluster.JobSubmitScriptSourceProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.PCS",
+        "name": "CfnCluster.JobSubmitScriptSourceProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awspcs",
+        "package": "pcs",
+        "name": "CfnCluster_JobSubmitScriptSourceProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.pcs",
+        "name": "CfnCluster.JobSubmitScriptSourceProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_pcs",
+        "name": "CfnCluster.JobSubmitScriptSourceProperty"
+      }
+    },
+    "properties": {
+      "Checksum": {
+        "name": "Checksum",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "S3VersionId": {
+        "name": "S3VersionId",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "ScriptLocation": {
+        "name": "ScriptLocation",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::PCS::Cluster.JwtAuthProperty": {
     "name": {
       "typescript": {
@@ -315219,6 +318644,14 @@
           }
         }
       },
+      "JobSubmitPlugins": {
+        "name": "JobSubmitPlugins",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::PCS::Cluster.JobSubmitPlugin"
+          }
+        }
+      },
       "JwtAuth": {
         "name": "JwtAuth",
         "valueType": {
@@ -315410,6 +318843,80 @@
       }
     }
   },
+  "AWS::PCS::ComputeNodeGroup.DeepHealthCheckOnStartProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-pcs",
+        "name": "CfnComputeNodeGroup.DeepHealthCheckOnStartProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.PCS",
+        "name": "CfnComputeNodeGroup.DeepHealthCheckOnStartProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awspcs",
+        "package": "pcs",
+        "name": "CfnComputeNodeGroup_DeepHealthCheckOnStartProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.pcs",
+        "name": "CfnComputeNodeGroup.DeepHealthCheckOnStartProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_pcs",
+        "name": "CfnComputeNodeGroup.DeepHealthCheckOnStartProperty"
+      }
+    },
+    "properties": {
+      "Profile": {
+        "name": "Profile",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "RepairAction": {
+        "name": "RepairAction",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::PCS::ComputeNodeGroup.DeepHealthChecksProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-pcs",
+        "name": "CfnComputeNodeGroup.DeepHealthChecksProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.PCS",
+        "name": "CfnComputeNodeGroup.DeepHealthChecksProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awspcs",
+        "package": "pcs",
+        "name": "CfnComputeNodeGroup_DeepHealthChecksProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.pcs",
+        "name": "CfnComputeNodeGroup.DeepHealthChecksProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_pcs",
+        "name": "CfnComputeNodeGroup.DeepHealthChecksProperty"
+      }
+    },
+    "properties": {
+      "OnStart": {
+        "name": "OnStart",
+        "valueType": {
+          "named": "AWS::PCS::ComputeNodeGroup.DeepHealthCheckOnStart"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::PCS::ComputeNodeGroup.ErrorInfoProperty": {
     "name": {
       "typescript": {
@@ -315449,6 +318956,46 @@
       }
     }
   },
+  "AWS::PCS::ComputeNodeGroup.HealthMonitoringProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-pcs",
+        "name": "CfnComputeNodeGroup.HealthMonitoringProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.PCS",
+        "name": "CfnComputeNodeGroup.HealthMonitoringProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awspcs",
+        "package": "pcs",
+        "name": "CfnComputeNodeGroup_HealthMonitoringProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.pcs",
+        "name": "CfnComputeNodeGroup.HealthMonitoringProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_pcs",
+        "name": "CfnComputeNodeGroup.HealthMonitoringProperty"
+      }
+    },
+    "properties": {
+      "Mode": {
+        "name": "Mode",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "RepairAction": {
+        "name": "RepairAction",
+        "valueType": {
+          "primitive": "string"
+        }
+      }
+    }
+  },
   "AWS::PCS::ComputeNodeGroup.InstanceConfigProperty": {
     "name": {
       "typescript": {
@@ -315478,6 +319025,45 @@
         "name": "InstanceType",
         "valueType": {
           "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::PCS::ComputeNodeGroup.InstanceHealthChecksProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-pcs",
+        "name": "CfnComputeNodeGroup.InstanceHealthChecksProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.PCS",
+        "name": "CfnComputeNodeGroup.InstanceHealthChecksProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awspcs",
+        "package": "pcs",
+        "name": "CfnComputeNodeGroup_InstanceHealthChecksProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.pcs",
+        "name": "CfnComputeNodeGroup.InstanceHealthChecksProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_pcs",
+        "name": "CfnComputeNodeGroup.InstanceHealthChecksProperty"
+      }
+    },
+    "properties": {
+      "DeepHealthChecks": {
+        "name": "DeepHealthChecks",
+        "valueType": {
+          "named": "AWS::PCS::ComputeNodeGroup.DeepHealthChecks"
+        }
+      },
+      "HealthMonitoring": {
+        "name": "HealthMonitoring",
+        "valueType": {
+          "named": "AWS::PCS::ComputeNodeGroup.HealthMonitoring"
         }
       }
     }
@@ -391963,6 +395549,47 @@
       }
     }
   },
+  "AWS::QuickSight::Flow.FlowTagProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-quicksight",
+        "name": "CfnFlow.FlowTagProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.QuickSight",
+        "name": "CfnFlow.FlowTagProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsquicksight",
+        "package": "quick_sight",
+        "name": "CfnFlow_FlowTagProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.quicksight",
+        "name": "CfnFlow.FlowTagProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_quicksight",
+        "name": "CfnFlow.FlowTagProperty"
+      }
+    },
+    "properties": {
+      "Key": {
+        "name": "Key",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Value": {
+        "name": "Value",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::QuickSight::Flow.PermissionProperty": {
     "name": {
       "typescript": {
@@ -423335,6 +426962,182 @@
       }
     }
   },
+  "AWS::RAM::Permission.PermissionTemplateParameterDeclarationProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-ram",
+        "name": "CfnPermission.PermissionTemplateParameterDeclarationProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.RAM",
+        "name": "CfnPermission.PermissionTemplateParameterDeclarationProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsram",
+        "package": "ram",
+        "name": "CfnPermission_PermissionTemplateParameterDeclarationProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.ram",
+        "name": "CfnPermission.PermissionTemplateParameterDeclarationProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_ram",
+        "name": "CfnPermission.PermissionTemplateParameterDeclarationProperty"
+      }
+    },
+    "properties": {
+      "Description": {
+        "name": "Description",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Name": {
+        "name": "Name",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Type": {
+        "name": "Type",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::RAM::PermissionAssociation.PermissionTemplateParameterProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-ram",
+        "name": "CfnPermissionAssociation.PermissionTemplateParameterProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.RAM",
+        "name": "CfnPermissionAssociation.PermissionTemplateParameterProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsram",
+        "package": "ram",
+        "name": "CfnPermissionAssociation_PermissionTemplateParameterProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.ram",
+        "name": "CfnPermissionAssociation.PermissionTemplateParameterProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_ram",
+        "name": "CfnPermissionAssociation.PermissionTemplateParameterProperty"
+      }
+    },
+    "properties": {
+      "Name": {
+        "name": "Name",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Values": {
+        "name": "Values",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        },
+        "required": true
+      }
+    }
+  },
+  "AWS::RAM::ResourceShare.PermissionArnTemplateParametersProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-ram",
+        "name": "CfnResourceShare.PermissionArnTemplateParametersProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.RAM",
+        "name": "CfnResourceShare.PermissionArnTemplateParametersProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsram",
+        "package": "ram",
+        "name": "CfnResourceShare_PermissionArnTemplateParametersProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.ram",
+        "name": "CfnResourceShare.PermissionArnTemplateParametersProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_ram",
+        "name": "CfnResourceShare.PermissionArnTemplateParametersProperty"
+      }
+    },
+    "properties": {
+      "PermissionArn": {
+        "name": "PermissionArn",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "PermissionTemplateParameters": {
+        "name": "PermissionTemplateParameters",
+        "valueType": {
+          "listOf": {
+            "named": "AWS::RAM::ResourceShare.PermissionTemplateParameter"
+          }
+        }
+      }
+    }
+  },
+  "AWS::RAM::ResourceShare.PermissionTemplateParameterProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-ram",
+        "name": "CfnResourceShare.PermissionTemplateParameterProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.RAM",
+        "name": "CfnResourceShare.PermissionTemplateParameterProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsram",
+        "package": "ram",
+        "name": "CfnResourceShare_PermissionTemplateParameterProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.ram",
+        "name": "CfnResourceShare.PermissionTemplateParameterProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_ram",
+        "name": "CfnResourceShare.PermissionTemplateParameterProperty"
+      }
+    },
+    "properties": {
+      "Name": {
+        "name": "Name",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Values": {
+        "name": "Values",
+        "valueType": {
+          "listOf": {
+            "primitive": "string"
+          }
+        },
+        "required": true
+      }
+    }
+  },
   "AWS::RAM::ResourceShare.ResourceShareConfigurationProperty": {
     "name": {
       "typescript": {
@@ -424320,6 +428123,57 @@
         "name": "Address",
         "valueType": {
           "primitive": "string"
+        }
+      }
+    }
+  },
+  "AWS::RDS::Integration.IntegrationStatisticsProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-rds",
+        "name": "CfnIntegration.IntegrationStatisticsProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.RDS",
+        "name": "CfnIntegration.IntegrationStatisticsProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awsrds",
+        "package": "rds",
+        "name": "CfnIntegration_IntegrationStatisticsProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.rds",
+        "name": "CfnIntegration.IntegrationStatisticsProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_rds",
+        "name": "CfnIntegration.IntegrationStatisticsProperty"
+      }
+    },
+    "properties": {
+      "ReplicationLagMilliseconds": {
+        "name": "ReplicationLagMilliseconds",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "TablesDropped": {
+        "name": "TablesDropped",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "TablesErrored": {
+        "name": "TablesErrored",
+        "valueType": {
+          "primitive": "number"
+        }
+      },
+      "TablesReplicating": {
+        "name": "TablesReplicating",
+        "valueType": {
+          "primitive": "number"
         }
       }
     }
@@ -439901,6 +443755,46 @@
     "properties": {
       "DestinationTableBucketARN": {
         "name": "DestinationTableBucketARN",
+        "valueType": {
+          "primitive": "string"
+        },
+        "required": true
+      },
+      "Metrics": {
+        "name": "Metrics",
+        "valueType": {
+          "named": "AWS::S3Tables::TableBucket.ReplicationMetrics"
+        }
+      }
+    }
+  },
+  "AWS::S3Tables::TableBucket.ReplicationMetricsProperty": {
+    "name": {
+      "typescript": {
+        "module": "aws-cdk-lib/aws-s3tables",
+        "name": "CfnTableBucket.ReplicationMetricsProperty"
+      },
+      "csharp": {
+        "namespace": "Amazon.CDK.AWS.S3Tables",
+        "name": "CfnTableBucket.ReplicationMetricsProperty"
+      },
+      "golang": {
+        "module": "github.com/aws/aws-cdk-go/awscdk/v2/awss3tables",
+        "package": "s3tables",
+        "name": "CfnTableBucket_ReplicationMetricsProperty"
+      },
+      "java": {
+        "package": "software.amazon.awscdk.services.s3tables",
+        "name": "CfnTableBucket.ReplicationMetricsProperty"
+      },
+      "python": {
+        "module": "aws_cdk.aws_s3tables",
+        "name": "CfnTableBucket.ReplicationMetricsProperty"
+      }
+    },
+    "properties": {
+      "Status": {
+        "name": "Status",
         "valueType": {
           "primitive": "string"
         },
@@ -469633,6 +473527,12 @@
       },
       "PermissionsBoundaryArn": {
         "name": "PermissionsBoundaryArn",
+        "valueType": {
+          "primitive": "string"
+        }
+      },
+      "RoleArn": {
+        "name": "RoleArn",
         "valueType": {
           "primitive": "string"
         }
