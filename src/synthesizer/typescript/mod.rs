@@ -974,6 +974,7 @@ fn synthesize_condition_recursive(val: &ConditionIr, class_type: ClassType) -> S
         ConditionIr::Str(x) => {
             format!("'{}'", x.escape_debug())
         }
+        ConditionIr::Bool(x) => x.to_string(),
         ConditionIr::Condition(x) => pretty_name(x),
         ConditionIr::Ref(x) => x.to_typescript(class_type).into(),
         ConditionIr::Map(named_resource, l1, l2) => {

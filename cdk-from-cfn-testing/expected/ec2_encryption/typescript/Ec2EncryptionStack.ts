@@ -71,6 +71,8 @@ export class Ec2EncryptionStack extends cdk.Stack {
     // Conditions
     const hasDatabase = props.databaseType! === 'mysql';
     const isProduction = props.environment! === 'prod';
+    const monitoringDisabled = !(true === props.enableMonitoringParameter!);
+    const monitoringEnabled = props.enableMonitoringParameter! === true;
     const usePrivateSecurityGroup = (props.subnetType! === 'Private1' || props.subnetType! === 'Private2');
     const keyPairProd = !isProduction;
     const useEncryption = (isProduction && hasDatabase);

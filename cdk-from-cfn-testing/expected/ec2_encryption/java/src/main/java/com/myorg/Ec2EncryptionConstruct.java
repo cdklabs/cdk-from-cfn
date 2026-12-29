@@ -50,6 +50,8 @@ class Ec2EncryptionConstruct extends Construct {
 
         Boolean hasDatabase = databaseType.equals("mysql");
         Boolean isProduction = environment.equals("prod");
+        Boolean monitoringDisabled = !(Boolean.TRUE.equals(enableMonitoringParameter));
+        Boolean monitoringEnabled = enableMonitoringParameter.equals(Boolean.TRUE);
         Boolean usePrivateSecurityGroup = (subnetType.equals("Private1") || subnetType.equals("Private2"));
         Boolean keyPairProd = !isProduction;
         Boolean useEncryptionCondition = (isProduction && hasDatabase);

@@ -837,6 +837,8 @@ fn emit_conditions(condition: ConditionIr, class_type: ClassType) -> String {
     match condition {
         ConditionIr::Ref(reference) => emit_reference(reference, class_type),
         ConditionIr::Str(str) => format!("{str:?}"),
+        // The constants are objects, so `equals` can be called on them.
+        ConditionIr::Bool(bool) => format!("Boolean.{}", bool.to_string().to_uppercase()),
         ConditionIr::Condition(x) => condition_ident(&x),
         ConditionIr::And(list) => {
             let and = get_condition(list, " && ", class_type);

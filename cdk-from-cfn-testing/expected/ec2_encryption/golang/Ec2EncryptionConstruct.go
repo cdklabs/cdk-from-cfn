@@ -1,6 +1,8 @@
 package main
 
 import (
+	"fmt"
+
 	cdk "github.com/aws/aws-cdk-go/awscdk/v2"
 	ec2 "github.com/aws/aws-cdk-go/awscdk/v2/awsec2"
 	"github.com/aws/constructs-go/constructs/v10"
@@ -53,6 +55,10 @@ func NewEc2EncryptionConstruct(scope constructs.Construct, id string, props *Ec2
 
 	isProduction := *props.Environment == "prod"
 
+	monitoringDisabled := !("true" == cfnString(props.EnableMonitoringParameter))
+
+	monitoringEnabled := cfnString(props.EnableMonitoringParameter) == "true"
+
 	usePrivateSecurityGroup := (*props.SubnetType == "Private1" || *props.SubnetType == "Private2")
 
 	keyPairProd := !isProduction
@@ -100,6 +106,24 @@ func NewEc2EncryptionConstruct(scope constructs.Construct, id string, props *Ec2
 	return &Ec2EncryptionConstruct{
 		Construct: construct,
 	}
+}
+
+/// cfnString returns a value as the string that CloudFormation compares
+/// in Fn::Equals and uses as a mapping key, such as "42" for 42.
+func cfnString(value interface{}) string {
+	switch v := value.(type) {
+	case *string:
+		return *v
+	case *bool:
+		return fmt.Sprint(*v)
+	case *float64:
+		return cfnString(*v)
+	case float64:
+		if v == float64(int64(v)) {
+			return fmt.Sprint(int64(v)) // 1000000, not 1e+06
+		}
+	}
+	return fmt.Sprint(value)
 }
 
 /// ifCondition is a helper function that replicates the ternary

@@ -811,7 +811,10 @@ impl Inspectable for ConditionIr {
                 list.iter().any(|cond| cond.uses_map_table(name))
             }
             ConditionIr::Map(map_name, _, _) => map_name == name,
-            ConditionIr::Condition(_) | ConditionIr::Str(_) | ConditionIr::Ref(_) => false,
+            ConditionIr::Condition(_)
+            | ConditionIr::Str(_)
+            | ConditionIr::Bool(_)
+            | ConditionIr::Ref(_) => false,
             ConditionIr::Split(_, cond) => cond.uses_map_table(name),
             ConditionIr::Select(_, cond) => cond.uses_map_table(name),
         }
@@ -941,6 +944,7 @@ impl GolangEmitter for ConditionIr {
         match self {
             Self::Ref(reference) => reference.emit_golang(context, output, None)?,
             Self::Str(str) => output.text(format!("jsii.String({})", go_string(str))),
+            Self::Bool(bool) => output.text(bool.to_string()),
             Self::Condition(x) => output.text(golang_identifier(x, IdentifierKind::Unexported)),
 
             Self::And(list) => {
@@ -1014,6 +1018,7 @@ impl ConditionIr {
     fn emit_golang_value(&self, context: &mut GoContext, output: &CodeBuffer) -> Result<(), Error> {
         match self {
             Self::Str(str) => output.text(go_string(str)),
+            Self::Bool(bool) => output.text(go_string(&bool.to_string())),
             Self::Ref(reference) if reference.is_parameter() => {
                 reference.emit_golang_value(context, output)?
             }

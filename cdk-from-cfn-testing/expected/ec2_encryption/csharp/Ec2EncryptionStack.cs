@@ -52,6 +52,8 @@ namespace Ec2EncryptionStack
             // Conditions
             bool hasDatabase = props.DatabaseType == "mysql";
             bool isProduction = props.Environment == "prod";
+            bool monitoringDisabled = !(true == props.EnableMonitoringParameter);
+            bool monitoringEnabled = props.EnableMonitoringParameter == true;
             bool usePrivateSecurityGroup = props.SubnetType == "Private1" || props.SubnetType == "Private2";
             bool keyPairProd = !isProduction;
             bool useEncryption = isProduction && hasDatabase;

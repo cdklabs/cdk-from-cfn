@@ -53,6 +53,26 @@
                     "Condition": "IsProduction"
                 }
             ]
+        },
+        "MonitoringEnabled": {
+            "Fn::Equals": [
+                {
+                    "Ref": "EnableMonitoringParameter"
+                },
+                "true"
+            ]
+        },
+        "MonitoringDisabled": {
+            "Fn::Not": [
+                {
+                    "Fn::Equals": [
+                        "true",
+                        {
+                            "Ref": "EnableMonitoringParameter"
+                        }
+                    ]
+                }
+            ]
         }
     },
     "Resources": {

@@ -577,6 +577,7 @@ impl ConditionIr {
         match self {
             ConditionIr::Ref(reference) => reference.emit_csharp(output, class_type),
             ConditionIr::Str(str) => output.text(format!("\"{}\"", escape_csharp_string(str))),
+            ConditionIr::Bool(bool) => output.text(bool.to_string()),
             ConditionIr::Condition(condition) => output.text(camel_case(condition)),
 
             ConditionIr::And(list) => {
@@ -597,8 +598,14 @@ impl ConditionIr {
             }
 
             ConditionIr::Not(condition) => {
-                output.text("!");
-                condition.emit_csharp(output, _schema, class_type);
+                if condition.is_simple() {
+                    output.text("!");
+                    condition.emit_csharp(output, _schema, class_type);
+                } else {
+                    output.text("!(");
+                    condition.emit_csharp(output, _schema, class_type);
+                    output.text(")");
+                }
             }
 
             ConditionIr::Equals(left, right) => {

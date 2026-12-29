@@ -25,6 +25,26 @@ Differences found:
           }
         ]
       },
+      "MonitoringDisabled": {
+        "Fn::Not": [
+          {
+            "Fn::Equals": [
+              "true",
+              {
+                "Ref": "EnableMonitoringParameter"
+              }
+            ]
+          }
+        ]
+      },
+      "MonitoringEnabled": {
+        "Fn::Equals": [
+          {
+            "Ref": "EnableMonitoringParameter"
+          },
+          "true"
+        ]
+      },
       "UseEncryption": {
         "Fn::And": [
           {
