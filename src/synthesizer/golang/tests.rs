@@ -619,7 +619,11 @@ fn test_custom_resource_update_policy() {
         .unwrap();
     let code = String::from_utf8(output).unwrap();
 
-    assert!(code.contains("myCustomResource.CfnOptions().SetUpdatePolicy("));
+    assert!(
+        code.contains("myCustomResource.AddOverride(jsii.String(\"UpdatePolicy\"), "),
+        "got:\n{code}"
+    );
+    assert!(!code.contains("SetUpdatePolicy("), "got:\n{code}");
 }
 
 // --- AWS::CloudFormation::CustomResource Tests ---

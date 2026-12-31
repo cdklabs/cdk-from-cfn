@@ -661,9 +661,12 @@ fn emit_resource_attributes(
         emit_resource_metadata(context, md, metadata);
     }
 
+    // `cfnOptions.updatePolicy` is typed as `CfnUpdatePolicy`, whose fields are
+    // camelCase, but the template's keys are CloudFormation's PascalCase names.
+    // `addOverride` writes the policy through to the template unchanged.
     if let Some(update_policy) = &reference.update_policy {
-        output.text(format!("{var_name}.cfnOptions.updatePolicy = "));
-        emit_resource_ir(context, output, update_policy, Some(";"));
+        output.text(format!("{var_name}.addOverride('UpdatePolicy', "));
+        emit_resource_ir(context, output, update_policy, Some(");\n"));
     }
 
     if let Some(deletion_policy) = &reference.deletion_policy {

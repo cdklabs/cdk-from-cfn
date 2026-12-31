@@ -611,8 +611,10 @@ impl<'a> Java<'a> {
             extra_line = true;
         }
 
+        // setUpdatePolicy takes a CfnUpdatePolicy, not a Map, so write the
+        // policy through to the template with addOverride.
         if let Some(update_policy) = &resource.update_policy {
-            writer.text(format!("{res_name}.getCfnOptions().setUpdatePolicy("));
+            writer.text(format!("{res_name}.addOverride(\"UpdatePolicy\", "));
             emit_java(update_policy.clone(), writer, None, schema, class_type)?;
             writer.text(format!("){trailer}"));
             extra_line = true;
@@ -1135,9 +1137,10 @@ fn emit_custom_resource(
         ));
     }
 
-    // Handle UpdatePolicy
+    // Handle UpdatePolicy. setUpdatePolicy takes a CfnUpdatePolicy, not a Map,
+    // so write the policy through to the template with addOverride.
     if let Some(update_policy) = &resource.update_policy {
-        writer.text(format!("{res_name}.getCfnOptions().setUpdatePolicy("));
+        writer.text(format!("{res_name}.addOverride(\"UpdatePolicy\", "));
         emit_java(update_policy.clone(), writer, None, schema, class_type)?;
         writer.text(format!("){trailer}"));
     }

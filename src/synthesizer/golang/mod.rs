@@ -616,9 +616,12 @@ fn emit_custom_resource(
         output.line(")");
     }
 
-    // Handle UpdatePolicy
+    // Handle UpdatePolicy. SetUpdatePolicy takes a *cdk.CfnUpdatePolicy struct,
+    // not a map, so write the policy through to the template with AddOverride.
     if let Some(update_policy) = &resource.update_policy {
-        output.text(format!("{var_name}.CfnOptions().SetUpdatePolicy("));
+        output.text(format!(
+            "{var_name}.AddOverride(jsii.String(\"UpdatePolicy\"), "
+        ));
         update_policy.emit_golang(context, output, None)?;
         output.line(")");
     }
