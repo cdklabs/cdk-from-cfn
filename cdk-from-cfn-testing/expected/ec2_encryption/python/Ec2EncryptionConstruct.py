@@ -41,6 +41,8 @@ class Ec2EncryptionConstruct(Construct):
     # Conditions
     has_database = props['databaseType'] == 'mysql'
     is_production = props['environment'] == 'prod'
+    monitoring_disabled = not (True == props['enableMonitoringParameter'])
+    monitoring_enabled = props['enableMonitoringParameter'] == True
     use_private_security_group = (props['subnetType'] == 'Private1' or props['subnetType'] == 'Private2')
     key_pair_prod = not is_production
     use_encryption = (is_production and has_database)

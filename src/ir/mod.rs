@@ -53,13 +53,14 @@ impl CloudformationProgramIr {
     ) -> Result<CloudformationProgramIr, Error> {
         strip_cdk_generated_elements(&mut parse_tree);
         let origins = ReferenceOrigins::new(&parse_tree);
+        let constructor = Constructor::from(parse_tree.parameters);
 
         Ok(CloudformationProgramIr {
             description: parse_tree.description,
             transforms: parse_tree.transforms,
-            conditions: ConditionInstruction::from(parse_tree.conditions)?,
+            conditions: ConditionInstruction::from(parse_tree.conditions, &constructor)?,
             imports: ImportInstruction::from(&parse_tree.resources)?,
-            constructor: Constructor::from(parse_tree.parameters),
+            constructor,
             mappings: MappingInstruction::from(parse_tree.mappings),
             resources: ResourceInstruction::from(parse_tree.resources, schema, &origins)?,
             outputs: OutputInstruction::from(parse_tree.outputs, schema, &origins)?,

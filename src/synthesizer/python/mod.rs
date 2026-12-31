@@ -501,6 +501,7 @@ fn synthesize_condition_recursive(val: &ConditionIr, class_type: ClassType) -> S
         ConditionIr::Str(x) => {
             format!("'{}'", escape_str(x))
         }
+        ConditionIr::Bool(x) => capitalize(&x.to_string()),
         ConditionIr::Condition(x) => snake_case(x),
         ConditionIr::Ref(x) => match x.origin {
             // references to other conditions are plain python variables

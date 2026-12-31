@@ -5,6 +5,7 @@ use topological_sort::TopologicalSort;
 
 use super::reference::PseudoParameter;
 
+use crate::ir::constructor::Constructor;
 use crate::ir::reference::{Origin, Reference};
 use crate::parser::condition::{ConditionFunction, ConditionValue};
 use crate::util::Hasher;
@@ -24,6 +25,7 @@ pub struct ConditionInstruction {
 impl ConditionInstruction {
     pub(super) fn from(
         mut parse_tree: IndexMap<String, ConditionFunction, Hasher>,
+        constructor: &Constructor,
     ) -> CFCResult<Vec<Self>> {
         let order: Vec<String> = determine_order(&parse_tree)?
             .into_iter()
@@ -33,7 +35,8 @@ impl ConditionInstruction {
         Ok(order
             .into_iter()
             .map(|name| {
-                let value = parse_tree.shift_remove(&name).unwrap().into_ir();
+                let mut value = parse_tree.shift_remove(&name).unwrap().into_ir();
+                value.compare_booleans(constructor);
                 ConditionInstruction { name, value }
             })
             .collect())
@@ -56,13 +59,57 @@ pub enum ConditionIr {
 
     // End of recursion, the base primitives to work with
     Str(String),
+    Bool(bool),
     Ref(Reference),
 }
 
 impl ConditionIr {
     #[inline]
     pub fn is_simple(&self) -> bool {
-        matches!(self, Self::Str(_) | Self::Ref(_))
+        matches!(self, Self::Str(_) | Self::Bool(_) | Self::Ref(_))
+    }
+
+    /// A String parameter that only allows "true" and "false" is a boolean in the generated code,
+    /// so the literals that `Fn::Equals` compares it with have to be booleans too.
+    fn compare_booleans(&mut self, constructor: &Constructor) {
+        match self {
+            Self::And(list) | Self::Or(list) => list
+                .iter_mut()
+                .for_each(|cond| cond.compare_booleans(constructor)),
+            Self::Not(cond) => cond.compare_booleans(constructor),
+            Self::Equals(lhs, rhs) => {
+                let (reference, literal) = match (lhs.as_mut(), rhs.as_mut()) {
+                    (Self::Ref(reference), literal) | (literal, Self::Ref(reference)) => {
+                        (reference, literal)
+                    }
+                    _ => return,
+                };
+                let Self::Str(text) = literal else { return };
+                let Some(allowed_values) = constructor
+                    .inputs
+                    .iter()
+                    .find(|input| {
+                        reference.origin == Origin::Parameter
+                            && input.logical_id == reference.name
+                            && input.constructor_type == "Boolean"
+                    })
+                    .and_then(|input| input.allowed_values.as_ref())
+                else {
+                    return;
+                };
+                // Fn::Equals is case-sensitive. An unquoted `True` in a YAML template is "true",
+                // but the parser keeps the spelling of allowed values.
+                match allowed_values
+                    .iter()
+                    .find(|value| *value == text || value.to_lowercase() == *text)
+                {
+                    Some(value) => *literal = Self::Bool(value.to_lowercase() == "true"),
+                    // The parameter can never have this value.
+                    None => *self = Self::Bool(false),
+                }
+            }
+            _ => {}
+        }
     }
 }
 
