@@ -812,6 +812,7 @@ impl Inspectable for ConditionIr {
             }
             ConditionIr::Map(map_name, _, _) => map_name == name,
             ConditionIr::Condition(_) | ConditionIr::Str(_) | ConditionIr::Ref(_) => false,
+            ConditionIr::Join(_, cond) => cond.uses_map_table(name),
             ConditionIr::Split(_, cond) => cond.uses_map_table(name),
             ConditionIr::Select(_, cond) => cond.uses_map_table(name),
         }
@@ -988,6 +989,11 @@ impl GolangEmitter for ConditionIr {
                 output.text("][");
                 slk.emit_golang_value(context, output)?;
                 output.text("]");
+            }
+            ConditionIr::Join(sep, list) => {
+                output.text(format!("cdk.Fn_Join(jsii.String({}), ", go_string(sep)));
+                list.emit_golang(context, output, None)?;
+                output.text(")");
             }
             ConditionIr::Split(sep, str) => {
                 output.text(format!("cdk.Fn_Split(jsii.String({}), ", go_string(sep)));

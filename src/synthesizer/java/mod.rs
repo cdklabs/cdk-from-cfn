@@ -867,6 +867,13 @@ fn emit_conditions(condition: ConditionIr, class_type: ClassType) -> String {
                 emit_conditions(*slk, class_type)
             )
         }
+        ConditionIr::Join(sep, l1) => {
+            format!(
+                "String.join(\"{}\", {})",
+                escape_java_string(&sep),
+                emit_conditions(*l1, class_type)
+            )
+        }
         ConditionIr::Split(sep, l1) => {
             let str = emit_conditions(l1.as_ref().clone(), class_type);
             format!(

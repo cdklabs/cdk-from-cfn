@@ -129,6 +129,7 @@ pub enum ConditionValue {
 
     // Cloudformation meta-functions
     FindInMap(String, Box<ConditionValue>, Box<ConditionValue>),
+    Join(String, Box<ConditionValue>),
     Split(String, Box<ConditionValue>),
     Select(usize, Box<ConditionValue>),
     // End of recursion, the base primitives to work with
@@ -174,6 +175,10 @@ impl<'de> serde::Deserialize<'de> for ConditionValue {
                             second_level_key,
                         ))
                     }
+                    "Join" => {
+                        let (delimiter, values) = data.newtype_variant()?;
+                        Ok(Self::Value::Join(delimiter, values))
+                    }
                     "Split" => {
                         let (delimiter, source_string) = data.newtype_variant()?;
                         Ok(Self::Value::Split(delimiter, source_string))
@@ -216,6 +221,10 @@ impl<'de> serde::Deserialize<'de> for ConditionValue {
                             top_level_key,
                             second_level_key,
                         ))
+                    }
+                    "!Join" | "Fn::Join" => {
+                        let (delimiter, values) = data.next_value()?;
+                        Ok(Self::Value::Join(delimiter, values))
                     }
                     "!Split" | "Fn::Split" => {
                         let (delimiter, split_str) = data.next_value()?;

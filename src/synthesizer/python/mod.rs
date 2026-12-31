@@ -515,6 +515,11 @@ fn synthesize_condition_recursive(val: &ConditionIr, class_type: ClassType) -> S
                 synthesize_condition_recursive(l2.as_ref(), class_type)
             )
         }
+        ConditionIr::Join(sep, l1) => {
+            let list = synthesize_condition_recursive(l1.as_ref(), class_type);
+            // `list` is already generated Python, so only the separator is escaped.
+            format!("'{sep}'.join({list})", sep = escape_str(sep))
+        }
         ConditionIr::Split(sep, l1) => {
             let str = synthesize_condition_recursive(l1.as_ref(), class_type);
             // `str` is already generated Python, so only the separator is escaped.

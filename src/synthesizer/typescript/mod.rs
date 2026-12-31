@@ -984,6 +984,10 @@ fn synthesize_condition_recursive(val: &ConditionIr, class_type: ClassType) -> S
                 synthesize_condition_recursive(l2.as_ref(), class_type)
             )
         }
+        ConditionIr::Join(sep, l1) => {
+            let list = synthesize_condition_recursive(l1.as_ref(), class_type);
+            format!("{list}.join('{sep}')", sep = sep.escape_debug())
+        }
         ConditionIr::Split(sep, l1) => {
             let str = synthesize_condition_recursive(l1.as_ref(), class_type);
             format!("{str}.split('{sep}')", sep = sep.escape_debug())

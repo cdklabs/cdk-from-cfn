@@ -615,6 +615,11 @@ impl ConditionIr {
                 second_level_key.emit_csharp(output, _schema, class_type);
                 output.text("]");
             }
+            ConditionIr::Join(sep, list) => {
+                output.text(format!("string.Join(\"{}\", ", escape_csharp_string(sep)));
+                list.emit_csharp(output, _schema, class_type);
+                output.text(")");
+            }
             ConditionIr::Split(sep, str) => match str.as_ref() {
                 ConditionIr::Str(str) => {
                     output.text(format!("\"{}\"", escape_csharp_string(str)));
