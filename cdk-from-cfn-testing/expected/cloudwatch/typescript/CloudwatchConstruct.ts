@@ -11,13 +11,13 @@ export interface CloudwatchConstructProps {
 }
 
 export class CloudwatchConstruct extends Construct {
-  public constructor(scope: Construct, id: string, props: CloudwatchConstructProps = {}) {
+  public constructor(scope: Construct, id: string, originalProps: CloudwatchConstructProps = {}) {
     super(scope, id);
 
     // Applying default props
-    props = {
-      ...props,
-      environmentName: props.environmentName ?? 'dev',
+    const props = {
+      ...originalProps,
+      environmentName: originalProps.environmentName ?? 'dev',
     };
 
     // Resources
@@ -38,7 +38,7 @@ export class CloudwatchConstruct extends Construct {
       evaluationPeriods: 1,
       treatMissingData: 'notBreaching',
       alarmActions: [
-        cdk.Fn.importValue(`${props.environmentName!}AlarmsTopicArn`),
+        cdk.Fn.importValue(`${props.environmentName}AlarmsTopicArn`),
       ],
     });
   }

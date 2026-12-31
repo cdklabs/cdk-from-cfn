@@ -33,19 +33,19 @@ export interface Ec2EncryptionStackProps extends cdk.StackProps {
 }
 
 export class Ec2EncryptionStack extends cdk.Stack {
-  public constructor(scope: cdk.App, id: string, props: Ec2EncryptionStackProps = {}) {
-    super(scope, id, props);
+  public constructor(scope: cdk.App, id: string, originalProps: Ec2EncryptionStackProps = {}) {
+    super(scope, id, originalProps);
 
     // Applying default props
-    props = {
-      ...props,
-      environment: props.environment ?? 'dev',
-      databaseType: props.databaseType ?? 'postgresql',
-      useEncryption: props.useEncryption ?? false,
-      encryptedAmi: props.encryptedAmi ?? 'ami-1234567890abcdef0',
-      unencryptedAmi: props.unencryptedAmi ?? 'ami-0987654321fedcba0',
-      subnetType: props.subnetType ?? 'Private1',
-      enableMonitoringParameter: props.enableMonitoringParameter ?? false,
+    const props = {
+      ...originalProps,
+      environment: originalProps.environment ?? 'dev',
+      databaseType: originalProps.databaseType ?? 'postgresql',
+      useEncryption: originalProps.useEncryption ?? false,
+      encryptedAmi: originalProps.encryptedAmi ?? 'ami-1234567890abcdef0',
+      unencryptedAmi: originalProps.unencryptedAmi ?? 'ami-0987654321fedcba0',
+      subnetType: originalProps.subnetType ?? 'Private1',
+      enableMonitoringParameter: originalProps.enableMonitoringParameter ?? false,
     };
 
     // Mappings
@@ -69,9 +69,9 @@ export class Ec2EncryptionStack extends cdk.Stack {
     const regionToAmiCfnMapping = new cdk.CfnMapping(this, 'RegionToAMI', { mapping: regionToAmi });
 
     // Conditions
-    const hasDatabase = props.databaseType! === 'mysql';
-    const isProduction = props.environment! === 'prod';
-    const usePrivateSecurityGroup = (props.subnetType! === 'Private1' || props.subnetType! === 'Private2');
+    const hasDatabase = props.databaseType === 'mysql';
+    const isProduction = props.environment === 'prod';
+    const usePrivateSecurityGroup = (props.subnetType === 'Private1' || props.subnetType === 'Private2');
     const keyPairProd = !isProduction;
     const useEncryption = (isProduction && hasDatabase);
 

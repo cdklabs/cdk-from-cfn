@@ -45,10 +45,10 @@ impl ClassType {
         }
     }
 
-    fn super_call(&self) -> &'static str {
+    fn super_call(&self, props_param: &str) -> String {
         match self {
-            ClassType::Stack => "super(scope, id, props);",
-            ClassType::Construct => "super(scope, id);",
+            ClassType::Stack => format!("super(scope, id, {props_param});"),
+            ClassType::Construct => "super(scope, id);".to_owned(),
         }
     }
 
@@ -178,30 +178,38 @@ impl Synthesizer for Typescript {
             ""
         };
 
-        let  ctor = class.indent_with_options(IndentOptions{
-            indent: INDENT,
-            leading: Some(format!("public constructor(scope: {}, id: string, props: {class_name}Props{default_empty}) {{", class_type.scope_type()).into()),
-            trailing: Some("}".into()),
-            trailing_newline: true,
-        });
-        ctor.line(class_type.super_call());
-
         let have_default_or_special_type_params = &ir
             .constructor
             .inputs
             .iter()
             .filter(|p| p.constructor_type.contains("AWS::") || p.default_value.is_some())
             .collect::<Vec<&ConstructorParameter>>();
+        // When defaults are applied, the incoming props keep their original (optional) type under
+        // `originalProps`, and `props` is a new const whose inferred type has no optional members.
+        let props_param = if have_default_or_special_type_params.is_empty() {
+            "props"
+        } else {
+            "originalProps"
+        };
+
+        let  ctor = class.indent_with_options(IndentOptions{
+            indent: INDENT,
+            leading: Some(format!("public constructor(scope: {}, id: string, {props_param}: {class_name}Props{default_empty}) {{", class_type.scope_type()).into()),
+            trailing: Some("}".into()),
+            trailing_newline: true,
+        });
+        ctor.line(class_type.super_call(props_param));
+
         if !have_default_or_special_type_params.is_empty() {
             ctor.newline();
             ctor.line("// Applying default props");
             let obj = ctor.indent_with_options(IndentOptions {
                 indent: INDENT,
-                leading: Some("props = {".into()),
+                leading: Some("const props = {".into()),
                 trailing: Some("};".into()),
                 trailing_newline: true,
             });
-            obj.line("...props,");
+            obj.line("...originalProps,");
             for param in have_default_or_special_type_params {
                 let name = &param.name;
                 // example: AWS::EC2::Image::Id, List<AWS::EC2::VPC::Id>, AWS::SSM::Parameter::Value<List<String>>
@@ -231,11 +239,11 @@ impl Synthesizer for Typescript {
                     };
                     if let Some(v) = &param.default_value {
                         cfn_param.line(format!(
-                            "default: props.{name}?.{to_string} ?? '{}',",
+                            "default: originalProps.{name}?.{to_string} ?? '{}',",
                             v.escape_debug()
                         ));
                     } else {
-                        cfn_param.line(format!("default: props.{name}.{to_string},"));
+                        cfn_param.line(format!("default: originalProps.{name}.{to_string},"));
                     };
                     if let Some(v) = &param.description {
                         cfn_param.line(format!("description: '{}',", v.escape_debug()));
@@ -287,7 +295,7 @@ impl Synthesizer for Typescript {
                         }
                     };
 
-                    obj.line(format!("{name}: props.{name} ?? {value},"));
+                    obj.line(format!("{name}: originalProps.{name} ?? {value},"));
                 };
             }
         }
@@ -428,7 +436,7 @@ impl Reference {
     fn to_typescript(&self, class_type: ClassType) -> Cow<'static, str> {
         match &self.origin {
             Origin::CfnParameter | Origin::Parameter => {
-                format!("props.{}!", camel_case(&self.name)).into()
+                format!("props.{}", camel_case(&self.name)).into()
             }
             Origin::LogicalId { conditional, .. } => format!(
                 "{var}{chain}ref",
