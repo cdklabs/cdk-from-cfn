@@ -208,7 +208,7 @@ impl Synthesizer for CSharp<'_> {
                     if let Some(v) = &param.default_value {
                         cfn_param.line(format!(
                             "Default = {list_optional_prefix}props.{name}{list_optional_suffix} ?? \"{}\",",
-                            v.escape_debug()
+                            escape_csharp_string(v)
                         ));
                     } else {
                         cfn_param.line(format!(
@@ -256,13 +256,13 @@ impl Synthesizer for CSharp<'_> {
                         None => "".to_owned(),
                         Some(value) => {
                             let value = match param.constructor_type.as_str() {
-                                "String" => format!("\"{}\"", value.escape_debug()),
+                                "String" => format!("\"{}\"", escape_csharp_string(value)),
                                 "List<Number>" => format!("[{value}]"),
                                 "CommaDelimitedList" => format!(
                                     "[{}]",
                                     value
                                         .split(',')
-                                        .map(|v| format!("\"{}\"", v.escape_debug()))
+                                        .map(|v| format!("\"{}\"", escape_csharp_string(v)))
                                         .collect::<Vec<String>>()
                                         .join(",")
                                 ),
@@ -357,7 +357,7 @@ impl Synthesizer for CSharp<'_> {
                 let var = camel_case(&mapping.name);
                 ctor.line(format!(
                     "var {var}CfnMapping = new CfnMapping(this, \"{}\");",
-                    mapping.name.escape_debug()
+                    escape_csharp_string(&mapping.name)
                 ));
                 ctor.line(format!(
                     "foreach (var entry in {var}) foreach (var item in entry.Value) {var}CfnMapping.SetValue(entry.Key, item.Key, item.Value);"
@@ -618,10 +618,10 @@ impl ConditionIr {
             ConditionIr::Split(sep, str) => match str.as_ref() {
                 ConditionIr::Str(str) => {
                     output.text(format!("\"{}\"", escape_csharp_string(str)));
-                    output.text(format!(".Split('{sep}')", sep = sep.escape_debug()))
+                    output.text(format!(".Split(\"{}\")", escape_csharp_string(sep)))
                 }
                 other => {
-                    output.text(format!("Fn.Split(\"{sep}\", "));
+                    output.text(format!("Fn.Split(\"{}\", ", escape_csharp_string(sep)));
                     other.emit_csharp(output, _schema, class_type);
                     output.text(")")
                 }
@@ -815,7 +815,7 @@ impl ResourceIr {
                     leading: Some(
                         format!(
                             "string.Join(\"{sep}\", new []\n{{",
-                            sep = sep.escape_debug()
+                            sep = escape_csharp_string(sep)
                         )
                         .into(),
                     ),
@@ -832,11 +832,11 @@ impl ResourceIr {
             ResourceIr::Split(sep, str) => match str.as_ref() {
                 ResourceIr::String(str) => {
                     output.text(format!("\"{}\"", escape_csharp_string(str)));
-                    output.text(format!(".Split('{sep}')", sep = sep.escape_debug()));
+                    output.text(format!(".Split(\"{}\")", escape_csharp_string(sep)));
                     Ok(())
                 }
                 other => {
-                    output.text(format!("Fn.Split('{sep}', "));
+                    output.text(format!("Fn.Split(\"{}\", ", escape_csharp_string(sep)));
                     other.emit_csharp(output, schema, class_type)?;
                     output.text(")");
                     Ok(())
@@ -1004,7 +1004,10 @@ impl OutputInstruction {
 
         output.line(format!("Key = \"{}\",", self.name));
         if let Some(description) = &self.description {
-            output.line(format!("Description = \"{}\",", description.escape_debug()));
+            output.line(format!(
+                "Description = \"{}\",",
+                escape_csharp_string(description)
+            ));
         }
         output.text("ExportName = ");
         export.emit_csharp(&output, schema, class_type)?;
