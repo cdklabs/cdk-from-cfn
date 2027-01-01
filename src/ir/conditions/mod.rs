@@ -51,6 +51,7 @@ pub enum ConditionIr {
 
     // Cloudformation meta-functions
     Map(String, Box<ConditionIr>, Box<ConditionIr>),
+    Join(String, Box<ConditionIr>),
     Split(String, Box<ConditionIr>),
     Select(usize, Box<ConditionIr>),
 
@@ -102,6 +103,10 @@ impl ConditionValue {
                 let y = y.into_ir();
 
                 ConditionIr::Map(name, Box::new(x), Box::new(y))
+            }
+            Self::Join(delimiter, x) => {
+                let x = x.into_ir();
+                ConditionIr::Join(delimiter, Box::new(x))
             }
             Self::Split(delimiter, x) => {
                 let x = x.into_ir();
@@ -204,7 +209,7 @@ impl ConditionValue {
                 key1.find_dependencies(logical_id, topo_sort);
                 key2.find_dependencies(logical_id, topo_sort);
             }
-            Self::Split(_, key1) => {
+            Self::Join(_, key1) | Self::Split(_, key1) => {
                 key1.find_dependencies(logical_id, topo_sort);
             }
             Self::Select(_, key1) => {

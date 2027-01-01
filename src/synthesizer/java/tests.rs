@@ -1260,3 +1260,38 @@ fn test_cfn_parameter_keeps_constraints() {
         assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
     }
 }
+
+const JOIN_CONDITION_TEMPLATE: &str = r#"{
+    "Parameters": {
+        "CustomAZsToUse": { "Type": "CommaDelimitedList", "Default": "" }
+    },
+    "Conditions": {
+        "IsCustomAZsToUseListNotPassed": {
+            "Fn::Equals": [{ "Fn::Join": ["", { "Ref": "CustomAZsToUse" }] }, ""]
+        },
+        "IsCustomAZsToUseListPassed": {
+            "Fn::Not": [{ "Fn::Equals": [{ "Fn::Join": ["", { "Ref": "CustomAZsToUse" }] }, ""] }]
+        }
+    },
+    "Resources": {
+        "Topic": { "Type": "AWS::SNS::Topic", "Condition": "IsCustomAZsToUseListPassed" }
+    }
+}"#;
+
+#[test]
+fn test_join_in_condition_is_evaluated_natively() {
+    let cfn: CloudformationParseTree = serde_json::from_str(JOIN_CONDITION_TEMPLATE).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+
+    let mut output = Vec::new();
+    ir.synthesize("java", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    for expected in [
+        r#"String.join("", customAZsToUse).equals("")"#,
+        r#"!(String.join("", customAZsToUse).equals(""))"#,
+    ] {
+        assert!(code.contains(expected), "missing {expected:?} in:\n{code}");
+    }
+}

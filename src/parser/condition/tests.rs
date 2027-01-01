@@ -268,6 +268,44 @@ fn condition_split() {
 }
 
 #[test]
+fn condition_join() {
+    let expected = ConditionValue::Join(
+        "".into(),
+        Box::new(ConditionValue::Ref("CustomAZsToUse".into())),
+    );
+    assert_eq!(
+        expected,
+        serde_yaml::from_str("!Join ['', !Ref CustomAZsToUse]").unwrap()
+    );
+    assert_eq!(
+        expected,
+        serde_yaml::from_str("Fn::Join: ['', {Ref: CustomAZsToUse}]").unwrap()
+    );
+}
+
+#[test]
+fn function_equals_with_join_operand() {
+    let expected = Box::new(ConditionFunction::Equals(
+        ConditionValue::Join(
+            "".into(),
+            Box::new(ConditionValue::Ref("CustomAZsToUse".into())),
+        ),
+        ConditionValue::String("".into()),
+    ));
+    assert_eq!(
+        expected,
+        serde_yaml::from_str("!Equals [!Join ['', !Ref CustomAZsToUse], '']").unwrap()
+    );
+    assert_eq!(
+        expected,
+        serde_json::from_str(
+            r#"{"Fn::Equals": [{"Fn::Join": ["", {"Ref": "CustomAZsToUse"}]}, ""]}"#
+        )
+        .unwrap()
+    );
+}
+
+#[test]
 fn condition_str_bool() {
     let expected = ConditionValue::String("true".into());
     assert_eq!(expected, serde_yaml::from_str("true").unwrap());

@@ -58,3 +58,21 @@ fn test_simple() {
         ConditionValue::String("hi".into()).into_ir()
     );
 }
+
+#[test]
+fn test_join_translation() {
+    let condition_value = ConditionValue::Join(
+        "".into(),
+        Box::new(ConditionValue::Ref("CustomAZsToUse".into())),
+    );
+    assert_eq!(
+        ConditionIr::Join(
+            "".into(),
+            Box::new(ConditionIr::Ref(Reference::new(
+                "CustomAZsToUse",
+                Origin::Parameter
+            )))
+        ),
+        condition_value.into_ir()
+    );
+}
