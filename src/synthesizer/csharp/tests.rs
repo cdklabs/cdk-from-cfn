@@ -958,7 +958,89 @@ fn test_condition_ir_split_emits_a_string_literal() {
         &schema,
         ClassType::Stack,
     );
-    assert_eq!(rendered(output), r#""a-b".Split('-')"#);
+    assert_eq!(rendered(output), r#""a-b".Split("-")"#);
+}
+
+#[test]
+fn test_split_separators_are_string_literals() {
+    let schema = Cow::Borrowed(Schema::builtin());
+    for (sep, literal) in [
+        (",", r#"",""#),
+        ("::", r#""::""#),
+        ("'", r#""'""#),
+        ("\"", r#""\"""#),
+        ("\\", r#""\\""#),
+        ("\n", r#""\n""#),
+        // `str::escape_debug` would write this one as `\u{200b}`, which is not valid C#.
+        ("\u{200b}", "\"\u{200b}\""),
+    ] {
+        let output = CodeBuffer::default();
+        ResourceIr::Split(sep.into(), Box::new(ResourceIr::String("a".into())))
+            .emit_csharp(&output, &schema, ClassType::Stack)
+            .unwrap();
+        assert_eq!(rendered(output), format!(r#""a".Split({literal})"#));
+
+        let output = CodeBuffer::default();
+        ResourceIr::Split(sep.into(), Box::new(ResourceIr::Null))
+            .emit_csharp(&output, &schema, ClassType::Stack)
+            .unwrap();
+        assert_eq!(rendered(output), format!("Fn.Split({literal}, null)"));
+
+        let output = CodeBuffer::default();
+        ConditionIr::Split(sep.into(), Box::new(ConditionIr::Str("a".into()))).emit_csharp(
+            &output,
+            &schema,
+            ClassType::Stack,
+        );
+        assert_eq!(rendered(output), format!(r#""a".Split({literal})"#));
+
+        let output = CodeBuffer::default();
+        ConditionIr::Split(sep.into(), Box::new(ConditionIr::Condition("Other".into())))
+            .emit_csharp(&output, &schema, ClassType::Stack);
+        assert_eq!(rendered(output), format!("Fn.Split({literal}, other)"));
+    }
+}
+
+#[test]
+fn test_strings_do_not_use_rust_unicode_escapes() {
+    let template = serde_json::json!({
+        "Parameters": {
+            "Name": { "Type": "String", "Default": "a\u{200b}b" },
+            "Names": { "Type": "CommaDelimitedList", "Default": "c\u{200b}d,e" }
+        },
+        "Resources": {
+            "Topic": {
+                "Type": "AWS::SNS::Topic",
+                "Properties": {
+                    "TopicName": { "Ref": "Name" },
+                    "DisplayName": { "Fn::Join": ["\u{200b}", [{ "Ref": "Name" }, "x"]] }
+                }
+            }
+        },
+        "Outputs": {
+            "TopicName": {
+                "Description": "f\u{200b}g",
+                "Value": { "Ref": "Topic" },
+                "Export": { "Name": "topic-name" }
+            }
+        }
+    });
+    let cfn: CloudformationParseTree = serde_json::from_value(template).unwrap();
+    let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
+    let mut output = Vec::new();
+    ir.synthesize("csharp", &mut output, "TestStack", ClassType::Stack)
+        .unwrap();
+    let code = String::from_utf8(output).unwrap();
+
+    assert!(!code.contains("\\u{"), "{code}");
+    for expected in [
+        "\"a\u{200b}b\"",
+        "\"c\u{200b}d\"",
+        "string.Join(\"\u{200b}\", ",
+        "Description = \"f\u{200b}g\",",
+    ] {
+        assert!(code.contains(expected), "missing {expected:?} in {code}");
+    }
 }
 
 const REGULAR_RESOURCE_CFN_OPTIONS_TEMPLATE: &str = r#"{

@@ -74,7 +74,7 @@ namespace Ec2EncryptionConstruct
                     new CfnTag
                     {
                         Key = "Name",
-                        Value = Fn.Select(1, "My-EC2-Instance".Split('-')),
+                        Value = Fn.Select(1, "My-EC2-Instance".Split("-")),
                     },
                 },
                 SecurityGroups = new []
