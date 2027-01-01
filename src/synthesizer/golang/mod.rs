@@ -990,6 +990,9 @@ impl GolangEmitter for ConditionIr {
                 slk.emit_golang_value(context, output)?;
                 output.text("]");
             }
+            // Unlike the other languages, Go doesn't join natively: list
+            // parameters are `interface{}` props. `cdk.Fn_Join` also
+            // throws on an empty list, where CloudFormation returns "".
             ConditionIr::Join(sep, list) => {
                 output.text(format!("cdk.Fn_Join(jsii.String({}), ", go_string(sep)));
                 list.emit_golang(context, output, None)?;

@@ -958,7 +958,7 @@ const JOIN_CONDITION_TEMPLATE: &str = r#"{
 }"#;
 
 #[test]
-fn test_join_in_condition_is_evaluated_natively() {
+fn test_join_in_condition_uses_fn_join() {
     let cfn: CloudformationParseTree = serde_json::from_str(JOIN_CONDITION_TEMPLATE).unwrap();
     let ir = CloudformationProgramIr::from(cfn, Schema::builtin()).unwrap();
 
