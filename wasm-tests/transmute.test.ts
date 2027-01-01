@@ -71,6 +71,31 @@ test('exception, not panic: invalid reference', async () => {
   }, /reference to an unknown logical id/);
 });
 
+describe('with a read-only property', async () => {
+  // GIVEN
+  const tpl = await loadTemplate('read-only-property.json');
+
+  test('exception, not panic: read-only property', async () => {
+    // WHEN
+    assert.throws(() => {
+      cdk_from_cfn.transmute(tpl, 'typescript', 'NatStack');
+    }, /EniId is a read-only property of AWS::EC2::NatGateway/);
+  });
+
+  test('transmute with drop_read_only_properties=true', async (t) => {
+    const warn = t.mock.method(console, 'warn', () => {});
+
+    // WHEN
+    const output = cdk_from_cfn.transmute(tpl, 'typescript', 'NatStack', 'stack', true);
+
+    // THEN - the property is removed with a warning
+    assert.ok(output.includes("subnetId: 'subnet-12345678'"));
+    assert.ok(!output.includes('eni-12345678'));
+    assert.equal(warn.mock.callCount(), 1);
+    assert.match(warn.mock.calls[0].arguments[0], /removed read-only property EniId from resource Gateway/);
+  });
+});
+
 async function loadTemplate(name: string) {
   return await fs.readFile(path.join(__dirname, name), 'utf-8');
 }

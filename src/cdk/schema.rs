@@ -222,6 +222,12 @@ impl CfnResource {
     pub fn attribute(&self, name: &str) -> Option<&Property> {
         self.attributes.get(name)
     }
+
+    // Whether the provided CloudFormation name is a read-only property, which
+    // can be retrieved as an attribute but can't be set in a template.
+    pub fn is_read_only(&self, name: &str) -> bool {
+        self.attribute(name).is_some() && self.property(name).is_none()
+    }
 }
 
 impl PropertyBag for CfnResource {

@@ -116,16 +116,34 @@ pub mod wasm {
         .into_boxed_slice()
     }
 
+    #[wasm_bindgen]
+    extern "C" {
+        #[wasm_bindgen(js_namespace = console)]
+        fn warn(message: &str);
+    }
+
     /// Transforms the provided template into a CDK application in the specified
     /// language.
+    ///
+    /// Read-only properties in the template are an error, unless
+    /// `drop_read_only_properties` is `true`. They are then removed, with a
+    /// console warning for each one.
     #[wasm_bindgen]
     pub fn transmute(
         template: &str,
         language: &str,
         class_name: &str,
         class_type: Option<String>,
+        drop_read_only_properties: Option<bool>,
     ) -> Result<String, JsError> {
-        let cfn_tree: CloudformationParseTree = serde_yaml::from_str(template)?;
+        let mut cfn_tree: CloudformationParseTree = serde_yaml::from_str(template)?;
+        if drop_read_only_properties.unwrap_or(false) {
+            for warning in
+                crate::ir::resources::drop_read_only_properties(&mut cfn_tree, Schema::builtin())
+            {
+                warn(&warning);
+            }
+        }
         let ir = crate::ir::CloudformationProgramIr::from(cfn_tree, Schema::builtin())?;
         let mut output = Vec::new();
 

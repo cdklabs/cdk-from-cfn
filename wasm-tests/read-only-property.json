@@ -1,0 +1,11 @@
+{
+  "Resources": {
+    "Gateway": {
+      "Type": "AWS::EC2::NatGateway",
+      "Properties": {
+        "EniId": "eni-12345678",
+        "SubnetId": "subnet-12345678"
+      }
+    }
+  }
+}
