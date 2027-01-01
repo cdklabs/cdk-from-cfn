@@ -15,6 +15,7 @@ use crate::parser::resource::{
     DeletionPolicy, IntrinsicFunction, ResourceAttributes, ResourceValue,
 };
 use crate::primitives::WrapperF64;
+use crate::CloudformationParseTree;
 use crate::Error;
 use crate::Hasher;
 use crate::{cdk::*, CFCResult};
@@ -644,6 +645,14 @@ impl ResourceInstruction {
                             resource_type.type_name(),
                         )
                         .replace('\"', "");
+                        if resource_spec.is_some_and(|spec| spec.is_read_only(&prop_name)) {
+                            return Err(Error::ResourceInstructionError {
+                                message: format!(
+                                    "{prop_name} is a read-only property of {} and can't be set in a template. Remove it from resource {resource_name}, or use --drop-read-only-properties to remove read-only properties.",
+                                    attributes.resource_type
+                                ),
+                            });
+                        }
                         return Err(Error::ResourceInstructionError {
                             message: format!(
                                 "{prop_name} is not a valid property for resource {resource_name} of type {resource_type}"
@@ -684,6 +693,39 @@ impl ResourceInstruction {
             self.references.extend(find_references(property));
         }
     }
+}
+
+/// Removes read-only properties from the resources of a CloudFormation parse tree. CloudFormation
+/// returns these as attributes of the resource and doesn't accept them in a template.
+///
+/// Returns a warning message for each removed property.
+pub fn drop_read_only_properties(
+    parse_tree: &mut CloudformationParseTree,
+    schema: &Schema,
+) -> Vec<String> {
+    let mut warnings = Vec::new();
+
+    for (resource_name, resource) in &mut parse_tree.resources {
+        let resource_type = &resource.resource_type;
+        // Custom resources accept any property
+        if resource_type == CFN_CUSTOM_RESOURCE {
+            continue;
+        }
+        let Some(spec) = schema.resource_type(resource_type) else {
+            continue;
+        };
+        resource.properties.retain(|prop_name, _| {
+            let read_only = spec.is_read_only(prop_name);
+            if read_only {
+                warnings.push(format!(
+                    "removed read-only property {prop_name} from resource {resource_name} of type {resource_type}"
+                ));
+            }
+            !read_only
+        });
+    }
+
+    warnings
 }
 
 #[derive(Clone, Debug, PartialEq)]

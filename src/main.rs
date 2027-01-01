@@ -1,6 +1,7 @@
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 use cdk_from_cfn::cdk::Schema;
+use cdk_from_cfn::ir::resources::drop_read_only_properties;
 use cdk_from_cfn::ir::CloudformationProgramIr;
 use cdk_from_cfn::synthesizer::ClassType;
 use cdk_from_cfn::CloudformationParseTree;
@@ -86,9 +87,15 @@ fn main() -> Result<(), Error> {
                 .value_parser(["stack", "construct"])
                 .action(ArgAction::Set),
         )
+        .arg(
+            Arg::new("drop-read-only-properties")
+                .help("Removes read-only properties from the template, with a warning for each one, instead of failing")
+                .long("drop-read-only-properties")
+                .action(ArgAction::SetTrue),
+        )
         .get_matches();
 
-    let cfn_tree: CloudformationParseTree = {
+    let mut cfn_tree: CloudformationParseTree = {
         let reader: Box<dyn std::io::Read> =
             match matches.get_one::<String>("INPUT").map(String::as_str) {
                 None | Some("-") => Box::new(io::stdin()),
@@ -99,6 +106,12 @@ fn main() -> Result<(), Error> {
     };
 
     let schema = Cow::Borrowed(Schema::builtin());
+
+    if matches.get_flag("drop-read-only-properties") {
+        for warning in drop_read_only_properties(&mut cfn_tree, &schema) {
+            eprintln!("warning: {warning}");
+        }
+    }
 
     let ir = CloudformationProgramIr::from(cfn_tree, &schema)?;
 

@@ -595,3 +595,67 @@ Rules:
     assert!(stderr_str.contains("AWS::CDK::Metadata"));
     assert!(stderr_str.contains("aws:cdk:path"));
 }
+
+const READ_ONLY_PROPERTY_TEMPLATE: &str = r#"
+Resources:
+  Database:
+    Type: AWS::RDS::DBCluster
+    Properties:
+      Engine: aurora-postgresql
+      MasterUsername: admin
+      ManageMasterUserPassword: true
+      ReadEndpoint:
+        Address: cluster-ro.example.com
+"#;
+
+/// Test that a read-only property is rejected with a message that explains the problem
+#[test]
+fn cli_rejects_read_only_properties_by_default() {
+    let (exit_code, stdout, stderr) = run_cli_with_args(
+        bin(),
+        &["-", "--language", "typescript"],
+        Some(READ_ONLY_PROPERTY_TEMPLATE),
+    );
+
+    assert_ne!(exit_code, Some(0), "CLI should fail");
+    assert!(stdout.is_empty(), "No code should be generated");
+
+    let error = String::from_utf8(stderr).expect("Stderr should be valid UTF-8");
+    assert!(
+        error.contains("ReadEndpoint is a read-only property of AWS::RDS::DBCluster")
+            && error.contains("--drop-read-only-properties"),
+        "Error message should explain the read-only property. Stderr:\n{}",
+        error
+    );
+}
+
+/// Test that --drop-read-only-properties removes read-only properties and warns about each one
+#[test]
+fn cli_drops_read_only_properties_on_request() {
+    let (exit_code, stdout, stderr) = run_cli_with_args(
+        bin(),
+        &[
+            "-",
+            "--language",
+            "typescript",
+            "--drop-read-only-properties",
+        ],
+        Some(READ_ONLY_PROPERTY_TEMPLATE),
+    );
+
+    assert_eq!(exit_code, Some(0), "CLI should exit successfully");
+
+    let output = String::from_utf8(stdout).expect("Output should be valid UTF-8");
+    assert!(
+        output.contains("engine: 'aurora-postgresql'") && !output.contains("cluster-ro"),
+        "Only the read-only property should be removed. Output:\n{}",
+        output
+    );
+
+    let error = String::from_utf8(stderr).expect("Stderr should be valid UTF-8");
+    assert!(
+        error.contains("warning: removed read-only property ReadEndpoint from resource Database"),
+        "Each removed property should be reported. Stderr:\n{}",
+        error
+    );
+}

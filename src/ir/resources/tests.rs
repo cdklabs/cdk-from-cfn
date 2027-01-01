@@ -5,10 +5,13 @@ use std::collections::{BTreeSet, HashMap};
 use indexmap::IndexMap;
 
 use crate::ir::reference::{Origin, Reference};
-use crate::ir::resources::{order, ResourceInstruction, ResourceIr, ResourceType};
-use crate::ir::ReferenceOrigins;
+use crate::ir::resources::{
+    drop_read_only_properties, order, ResourceInstruction, ResourceIr, ResourceType,
+};
+use crate::ir::{CloudformationProgramIr, ReferenceOrigins};
 use crate::parser::resource::{IntrinsicFunction, ResourceValue};
 use crate::primitives::WrapperF64;
+use crate::CloudformationParseTree;
 use crate::Hasher;
 
 use super::{Primitive, ResourceTranslator, Schema, TypeReference};
@@ -632,6 +635,100 @@ fn test_standard_resource_invalid_property() {
     assert!(err
         .to_string()
         .contains("is not a valid property for resource MyBucket"));
+}
+
+// --- Read-only property tests ---
+
+fn template(yaml: &str) -> CloudformationParseTree {
+    serde_yaml::from_str(yaml).unwrap()
+}
+
+const READ_ONLY_PROPERTIES: &str = r#"
+Resources:
+  Database:
+    Type: AWS::RDS::DBCluster
+    Properties:
+      Engine: aurora-postgresql
+      ReadEndpoint:
+        Address: cluster-ro.example.com
+  Gateway:
+    Type: AWS::EC2::NatGateway
+    Properties:
+      EniId: eni-12345678
+      SubnetId: subnet-12345678
+"#;
+
+#[test]
+fn test_read_only_property_error() {
+    for (resource, expected) in [
+        (
+            "Database",
+            "ReadEndpoint is a read-only property of AWS::RDS::DBCluster and can't be set in a template. Remove it from resource Database, or use --drop-read-only-properties to remove read-only properties.",
+        ),
+        (
+            "Gateway",
+            "EniId is a read-only property of AWS::EC2::NatGateway and can't be set in a template. Remove it from resource Gateway, or use --drop-read-only-properties to remove read-only properties.",
+        ),
+    ] {
+        let mut tree = template(READ_ONLY_PROPERTIES);
+        tree.resources.retain(|name, _| name == resource);
+
+        let err = CloudformationProgramIr::from(tree, Schema::builtin()).unwrap_err();
+        assert_eq!(err.to_string(), expected);
+    }
+}
+
+#[test]
+fn test_drop_read_only_properties() {
+    let mut tree = template(READ_ONLY_PROPERTIES);
+
+    let warnings = drop_read_only_properties(&mut tree, Schema::builtin());
+
+    assert_eq!(
+        warnings,
+        [
+            "removed read-only property ReadEndpoint from resource Database of type AWS::RDS::DBCluster",
+            "removed read-only property EniId from resource Gateway of type AWS::EC2::NatGateway",
+        ]
+    );
+    let properties =
+        |name: &str| -> Vec<String> { tree.resources[name].properties.keys().cloned().collect() };
+    assert_eq!(properties("Database"), ["Engine"]);
+    assert_eq!(properties("Gateway"), ["SubnetId"]);
+    CloudformationProgramIr::from(tree, Schema::builtin()).unwrap();
+}
+
+#[test]
+fn test_drop_read_only_properties_keeps_other_properties() {
+    // BranchName is both a property and an attribute, NotAProperty is neither, and custom
+    // resources accept any property, including one named like the Id attribute.
+    let mut tree = template(
+        r#"
+Resources:
+  Branch:
+    Type: AWS::Amplify::Branch
+    Properties:
+      AppId: app
+      BranchName: main
+      NotAProperty: value
+  Custom:
+    Type: AWS::CloudFormation::CustomResource
+    Properties:
+      ServiceToken: arn:aws:lambda:us-east-1:123456789012:function:handler
+      Id: my-id
+"#,
+    );
+
+    let warnings = drop_read_only_properties(&mut tree, Schema::builtin());
+
+    assert_eq!(warnings, Vec::<String>::new());
+    assert_eq!(tree.resources["Branch"].properties.len(), 3);
+    assert_eq!(tree.resources["Custom"].properties.len(), 2);
+
+    let err = CloudformationProgramIr::from(tree, Schema::builtin()).unwrap_err();
+    assert!(err
+        .to_string()
+        .contains("NotAProperty is not a valid property for resource Branch"));
 }
 
 // --- AWS::CloudFormation::CustomResource Tests ---
