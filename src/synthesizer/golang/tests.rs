@@ -666,7 +666,8 @@ const MAPPING_LOOKUP_TEMPLATE: &str = r#"{
     "Parameters": {
         "Env": { "Type": "String", "Default": "prod" },
         "Replicas": { "Type": "Number", "Default": "2" },
-        "UseCache": { "Type": "String", "AllowedValues": ["true", "false"], "Default": "true" }
+        "UseCache": { "Type": "String", "AllowedValues": ["true", "false"], "Default": "true" },
+        "Plan": { "Type": "AWS::SSM::Parameter::Value<String>", "Default": "prod" }
     },
     "Mappings": {
         "Sizes": {
@@ -698,7 +699,8 @@ const MAPPING_LOOKUP_TEMPLATE: &str = r#"{
     "Outputs": {
         "EnvSize": { "Value": { "Fn::FindInMap": ["Sizes", { "Ref": "Env" }, "Queue"] } },
         "ReplicasSize": { "Value": { "Fn::FindInMap": ["Sizes", { "Ref": "Replicas" }, "Queue"] } },
-        "RegionSize": { "Value": { "Fn::FindInMap": ["Sizes", { "Ref": "AWS::Region" }, "Queue"] } }
+        "RegionSize": { "Value": { "Fn::FindInMap": ["Sizes", { "Ref": "AWS::Region" }, "Queue"] } },
+        "PlanSize": { "Value": { "Fn::FindInMap": ["Sizes", { "Ref": "Plan" }, "Queue"] } }
     }
 }"#;
 
@@ -726,6 +728,8 @@ fn test_mapping_lookups_and_conditions_compare_values() {
         r#"isProd := *props.Env == "prod""#,
         r#"isLarge := *sizes["prod"]["Queue"] == "large""#,
         r#"sizes[cfnString(props.Replicas)]["Queue"]"#,
+        // Go declares no CfnParameters, so an SSM parameter is a plain prop value too.
+        r#"sizes[cfnString(props.Plan)]["Queue"]"#,
         r#"hasTwo := cfnString(props.Replicas) == "2""#,
         r#"isMillion := cfnString(limits["prod"]["Max"]) == "1000000""#,
         r#"cacheOn := cfnString(props.UseCache) == "true""#,

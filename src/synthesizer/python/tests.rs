@@ -641,11 +641,15 @@ const AWS_TYPED_PARAMETERS_TEMPLATE: &str = r#"{
         "VpcId": { "Type": "AWS::EC2::VPC::Id", "Description": "vpc" },
         "SubnetIds": { "Type": "List<AWS::EC2::Subnet::Id>", "Description": "subnets" }
     },
+    "Mappings": {
+        "Names": { "vpc-1": { "Name": "one" } }
+    },
     "Resources": {
         "SecurityGroup": {
             "Type": "AWS::EC2::SecurityGroup",
             "Properties": {
                 "GroupDescription": "test",
+                "GroupName": { "Fn::FindInMap": ["Names", { "Ref": "VpcId" }, "Name"] },
                 "VpcId": { "Ref": "VpcId" }
             }
         },
@@ -679,6 +683,11 @@ fn test_aws_typed_parameters_are_unwrapped() {
     );
     assert!(
         code.contains("vpc_id = props['vpcId'],"),
+        "unexpected output:\n{code}"
+    );
+    // The unwrapped value is a token, so the lookup goes through the CfnMapping.
+    assert!(
+        code.contains("group_name = namesCfnMapping.find_in_map(props['vpcId'], 'Name'),"),
         "unexpected output:\n{code}"
     );
     assert!(

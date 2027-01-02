@@ -205,9 +205,7 @@ impl Synthesizer for Typescript {
             for param in have_default_or_special_type_params {
                 let name = &param.name;
                 // example: AWS::EC2::Image::Id, List<AWS::EC2::VPC::Id>, AWS::SSM::Parameter::Value<List<String>>
-                if param.constructor_type.contains("AWS::")
-                    || param.no_echo.as_ref().is_some_and(|x| x == "true")
-                {
+                if param.is_cfn_parameter() {
                     let value_as = match &param.constructor_type {
                         t if t.contains("List") => "valueAsList",
                         _ => "valueAsString",
@@ -921,7 +919,7 @@ fn emit_mappings(output: &CodeBuffer, ir: &CloudformationProgramIr) {
 
         emit_mapping_instruction(table, mapping);
 
-        if ir.has_deploy_time_lookup(&mapping.name) {
+        if ir.has_deploy_time_lookup(&mapping.name, ResourceIr::is_deploy_time_lookup) {
             output.line(format!(
                 "const {var}CfnMapping = new cdk.CfnMapping(this, '{name}', {{ mapping: {var} }});",
                 name = mapping.name.escape_debug(),

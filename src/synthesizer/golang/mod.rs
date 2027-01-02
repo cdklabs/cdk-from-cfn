@@ -257,7 +257,7 @@ impl Synthesizer for Golang<'_> {
         ctor.newline();
 
         for mapping in &ir.mappings {
-            if !ir.has_deploy_time_lookup(&mapping.name) {
+            if !ir.has_deploy_time_lookup(&mapping.name, is_deploy_time_lookup) {
                 continue;
             }
             let scope_var = match class_type {
@@ -1043,7 +1043,7 @@ impl ConditionIr {
 impl ResourceIr {
     /// Emits a key of a synth-time `Fn::FindInMap` as a Go `string`. Only
     /// literal strings and parameters are looked up at synth time (see
-    /// `ResourceIr::is_deploy_time_lookup`).
+    /// `is_deploy_time_lookup`).
     fn emit_golang_value(&self, context: &mut GoContext, output: &CodeBuffer) -> Result<(), Error> {
         match self {
             Self::String(text) => output.text(go_string(text)),
@@ -1068,7 +1068,7 @@ impl ResourceIr {
             Self::Ref(reference) if reference.is_parameter() => {
                 reference.emit_golang_value(context, output)?
             }
-            Self::Map(table, tlk, slk) if !ResourceIr::is_deploy_time_lookup(tlk, slk) => {
+            Self::Map(table, tlk, slk) if !is_deploy_time_lookup(tlk, slk) => {
                 match context.mapping_types.get(table).copied() {
                     Some("*bool" | "*float64" | "interface{}") => {
                         context.insert_cfn_string();
@@ -1304,7 +1304,7 @@ impl GolangEmitter for ResourceIr {
                     item.emit_golang(context, &items, Some(","))?;
                 }
             }
-            Self::Map(table, tlk, slk) if ResourceIr::is_deploy_time_lookup(tlk, slk) => {
+            Self::Map(table, tlk, slk) if is_deploy_time_lookup(tlk, slk) => {
                 output.text(format!(
                     "{}CfnMapping.FindInMap(",
                     golang_identifier(table, IdentifierKind::Unexported)
@@ -1481,6 +1481,20 @@ enum IdentifierKind {
     Unexported,
     /// The identifier is a module symbol. It'll be named using snake_case.
     ModuleName,
+}
+
+/// Whether a `Fn::FindInMap` lookup with these keys can only be resolved at deploy time. The Go
+/// synthesizer declares no `CfnParameter`s: every parameter is a prop holding a plain value, so
+/// literal strings and all parameters are known when the CDK app runs.
+fn is_deploy_time_lookup(top_level_key: &ResourceIr, second_level_key: &ResourceIr) -> bool {
+    fn is_synth_time(key: &ResourceIr) -> bool {
+        match key {
+            ResourceIr::String(_) => true,
+            ResourceIr::Ref(reference) => reference.is_parameter(),
+            _ => false,
+        }
+    }
+    !(is_synth_time(top_level_key) && is_synth_time(second_level_key))
 }
 
 /// Computes a go identifier name that is a suitable representation of the given

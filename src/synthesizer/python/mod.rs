@@ -14,6 +14,7 @@ use crate::parser::lookup_table::MappingInnerValue;
 use crate::Error;
 use indexmap::IndexMap;
 use std::borrow::Cow;
+use std::collections::HashSet;
 use std::io;
 use std::rc::Rc;
 use voca_rs::case::{camel_case, pascal_case, snake_case};
@@ -74,7 +75,14 @@ impl Synthesizer for Python {
         }
         imports.line("from constructs import Construct");
 
-        let context = &mut PythonContext::with_imports(imports, class_type);
+        let no_echo_parameters = ir
+            .constructor
+            .inputs
+            .iter()
+            .filter(|p| p.is_no_echo())
+            .map(|p| p.logical_id.clone())
+            .collect();
+        let context = &mut PythonContext::with_imports(imports, class_type, no_echo_parameters);
 
         if let Some(description) = &ir.description {
             let comment = code.pydoc();
@@ -118,14 +126,10 @@ impl Synthesizer for Python {
             });
             for param in have_default_or_special_type_params {
                 let name = &param.name;
-                let no_echo = param
-                    .no_echo
-                    .as_ref()
-                    .is_some_and(|x| x.eq_ignore_ascii_case("true"));
-                if param.constructor_type.contains("AWS::") || no_echo {
+                if param.is_cfn_parameter() {
                     // References to NoEcho parameters already add `.value_as_string`,
                     // so only the other CfnParameters are unwrapped here.
-                    let trailing = if no_echo {
+                    let trailing = if param.is_no_echo() {
                         "),"
                     } else if param.constructor_type.contains("List") {
                         ").value_as_list,"
@@ -353,14 +357,21 @@ struct PythonContext {
     imports: Rc<CodeBuffer>,
     imports_base64: bool,
     class_type: ClassType,
+    /// Logical ids of the `NoEcho` parameters, whose props hold the `CfnParameter` itself.
+    no_echo_parameters: HashSet<String>,
 }
 
 impl PythonContext {
-    const fn with_imports(imports: Rc<CodeBuffer>, class_type: ClassType) -> Self {
+    fn with_imports(
+        imports: Rc<CodeBuffer>,
+        class_type: ClassType,
+        no_echo_parameters: HashSet<String>,
+    ) -> Self {
         Self {
             imports,
             imports_base64: false,
             class_type,
+            no_echo_parameters,
         }
     }
 
@@ -407,7 +418,7 @@ fn emit_mappings(output: &CodeBuffer, ir: &CloudformationProgramIr) {
 
         emit_mapping_instruction(table, mapping);
 
-        if ir.has_deploy_time_lookup(&mapping.name) {
+        if ir.has_deploy_time_lookup(&mapping.name, ResourceIr::is_deploy_time_lookup) {
             output.line(format!(
                 "{var}CfnMapping = cdk.CfnMapping(self, '{name}', mapping={var})",
                 name = escape_str(&mapping.name),
@@ -530,10 +541,9 @@ fn synthesize_condition_recursive(val: &ConditionIr, class_type: ClassType) -> S
 impl Reference {
     fn to_python(&self, class_type: ClassType) -> Cow<'static, str> {
         match &self.origin {
-            Origin::CfnParameter => {
-                format!("props['{}'].value_as_string", camel_case(&self.name)).into()
+            Origin::CfnParameter | Origin::Parameter => {
+                format!("props['{}']", camel_case(&self.name)).into()
             }
-            Origin::Parameter => format!("props['{}']", camel_case(&self.name)).into(),
             Origin::LogicalId { .. } => {
                 format!("{var}{chain}ref", var = camel_case(&self.name), chain = ".").into()
             }
@@ -955,7 +965,14 @@ fn emit_resource_ir(
         }
 
         // References
-        ResourceIr::Ref(reference) => output.text(reference.to_python(context.class_type)),
+        ResourceIr::Ref(reference) => {
+            output.text(reference.to_python(context.class_type));
+            if reference.origin == Origin::CfnParameter
+                && context.no_echo_parameters.contains(&reference.name)
+            {
+                output.text(".value_as_string");
+            }
+        }
     }
     if let Some(trailer) = trailer {
         output.text(trailer.to_owned())
